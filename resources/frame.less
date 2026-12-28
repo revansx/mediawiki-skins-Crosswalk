@@ -87,19 +87,16 @@ html {
 	}
 }
 
-.crosswalk-name {
+/* Two classes, here and for other links of the skin, outrank MediaWiki's color for visited links. */
+.crosswalk-topbar .crosswalk-name {
 	overflow: hidden;
-	color: inherit;
+	color: var( --crosswalk-text );
 	font-weight: 700;
 	font-size: 20px;
 	letter-spacing: -0.01em;
 	text-decoration: none;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-
-	&:hover {
-		color: var( --crosswalk-accent );
-	}
 }
 
 .crosswalk-topbar-end {
@@ -110,7 +107,7 @@ html {
 	margin-left: auto;
 }
 
-.crosswalk-login {
+.crosswalk-topbar .crosswalk-login {
 	display: block;
 	padding: 7px 14px;
 	border: 1px solid var( --crosswalk-line );
@@ -234,7 +231,7 @@ html {
 		padding: 10px 12px;
 	}
 
-	.crosswalk-name {
+	.crosswalk-topbar .crosswalk-name {
 		font-size: 18px;
 	}
 }
