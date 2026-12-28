@@ -1,0 +1,19 @@
+/* On paper: the page and its marking, without bars, menus and footer tools. */
+
+@media print {
+	/* The first sheet has the marking itself; SkinCrosswalk repeats its text on the others. */
+	.crosswalk-header {
+		position: static;
+	}
+
+	.crosswalk-marking {
+		position: static;
+		print-color-adjust: exact;
+	}
+
+	.crosswalk-topbar,
+	.skin-crosswalk #mw-navigation,
+	.skin-crosswalk > .container-fluid .p-navbar {
+		display: none;
+	}
+}

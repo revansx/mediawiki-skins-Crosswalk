@@ -2,8 +2,10 @@
 	"name": "Crosswalk",
 	"namemsg": "skinname-crosswalk",
 	"type": "skin",
-	"author": [ "Richard Evans" ],
-	"version": "0.1.0",
+	"author": [
+		"Richard Evans"
+	],
+	"version": "0.2.0",
 	"descriptionmsg": "crosswalk-desc",
 	"license-name": "GPL-3.0-or-later",
 	"requires": {
@@ -16,12 +18,34 @@
 		"Skins\\Crosswalk\\": "src/"
 	},
 	"MessagesDirs": {
-		"Crosswalk": [ "i18n" ]
+		"Crosswalk": [
+			"i18n"
+		]
 	},
 	"config": {
+		"CrosswalkName": {
+			"value": "",
+			"description": "Name shown in the top bar. Empty shows the name of the wiki."
+		},
 		"CrosswalkMarking": {
 			"value": "",
-			"description": "Information marking shown at the very top of every page, such as \"CUI\". Empty shows none. A label, not an access control."
+			"description": "Information marking shown at the very top of every page. Empty shows none. A label, not an access control."
+		},
+		"CrosswalkDefaultMode": {
+			"value": "dark",
+			"description": "Mode for people who have not chosen one: dark, light, or auto to follow their computer."
+		},
+		"CrosswalkFooterLinks": {
+			"value": {},
+			"description": "Extra footer links, as label => web address."
+		},
+		"CrosswalkOrgProperty": {
+			"value": "",
+			"description": "Semantic MediaWiki property on user pages that holds the person's organization code. Empty shows none."
+		},
+		"CrosswalkEmployerProperty": {
+			"value": "",
+			"description": "Semantic MediaWiki property on user pages that holds the person's employer. Empty shows none."
 		}
 	},
 	"ValidSkinNames": {
@@ -43,7 +67,20 @@
 	},
 	"ResourceModules": {
 		"skins.crosswalk.styles": {
-			"styles": [ "frame.css" ]
+			"styles": [
+				"palette.less",
+				"frame.less",
+				"header.less",
+				"content.less",
+				"extensions.less",
+				"print.less"
+			]
+		},
+		"skins.crosswalk": {
+			"packageFiles": [
+				"mode.js",
+				"settings.js"
+			]
 		}
 	},
 	"ResourceFileModulePaths": {
@@ -57,6 +94,16 @@
 			"+ext.smw.styles": "smw/ext.smw.skin-chameleon.css",
 			"+smw.tableprinter.datatable": "smw/printer/ext.smw.tableprinter.skin-chameleon.css",
 			"+smw.tableprinter.datatable.styles": "smw/printer/ext.smw.tableprinter.skin-chameleon.css"
+		}
+	},
+	"Hooks": {
+		"SkinAddFooterLinks": "main",
+		"GetCacheVaryCookies": "main",
+		"MediaWikiServices": "Skins\\Crosswalk\\Hooks\\Services::onMediaWikiServices"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "Skins\\Crosswalk\\Hooks\\Main"
 		}
 	},
 	"manifest_version": 2

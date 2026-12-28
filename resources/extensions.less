@@ -1,0 +1,234 @@
+/* Special pages, editors and extensions that use fixed light colors. */
+
+.skin-crosswalk {
+	/* Black icons, and white ones on filled buttons, are turned over in dark mode. */
+	.oo-ui-iconElement-icon:not( .oo-ui-image-warning ):not( .oo-ui-image-error ):not( .oo-ui-image-success ),
+	.oo-ui-indicatorElement-indicator {
+		filter: var( --crosswalk-icon-filter );
+	}
+
+	/* The tick itself is white on a filled box in both modes. */
+	.oo-ui-checkboxInputWidget .oo-ui-iconElement-icon.oo-ui-iconElement-icon.oo-ui-iconElement-icon.oo-ui-iconElement-icon {
+		filter: none;
+	}
+
+	.mw-changeslist-legend,
+	.editOptions,
+	.oo-ui-tagMultiselectWidget-handle,
+	.mw-echo-ui-notificationsInboxWidget-toolbarWrapper,
+	#pagehistory li.selected,
+	.smw-factbox-header,
+	.smw-factbox-property-name,
+	.smw-factbox-section,
+	.mw-echo-ui-notificationItemWidget {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel ) !important; /* stylelint-disable-line declaration-no-important */
+		color: var( --crosswalk-text );
+	}
+
+	/* Drawn on the page's own background, then turned over: toolbar icons and code colors */
+	.wikiEditor-ui-toolbar,
+	.CodeMirror,
+	.cm-editor,
+	.mw-highlight pre {
+		--color-base: var( --crosswalk-ink );
+		--color-emphasized: var( --crosswalk-ink );
+		background-color: transparent;
+		color: var( --crosswalk-ink );
+		filter: var( --crosswalk-icon-filter );
+	}
+
+	.wikiEditor-ui-toolbar {
+		a,
+		.oo-ui-labelElement-label {
+			color: var( --crosswalk-ink ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		/* Already turned over with the toolbar */
+		.oo-ui-iconElement-icon,
+		.oo-ui-indicatorElement-indicator {
+			filter: none !important; /* stylelint-disable-line declaration-no-important */
+		}
+	}
+
+	.CodeMirror-gutters {
+		background-color: transparent;
+	}
+
+	.CodeMirror-linenumber {
+		color: var( --crosswalk-ink );
+	}
+
+	.mw-highlight {
+		background-color: var( --crosswalk-panel );
+	}
+
+	.CodeMirror pre {
+		color: inherit;
+	}
+
+	.mw-plusminus-pos {
+		color: var( --crosswalk-good );
+	}
+
+	.mw-plusminus-neg,
+	.unpatrolled {
+		color: var( --crosswalk-bad );
+	}
+
+	.results-info,
+	.mw-search-result-data,
+	.mw-echo-ui-crossWikiUnreadFilterWidget-subtitle,
+	.dt-info {
+		color: var( --crosswalk-muted ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.toctogglelabel,
+	.ext-inpageplots-toggle {
+		color: var( --crosswalk-link );
+	}
+
+	/* Semantic MediaWiki's sortable result tables */
+	.dt-container,
+	.dataTables_wrapper {
+		.dataTable > * > tr > *,
+		.dt-search input,
+		.dt-length select,
+		.dt-input,
+		.dt-button,
+		.dt-paging-button {
+			border-color: var( --crosswalk-box-line ) !important; /* stylelint-disable-line declaration-no-important */
+			background-color: var( --crosswalk-field ) !important; /* stylelint-disable-line declaration-no-important */
+			box-shadow: none !important; /* stylelint-disable-line declaration-no-important */
+			color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		.dataTable > tbody > tr:nth-child( odd ) > * {
+			background-color: var( --crosswalk-panel ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		.dt-paging-button.current {
+			background-color: var( --crosswalk-raised ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+	}
+
+	/* Notifications open above the header. */
+	> .mw-echo-ui-overlay {
+		position: absolute !important; /* stylelint-disable-line declaration-no-important */
+		z-index: 1060 !important; /* stylelint-disable-line declaration-no-important */
+
+		.oo-ui-popupWidget-popup {
+			box-shadow: 0 12px 40px var( --crosswalk-shadow );
+		}
+	}
+
+	.mw-echo-ui-notificationItemWidget-unread {
+		background-color: var( --crosswalk-info-back ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.mw-echo-ui-notificationItemWidget-content-message,
+	.mw-echo-ui-notificationItemWidget-content-message * {
+		color: var( --crosswalk-text );
+	}
+
+	/* Search suggestions */
+	> .suggestions {
+		z-index: 1100;
+	}
+
+	.suggestions-results,
+	.suggestions-special {
+		border-color: var( --crosswalk-edge );
+		background-color: var( --crosswalk-field );
+	}
+
+	.suggestions-result,
+	.suggestions .special-label,
+	.suggestions .special-query {
+		color: var( --crosswalk-text );
+	}
+
+	.suggestions-result-current {
+		background-color: var( --crosswalk-accent );
+		color: var( --crosswalk-on-accent );
+	}
+
+	/* While scrolling, VisualEditor's toolbar stays just below the header. */
+	.ve-init-mw-desktopArticleTarget-toolbar.ve-ui-toolbar-floating > .oo-ui-toolbar-bar {
+		top: var( --crosswalk-header-height );
+	}
+
+	.mw-echo-ui-notificationItemWidget-content-actions-timestamp,
+	.mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-content-title,
+	.mw-rcfilters-ui-filterTagMultiselectWidget-emptyFilters {
+		color: var( --crosswalk-muted ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	/* Fields in forms: plain ones, date pickers, tag pickers and rich text */
+	.mw-body input:not( [ type='checkbox' ] ):not( [ type='radio' ] ):not( [ type='submit' ] ):not( [ type='button' ] ):not( [ type='image' ] ):not( [ type='range' ] ):not( [ type='color' ] ):not( [ type='file' ] ):not( .oo-ui-inputWidget-input ),
+	.mw-body textarea,
+	.mw-body select {
+		border: 1px solid var( --crosswalk-edge );
+		background-color: var( --crosswalk-field );
+		color: var( --crosswalk-text );
+	}
+
+	.mw-widget-dateInputWidget-handle,
+	.mw-widget-calendarWidget,
+	.mw-widget-dateInputWidget-calendar,
+	.select2-container .select2-selection,
+	.select2-dropdown,
+	.select2-search__field,
+	.ve-area-wrapper,
+	.ve-init-sa-target,
+	.pfTreeInput {
+		border-color: var( --crosswalk-edge ) !important; /* stylelint-disable-line declaration-no-important */
+		background-color: var( --crosswalk-field ) !important; /* stylelint-disable-line declaration-no-important */
+		color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.mw-widget-calendarWidget-day-heading,
+	.mw-widget-calendarWidget-day-additional {
+		color: var( --crosswalk-muted );
+	}
+
+	.mw-widget-calendarWidget-item:not( .mw-widget-calendarWidget-day-additional ) {
+		color: var( --crosswalk-text );
+	}
+
+	.mw-widget-calendarWidget-item:hover {
+		background-color: var( --crosswalk-raised );
+	}
+
+	.mw-widget-calendarWidget-item-selected,
+	.select2-container .select2-results__option--highlighted {
+		background-color: var( --crosswalk-accent ) !important; /* stylelint-disable-line declaration-no-important */
+		color: var( --crosswalk-on-accent ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.select2-container .select2-selection__choice {
+		border-color: var( --crosswalk-box-line ) !important; /* stylelint-disable-line declaration-no-important */
+		background-color: var( --crosswalk-raised ) !important; /* stylelint-disable-line declaration-no-important */
+		color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.select2-selection__rendered,
+	.select2-selection__choice__remove {
+		color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.multipleTemplateInstance,
+	.instanceMain {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+	}
+
+	.mw-body .select2-search__field.select2-search__field {
+		border: 0 !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	.oo-ui-checkboxInputWidget [ type='checkbox' ]:checked + span {
+		border-color: var( --crosswalk-check );
+		background-color: var( --crosswalk-check );
+	}
+}

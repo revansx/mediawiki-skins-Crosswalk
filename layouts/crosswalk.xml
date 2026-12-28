@@ -25,15 +25,16 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 -->
 <structure xmlns="https://ProfessionalWiki.github.io/chameleon/schema/3.7/layout.rng">
 
-	<component type="Skins\Crosswalk\Components\Marking"/>
+	<component type="Container" class="crosswalk-header">
+		<component type="Skins\Crosswalk\Components\Marking"/>
+		<component type="Skins\Crosswalk\Components\TopBar"/>
 
-	<component type="NavbarHorizontal">
-		<component type="Logo" position="head"/>
-		<component type="NavMenu" flatten="navigation"/>
-		<component type="Menu" message="secondary-menu"/>
-		<component type="PageTools" class="flex-row" position="right" hideSelectedNameSpace="yes"/>
-		<component type="SearchBar" class="order-first order-cmln-0" position="right" buttons="go"/>
-		<component type="PersonalTools" position="right"/>
+		<component type="NavbarHorizontal">
+			<component type="NavMenu" flatten="navigation"/>
+			<component type="Menu" message="secondary-menu"/>
+			<component type="PageTools" class="flex-row" position="right" hideSelectedNameSpace="yes" hideDiscussionLink="yes"/>
+			<component type="SearchBar" class="order-first order-cmln-0" position="right" buttons="go"/>
+		</component>
 	</component>
 
 	<grid class="flex-fill">

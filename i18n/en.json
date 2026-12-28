@@ -1,6 +1,13 @@
 {
-	"@metadata": { "authors": [ "Richard Evans" ] },
+	"@metadata": {
+		"authors": [
+			"Richard Evans"
+		]
+	},
 	"skinname-crosswalk": "Crosswalk",
 	"crosswalk-desc": "A Chameleon-based skin for moving between sites and tools across a family of wikis",
-	"crosswalk-marking-label": "Information marking"
+	"crosswalk-marking-label": "Information marking",
+	"crosswalk-mode-dark": "Dark mode",
+	"crosswalk-mode-light": "Light mode",
+	"crosswalk-person-label": "$1, user menu"
 }

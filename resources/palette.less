@@ -1,0 +1,198 @@
+/* Every color of the skin, once per mode. No other file contains a color. */
+
+.crosswalk-dark() {
+	color-scheme: dark;
+	--crosswalk-page: #0b0f1a;
+	--crosswalk-panel: #111626;
+	--crosswalk-field: #121831;
+	--crosswalk-box: #181e33;
+	--crosswalk-raised: #1b2340;
+	--crosswalk-line: #232a45;
+	--crosswalk-box-line: #2a3252;
+	--crosswalk-rule: #4e5468;
+	--crosswalk-edge: #7280ba;
+	--crosswalk-text: #f5f7ff;
+	--crosswalk-soft: #d5dcf3;
+	--crosswalk-muted: #aab2ca;
+	--crosswalk-link: #90b0ff;
+	--crosswalk-link-hover: #b8ccff;
+	--crosswalk-link-visited: #b9a8f0;
+	--crosswalk-link-new: #ff9d94;
+	--crosswalk-accent: #90b0ff;
+	--crosswalk-accent-hover: #b8ccff;
+	--crosswalk-on-accent: #0d1325;
+	--crosswalk-good: #1db954;
+	--crosswalk-bad: #ff8a80;
+	--crosswalk-bad-back: #3d1a22;
+	--crosswalk-warn: #f2c14e;
+	--crosswalk-warn-back: #35290f;
+	--crosswalk-good-back: #0f2f22;
+	--crosswalk-info-back: #17264d;
+	--crosswalk-shadow: rgba( 0, 0, 0, 0.6 );
+	--crosswalk-icon-filter: invert( 1 ) hue-rotate( 180deg );
+	--crosswalk-check: #4a74e8;
+	--crosswalk-logo-filter: brightness( 0 ) invert( 1 ) opacity( 0.55 );
+	--crosswalk-to-light: inline-flex;
+	--crosswalk-to-dark: none;
+}
+
+.crosswalk-light() {
+	color-scheme: light;
+	--crosswalk-page: #fafbff;
+	--crosswalk-panel: #f3f5fb;
+	--crosswalk-field: #fff;
+	--crosswalk-box: #fcfdff;
+	--crosswalk-raised: #e4e8f5;
+	--crosswalk-line: #e4e8f5;
+	--crosswalk-box-line: #d6dced;
+	--crosswalk-rule: #afb3c1;
+	--crosswalk-edge: #7182bd;
+	--crosswalk-text: #0d1325;
+	--crosswalk-soft: #1f2740;
+	--crosswalk-muted: #485168;
+	--crosswalk-link: #0030e0;
+	--crosswalk-link-hover: #001f94;
+	--crosswalk-link-visited: #5b3fa8;
+	--crosswalk-link-new: #b3141d;
+	--crosswalk-accent: #0030e0;
+	--crosswalk-accent-hover: #001f94;
+	--crosswalk-on-accent: #fff;
+	--crosswalk-good: #1a7f37;
+	--crosswalk-bad: #b3141d;
+	--crosswalk-bad-back: #fdeceb;
+	--crosswalk-warn: #7a5200;
+	--crosswalk-warn-back: #fdf2d5;
+	--crosswalk-good-back: #e2f5e8;
+	--crosswalk-info-back: #e3eaff;
+	--crosswalk-shadow: rgba( 13, 19, 37, 0.2 );
+	--crosswalk-icon-filter: none;
+	--crosswalk-check: #0030e0;
+	--crosswalk-logo-filter: none;
+	--crosswalk-to-light: none;
+	--crosswalk-to-dark: inline-flex;
+}
+
+:root {
+	--crosswalk-marking: #502b85;
+	--crosswalk-on-marking: #fff;
+	--crosswalk-ink: #202122; /* for parts that are drawn dark on light and then turned over */
+	--crosswalk-avatar: #8a5f1e;
+	--crosswalk-on-avatar: #fff;
+	--crosswalk-font: 'Crosswalk Inter', 'Inter', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+	.crosswalk-dark();
+}
+
+:root[ data-crosswalk-mode='light' ] {
+	.crosswalk-light();
+}
+
+@media ( prefers-color-scheme: light ) {
+	:root[ data-crosswalk-mode='auto' ] {
+		.crosswalk-light();
+	}
+}
+
+@media print {
+	:root[ data-crosswalk-mode ] {
+		.crosswalk-light();
+		--crosswalk-page: #fff;
+	}
+}
+
+/*
+ * The variables that MediaWiki (Codex, OOUI) and Bootstrap read, so that editors, forms, special
+ * pages and templates follow the mode without rules of their own.
+ */
+:root {
+	--color-base: var( --crosswalk-text );
+	--color-base--hover: var( --crosswalk-soft );
+	--color-base--subtle: var( --crosswalk-muted );
+	--color-emphasized: var( --crosswalk-text );
+	--color-subtle: var( --crosswalk-muted );
+	--color-placeholder: var( --crosswalk-muted );
+	--color-disabled: var( --crosswalk-edge );
+	--color-inverted: var( --crosswalk-on-accent );
+	--color-inverted-fixed: var( --crosswalk-on-accent );
+	--color-progressive: var( --crosswalk-link );
+	--color-progressive--hover: var( --crosswalk-link-hover );
+	--color-progressive--active: var( --crosswalk-link-hover );
+	--color-progressive--focus: var( --crosswalk-link );
+	--color-visited: var( --crosswalk-link-visited );
+	--color-destructive: var( --crosswalk-bad );
+	--color-destructive--hover: var( --crosswalk-bad );
+	--color-destructive--active: var( --crosswalk-bad );
+	--color-destructive--focus: var( --crosswalk-bad );
+	--color-destructive--visited: var( --crosswalk-link-new );
+	--color-error: var( --crosswalk-bad );
+	--color-warning: var( --crosswalk-warn );
+	--color-success: var( --crosswalk-good );
+	--color-notice: var( --crosswalk-text );
+	--color-content-added: var( --crosswalk-good );
+	--color-content-removed: var( --crosswalk-bad );
+	--background-color-base: var( --crosswalk-field );
+	--background-color-neutral: var( --crosswalk-raised );
+	--background-color-neutral-subtle: var( --crosswalk-panel );
+	--background-color-interactive: var( --crosswalk-raised );
+	--background-color-interactive--hover: var( --crosswalk-line );
+	--background-color-interactive--active: var( --crosswalk-line );
+	--background-color-interactive-subtle: var( --crosswalk-panel );
+	--background-color-interactive-subtle--hover: var( --crosswalk-raised );
+	--background-color-interactive-subtle--active: var( --crosswalk-raised );
+	--background-color-disabled: var( --crosswalk-rule );
+	--background-color-disabled-subtle: var( --crosswalk-panel );
+	--background-color-inverted: var( --crosswalk-text );
+	--background-color-progressive: var( --crosswalk-accent );
+	--background-color-progressive--hover: var( --crosswalk-accent-hover );
+	--background-color-progressive--active: var( --crosswalk-accent-hover );
+	--background-color-progressive--focus: var( --crosswalk-accent );
+	--background-color-progressive-subtle: var( --crosswalk-info-back );
+	--background-color-progressive-subtle--hover: var( --crosswalk-info-back );
+	--background-color-progressive-subtle--active: var( --crosswalk-info-back );
+	--background-color-destructive-subtle: var( --crosswalk-bad-back );
+	--background-color-error-subtle: var( --crosswalk-bad-back );
+	--background-color-warning-subtle: var( --crosswalk-warn-back );
+	--background-color-success-subtle: var( --crosswalk-good-back );
+	--background-color-notice-subtle: var( --crosswalk-panel );
+	--background-color-content-added: var( --crosswalk-good-back );
+	--background-color-content-removed: var( --crosswalk-bad-back );
+	--border-color-base: var( --crosswalk-edge );
+	--border-color-subtle: var( --crosswalk-box-line );
+	--border-color-muted: var( --crosswalk-line );
+	--border-color-interactive: var( --crosswalk-edge );
+	--border-color-disabled: var( --crosswalk-rule );
+	--border-color-inverted: var( --crosswalk-field );
+	--border-color-progressive: var( --crosswalk-accent );
+	--border-color-progressive--hover: var( --crosswalk-accent-hover );
+	--border-color-progressive--active: var( --crosswalk-accent-hover );
+	--border-color-progressive--focus: var( --crosswalk-accent );
+	--border-color-input--hover: var( --crosswalk-accent );
+	--background-color-input-binary--checked: var( --crosswalk-check );
+	--border-color-input-binary--checked: var( --crosswalk-check );
+	--border-color-error: var( --crosswalk-bad );
+	--border-color-warning: var( --crosswalk-warn );
+	--border-color-success: var( --crosswalk-good );
+	--border-color-notice: var( --crosswalk-rule );
+	--border-color-content-added: var( --crosswalk-good );
+	--border-color-content-removed: var( --crosswalk-bad );
+	--box-shadow-color-progressive--focus: var( --crosswalk-accent );
+	--box-shadow-color-progressive--active: var( --crosswalk-accent-hover );
+	--box-shadow-color-inverted: var( --crosswalk-field );
+}
+
+/* Bootstrap sets its own on :root in a sheet that comes later. */
+:root[ data-crosswalk-mode ] {
+	--bs-body-color: var( --crosswalk-text );
+	--bs-body-bg: var( --crosswalk-page );
+	--bs-emphasis-color: var( --crosswalk-text );
+	--bs-secondary-color: var( --crosswalk-muted );
+	--bs-secondary-bg: var( --crosswalk-raised );
+	--bs-tertiary-color: var( --crosswalk-muted );
+	--bs-tertiary-bg: var( --crosswalk-panel );
+	--bs-heading-color: var( --crosswalk-text );
+	--bs-link-color: var( --crosswalk-link );
+	--bs-link-hover-color: var( --crosswalk-link-hover );
+	--bs-code-color: var( --crosswalk-soft );
+	--bs-border-color: var( --crosswalk-box-line );
+	--bs-border-color-translucent: var( --crosswalk-box-line );
+	--bs-body-font-family: var( --crosswalk-font );
+}

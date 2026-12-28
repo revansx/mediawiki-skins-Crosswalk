@@ -1,0 +1,195 @@
+/* The wiki header, drop-down menus and footer: Chameleon's parts in this skin's colors. */
+
+.skin-crosswalk {
+	#mw-navigation {
+		/* Keeps the search field below an open user menu. */
+		position: relative;
+		z-index: 1;
+		padding: 8px 20px;
+		border: solid var( --crosswalk-marking );
+		border-width: 2px 0;
+		background: var( --crosswalk-panel );
+		box-shadow: none;
+		color: var( --crosswalk-text );
+
+		.navbar-nav:not( .right ) {
+			gap: 2px;
+			margin-left: -12px;
+		}
+
+		.navbar-nav:not( .right ) > div > .nav-link {
+			padding: 7px 12px;
+			border-radius: 8px;
+			color: var( --crosswalk-text );
+			font-weight: 500;
+			font-size: 14.5px;
+
+			&:hover,
+			&.show {
+				background: var( --crosswalk-raised );
+			}
+		}
+
+		.dropdown-toggle::after {
+			color: var( --crosswalk-muted );
+		}
+
+		.navbar-tool > a {
+			color: var( --crosswalk-muted );
+
+			&:hover {
+				color: var( --crosswalk-text );
+			}
+		}
+
+		.navbar-toggler {
+			border-color: var( --crosswalk-rule );
+			color: var( --crosswalk-muted );
+		}
+
+		a:focus-visible,
+		button:focus-visible {
+			outline: 2px solid var( --crosswalk-accent );
+			outline-offset: 2px;
+		}
+
+		#searchInput {
+			padding: 7px 14px;
+			border: 1px solid var( --crosswalk-edge );
+			border-right: 0;
+			border-radius: 12px 0 0 12px;
+			background: var( --crosswalk-field );
+			box-shadow: none;
+			color: var( --crosswalk-text );
+
+			&::placeholder {
+				color: var( --crosswalk-muted );
+				opacity: 1;
+			}
+		}
+
+		.search-btn {
+			border: 1px solid var( --crosswalk-edge );
+			border-left: 0;
+			border-radius: 0 12px 12px 0;
+			background: var( --crosswalk-field );
+			box-shadow: none;
+			color: var( --crosswalk-muted );
+
+			&:hover {
+				color: var( --crosswalk-accent );
+			}
+		}
+
+		.input-group:focus-within > * {
+			border-color: var( --crosswalk-accent );
+		}
+	}
+
+	.dropdown-menu {
+		padding: 6px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 12px;
+		background: var( --crosswalk-field );
+		box-shadow: 0 12px 40px var( --crosswalk-shadow );
+		color: var( --crosswalk-text );
+
+		a,
+		a:visited {
+			padding: 7px 12px;
+			border-radius: 8px;
+			color: var( --crosswalk-text );
+			font-size: 14px;
+			text-decoration: none;
+		}
+
+		a.new {
+			color: var( --crosswalk-link-new );
+		}
+
+		a:hover,
+		a:focus {
+			background: var( --crosswalk-accent );
+			color: var( --crosswalk-on-accent );
+		}
+	}
+
+	/* Without JavaScript, menus open on hover and keyboard focus. */
+	&.client-nojs .dropdown:hover > .dropdown-menu,
+	.client-nojs & .dropdown:hover > .dropdown-menu,
+	.client-nojs & .dropdown:focus-within > .dropdown-menu {
+		display: block;
+	}
+
+	/* Footer */
+	> .container-fluid {
+		color: var( --crosswalk-muted );
+		font-size: 13px;
+
+		a,
+		a:visited,
+		a.external {
+			color: var( --crosswalk-muted );
+			text-decoration: underline;
+			text-decoration-color: var( --crosswalk-rule );
+			text-underline-offset: 3px;
+		}
+
+		a:hover {
+			color: var( --crosswalk-accent );
+		}
+
+		.p-navbar {
+			padding: 0;
+			background: none;
+		}
+
+		.dropdown-toggle {
+			display: inline-block;
+			padding: 6px 12px;
+			border: 1px solid var( --crosswalk-line );
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 13px;
+			text-decoration: none;
+
+			&:hover,
+			&.show {
+				background: var( --crosswalk-raised );
+				color: var( --crosswalk-text );
+			}
+		}
+
+		.dropdown-menu a {
+			color: var( --crosswalk-text );
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				color: var( --crosswalk-on-accent );
+			}
+		}
+
+		#footer-info > div,
+		#footer-places > div {
+			font-size: 13px;
+		}
+
+		#footer-icons a {
+			border: 0;
+			background: none;
+		}
+
+		#footer-icons img {
+			filter: var( --crosswalk-logo-filter );
+		}
+	}
+}
+
+@media ( max-width: 800px ) {
+	.skin-crosswalk #mw-navigation {
+		position: sticky;
+		top: var( --crosswalk-marking-height );
+		z-index: 1020;
+	}
+}

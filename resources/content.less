@@ -1,0 +1,110 @@
+/* The page area. Rules are needed only where MediaWiki, Chameleon or Bootstrap use fixed colors. */
+
+.skin-crosswalk {
+	background: var( --crosswalk-page );
+	color: var( --crosswalk-text );
+	font-family: var( --crosswalk-font );
+
+	.mw-body {
+		a:not( .btn ):not( .oo-ui-buttonElement-button ) {
+			color: var( --crosswalk-link );
+
+			&:visited {
+				color: var( --crosswalk-link-visited );
+			}
+
+			&:hover {
+				color: var( --crosswalk-link-hover );
+			}
+
+			&.new {
+				color: var( --crosswalk-link-new );
+			}
+		}
+	}
+
+	.contentHeader .firstHeading {
+		border-bottom-color: var( --crosswalk-rule );
+	}
+
+	.wikitable,
+	.smwtable,
+	.catlinks,
+	.toc,
+	.mw_metadata,
+	div.thumbinner {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+		color: var( --crosswalk-text );
+	}
+
+	.wikitable > * > tr > th,
+	.wikitable > * > tr > td {
+		border-color: var( --crosswalk-box-line );
+	}
+
+	.wikitable > * > tr > th {
+		background-color: var( --crosswalk-raised );
+	}
+
+	pre,
+	code,
+	.mw-code {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+		color: var( --crosswalk-soft );
+	}
+
+	.mw-body h1,
+	.mw-body h2 {
+		border-bottom-color: var( --crosswalk-rule );
+	}
+
+	.wikitable > * > tr > th,
+	.toc .tocnumber {
+		color: var( --crosswalk-text );
+	}
+
+	hr {
+		border-color: var( --crosswalk-rule );
+	}
+
+	figure[ typeof~='mw:File/Thumb' ],
+	figure[ typeof~='mw:File/Frame' ],
+	figure[ typeof~='mw:File/Thumb' ] > *,
+	figure[ typeof~='mw:File/Frame' ] > * {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+	}
+}
+
+/* Message boxes, with the names used by MediaWiki and by Bootstrap */
+.crosswalk-notice( @back, @edge ) {
+	border-color: @edge;
+	background: @back;
+	color: var( --crosswalk-text );
+}
+
+.skin-crosswalk {
+	.successbox,
+	.alert-success {
+		.crosswalk-notice( var( --crosswalk-good-back ), var( --crosswalk-good ) );
+	}
+
+	.errorbox,
+	.alert-danger,
+	.alert-error {
+		.crosswalk-notice( var( --crosswalk-bad-back ), var( --crosswalk-bad ) );
+	}
+
+	.warningbox,
+	.alert-warning {
+		.crosswalk-notice( var( --crosswalk-warn-back ), var( --crosswalk-warn ) );
+	}
+
+	.infobox.alert,
+	.alert-info,
+	.alert-primary {
+		.crosswalk-notice( var( --crosswalk-info-back ), var( --crosswalk-accent ) );
+	}
+}

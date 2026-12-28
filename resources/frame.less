@@ -1,0 +1,268 @@
+/* Marking and top bar. The font is Inter (SIL Open Font License 1.1, see fonts/LICENSE.txt). */
+
+@font-face {
+	font-family: 'Crosswalk Inter';
+	font-weight: 400;
+	font-display: swap;
+	src: url( fonts/Inter-Regular.woff2 ) format( 'woff2' );
+}
+
+@font-face {
+	font-family: 'Crosswalk Inter';
+	font-weight: 600;
+	font-display: swap;
+	src: url( fonts/Inter-SemiBold.woff2 ) format( 'woff2' );
+}
+
+@font-face {
+	font-family: 'Crosswalk Inter';
+	font-weight: 700;
+	font-display: swap;
+	src: url( fonts/Inter-Bold.woff2 ) format( 'woff2' );
+}
+
+/* The part of the header that stays in place. The marking's height, 0 without one, is set by SkinCrosswalk. */
+:root {
+	--crosswalk-header-height: ~'calc( var( --crosswalk-marking-height, 0px ) + 120px )';
+}
+
+@media ( max-width: 800px ) {
+	:root {
+		--crosswalk-header-height: ~'calc( var( --crosswalk-marking-height, 0px ) + 49px )';
+	}
+}
+
+html {
+	background: var( --crosswalk-page );
+	/* Links to a heading stop below the header. */
+	scroll-padding-top: var( --crosswalk-header-height );
+}
+
+.crosswalk-header {
+	position: sticky;
+	top: 0;
+	z-index: 1030;
+	font-family: var( --crosswalk-font );
+}
+
+.crosswalk-marking {
+	height: 18px;
+	background: var( --crosswalk-marking );
+	color: var( --crosswalk-on-marking );
+	font-weight: 700;
+	font-size: 12.5px;
+	line-height: 18px;
+	letter-spacing: 0.03em;
+	text-align: center;
+}
+
+.crosswalk-topbar {
+	/* Above the wiki header, so the user menu can open over it. */
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	height: 60px;
+	padding: 0 20px;
+	background: var( --crosswalk-panel );
+	color: var( --crosswalk-text );
+	font-size: 15px;
+
+	.p-logo a {
+		display: block;
+		line-height: 0;
+	}
+
+	.p-logo img {
+		height: 40px;
+		width: auto;
+		max-width: 160px;
+		object-fit: contain;
+	}
+
+	:focus-visible {
+		outline: 2px solid var( --crosswalk-accent );
+		outline-offset: 2px;
+	}
+}
+
+.crosswalk-name {
+	overflow: hidden;
+	font-weight: 700;
+	font-size: 20px;
+	letter-spacing: -0.01em;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.crosswalk-topbar-end {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 14px;
+	margin-left: auto;
+}
+
+.crosswalk-mode,
+.crosswalk-login {
+	display: flex;
+	padding: 7px 14px;
+	border: 1px solid var( --crosswalk-line );
+	border-radius: 10px;
+	background: none;
+	color: var( --crosswalk-muted );
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 20px;
+
+	&:hover {
+		border-color: var( --crosswalk-edge );
+		color: var( --crosswalk-text );
+		text-decoration: none;
+	}
+}
+
+.client-nojs .crosswalk-mode {
+	display: none;
+}
+
+.crosswalk-to-light,
+.crosswalk-to-dark {
+	align-items: center;
+	gap: 8px;
+}
+
+.crosswalk-to-light {
+	display: var( --crosswalk-to-light );
+}
+
+.crosswalk-to-dark {
+	display: var( --crosswalk-to-dark );
+}
+
+.crosswalk-icon {
+	width: 18px;
+	height: 18px;
+	background: currentColor;
+	mask: center / contain no-repeat;
+}
+
+.crosswalk-to-light .crosswalk-icon {
+	mask-image: url( images/sun.svg );
+}
+
+.crosswalk-to-dark .crosswalk-icon {
+	mask-image: url( images/moon.svg );
+}
+
+.crosswalk-topbar .mw-echo-notifications-badge {
+	filter: var( --crosswalk-icon-filter );
+}
+
+.crosswalk-person-button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 3px 8px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: inherit;
+	text-align: left;
+
+	&:hover,
+	&.show {
+		background: var( --crosswalk-raised );
+	}
+
+	&::after {
+		width: 7px;
+		height: 7px;
+		margin: -4px 4px 0 6px;
+		border: solid var( --crosswalk-muted );
+		border-width: 0 2px 2px 0;
+		content: '';
+		transform: rotate( 45deg );
+	}
+}
+
+.crosswalk-initials {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var( --crosswalk-avatar );
+	color: var( --crosswalk-on-avatar );
+	font-weight: 700;
+	font-size: 13px;
+}
+
+.crosswalk-person-text {
+	b,
+	span {
+		display: block;
+		white-space: nowrap;
+	}
+
+	b {
+		font-weight: 600;
+		font-size: 14.5px;
+		line-height: 18px;
+	}
+
+	span {
+		color: var( --crosswalk-muted );
+		font-size: 13px;
+		line-height: 17px;
+	}
+}
+
+/* Small screens: the marking and the wiki header stay, the top bar scrolls away. */
+@media ( max-width: 800px ) {
+	.crosswalk-header {
+		display: contents;
+	}
+
+	.crosswalk-marking {
+		position: sticky;
+		top: 0;
+		z-index: 1031;
+	}
+
+	.crosswalk-topbar {
+		z-index: 1021;
+		gap: 10px;
+		padding: 0 12px;
+	}
+
+	.crosswalk-name {
+		font-size: 18px;
+	}
+
+	.crosswalk-topbar-end {
+		gap: 8px;
+	}
+
+	.crosswalk-person-text {
+		display: none;
+	}
+}
+
+@media ( max-width: 480px ) {
+	.crosswalk-mode {
+		padding: 8px;
+	}
+
+	/* Still read by screen readers */
+	.crosswalk-mode-text {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip-path: inset( 50% );
+		white-space: nowrap;
+	}
+}

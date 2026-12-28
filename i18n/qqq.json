@@ -1,6 +1,13 @@
 {
-	"@metadata": { "authors": [ "Richard Evans" ] },
+	"@metadata": {
+		"authors": [
+			"Richard Evans"
+		]
+	},
 	"skinname-crosswalk": "{{name}}",
 	"crosswalk-desc": "{{Desc|name=Crosswalk}}",
-	"crosswalk-marking-label": "Label that screen readers announce for the information marking, such as \"CUI\", at the top of the page"
+	"crosswalk-marking-label": "Label that screen readers announce for the information marking at the top of the page",
+	"crosswalk-mode-dark": "Button that switches the page to dark colors",
+	"crosswalk-mode-light": "Button that switches the page to light colors",
+	"crosswalk-person-label": "Label that screen readers announce for the button that opens the user menu.\n\nParameters:\n* $1 - the person's name, followed by organization and employer if known"
 }
