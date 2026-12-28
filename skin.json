@@ -1,0 +1,63 @@
+{
+	"name": "Crosswalk",
+	"namemsg": "skinname-crosswalk",
+	"type": "skin",
+	"author": [ "Richard Evans" ],
+	"version": "0.1.0",
+	"descriptionmsg": "crosswalk-desc",
+	"license-name": "GPL-3.0-or-later",
+	"requires": {
+		"MediaWiki": ">= 1.43.0",
+		"skins": {
+			"chameleon": "~6.0"
+		}
+	},
+	"AutoloadNamespaces": {
+		"Skins\\Crosswalk\\": "src/"
+	},
+	"MessagesDirs": {
+		"Crosswalk": [ "i18n" ]
+	},
+	"config": {
+		"CrosswalkMarking": {
+			"value": "",
+			"description": "Information marking shown at the very top of every page, such as \"CUI\". Empty shows none. A label, not an access control."
+		}
+	},
+	"ValidSkinNames": {
+		"crosswalk": {
+			"class": "Skins\\Crosswalk\\SkinCrosswalk",
+			"args": [
+				{
+					"name": "crosswalk",
+					"responsive": true,
+					"bodyOnly": true,
+					"styles": [
+						"skins.chameleon",
+						"skins.crosswalk.styles",
+						"zzz.ext.bootstrap.styles"
+					]
+				}
+			]
+		}
+	},
+	"ResourceModules": {
+		"skins.crosswalk.styles": {
+			"styles": [ "frame.css" ]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources",
+		"remoteSkinPath": "Crosswalk/resources"
+	},
+	"ResourceModuleSkinStyles": {
+		"crosswalk": {
+			"localBasePath": "../../extensions/SemanticMediaWiki/res",
+			"remoteExtPath": "SemanticMediaWiki/res",
+			"+ext.smw.styles": "smw/ext.smw.skin-chameleon.css",
+			"+smw.tableprinter.datatable": "smw/printer/ext.smw.tableprinter.skin-chameleon.css",
+			"+smw.tableprinter.datatable.styles": "smw/printer/ext.smw.tableprinter.skin-chameleon.css"
+		}
+	},
+	"manifest_version": 2
+}

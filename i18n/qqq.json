@@ -1,0 +1,6 @@
+{
+	"@metadata": { "authors": [ "Richard Evans" ] },
+	"skinname-crosswalk": "{{name}}",
+	"crosswalk-desc": "{{Desc|name=Crosswalk}}",
+	"crosswalk-marking-label": "Label that screen readers announce for the information marking, such as \"CUI\", at the top of the page"
+}

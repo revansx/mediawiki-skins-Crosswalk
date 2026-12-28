@@ -1,0 +1,15 @@
+.crosswalk-marking {
+	height: 18px;
+	background: #502b85;
+	color: #fff;
+	font: 700 12.5px/18px sans-serif;
+	letter-spacing: 0.03em;
+	text-align: center;
+}
+
+/* Chameleon's own sticky script only runs for the skin name "chameleon". */
+.skin-crosswalk #mw-navigation {
+	position: sticky;
+	top: 0;
+	z-index: 1030;
+}
