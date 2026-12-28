@@ -6,7 +6,8 @@
 	--crosswalk-right: 0px;
 }
 
-:root:has( .crosswalk-pane-comments ) {
+:root:has( .crosswalk-pane-comments ),
+:root:has( .crosswalk-pane-fixed ) {
 	--crosswalk-right: var( --crosswalk-bar );
 }
 
@@ -47,7 +48,8 @@
 	}
 }
 
-.crosswalk-pane {
+.crosswalk-pane,
+.crosswalk-pane-fixed {
 	position: fixed;
 	z-index: 1010;
 	top: var( --crosswalk-panes-top, var( --crosswalk-header-height ) );
@@ -73,6 +75,12 @@
 	border-right: 1px solid var( --crosswalk-line );
 }
 
+/* The bar of a page that does not exist yet. It never opens. */
+.crosswalk-pane-fixed {
+	right: 0;
+	border-left: 1px solid var( --crosswalk-line );
+}
+
 .crosswalk-pane-comments {
 	--crosswalk-width: var( --crosswalk-comments-width );
 	right: 0;
@@ -93,7 +101,7 @@
 	font-size: 13px;
 	letter-spacing: 0.02em;
 
-	&:hover {
+	button&:hover {
 		background: var( --crosswalk-raised );
 		color: var( --crosswalk-text );
 	}
@@ -105,6 +113,7 @@
 }
 
 .crosswalk-pane-name {
+	white-space: nowrap;
 	writing-mode: vertical-rl;
 }
 
@@ -580,7 +589,8 @@
 }
 
 @media print {
-	.crosswalk-pane {
+	.crosswalk-pane,
+	.crosswalk-pane-fixed {
 		display: none;
 	}
 }

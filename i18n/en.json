@@ -43,5 +43,6 @@
 	"crosswalk-like": "Like",
 	"crosswalk-edited": "$1 (edited)",
 	"crosswalk-match": "Match my computer",
-	"crosswalk-match-hint": "Follow the light or dark setting of this computer or phone"
+	"crosswalk-match-hint": "Follow the light or dark setting of this computer or phone",
+	"crosswalk-page-comments-missing": "Page Comments (page not created yet)"
 }

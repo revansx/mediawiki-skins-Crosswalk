@@ -43,5 +43,6 @@
 	"crosswalk-like": "Button that votes for a comment",
 	"crosswalk-edited": "Time of a comment that was changed later.\n\nParameters:\n* $1 - when it was posted",
 	"crosswalk-match": "Button that makes the page follow the light or dark setting of the computer",
-	"crosswalk-match-hint": "Tooltip of the button {{msg-mw|crosswalk-match}}"
+	"crosswalk-match-hint": "Tooltip of the button {{msg-mw|crosswalk-match}}",
+	"crosswalk-page-comments-missing": "Shown on the closed right pane of a page that does not exist yet, in place of {{msg-mw|crosswalk-page-comments}}"
 }

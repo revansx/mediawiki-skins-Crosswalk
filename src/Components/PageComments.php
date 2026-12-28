@@ -35,7 +35,7 @@ class PageComments extends Pane {
 		// special pages, redirects, missing pages and pages with <no-comment-streams />.
 		$data = $skin->getOutput()->getJsConfigVars()['CommentStreams'] ?? null;
 		if ( $data === null ) {
-			return '';
+			return $this->isNotCreatedYet() ? $this->makeFixedBar() : '';
 		}
 
 		$count = 0;
@@ -64,6 +64,35 @@ class PageComments extends Pane {
 		}
 
 		return $title && $title->canExist() && !$this->getSkin()->getAuthority()->definitelyCan( 'read', $title );
+	}
+
+	/**
+	 * Whether this is the view of a missing page that would have comments if it existed.
+	 */
+	private function isNotCreatedYet(): bool {
+		$skin = $this->getSkin();
+		$title = $skin->getTitle();
+		$namespaces = $skin->getConfig()->get( 'CommentStreamsAllowedNamespaces' ) ??
+			$skin->getConfig()->get( 'ContentNamespaces' );
+
+		return $title && $title->canExist() && !$title->exists() &&
+			$skin->getActionName() === 'view' && $title->inNamespaces( (array)$namespaces );
+	}
+
+	/**
+	 * The closed bar alone. There is nothing to open, so it is not a button.
+	 */
+	private function makeFixedBar(): string {
+		$text = $this->getSkin()->msg( 'crosswalk-page-comments-missing' )->text();
+
+		return $this->indent() . Html::rawElement(
+			'aside',
+			[ 'class' => 'crosswalk-pane-fixed noprint', 'aria-label' => $text ],
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-bar' ],
+				Icon::getHtml( 'comments' ) .
+				Html::element( 'span', [ 'class' => 'crosswalk-pane-name' ], $text )
+			)
+		);
 	}
 
 	private function make( int $count, string $content ): string {
