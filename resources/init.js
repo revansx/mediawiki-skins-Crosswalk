@@ -3,8 +3,19 @@
  */
 const settings = require( './settings.js' ),
 	root = document.documentElement,
+	marking = document.querySelector( '.crosswalk-marking' ),
 	modeButton = document.querySelector( '.crosswalk-mode' ),
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
+
+/* A long marking wraps, more so on a small screen. Everything below it moves down to match. */
+if ( marking ) {
+	const editorOffset = mw.config.get( 'wgVisualEditorToolbarScrollOffset' ) -
+			parseInt( root.style.getPropertyValue( '--crosswalk-marking-height' ), 10 );
+	new ResizeObserver( () => {
+		root.style.setProperty( '--crosswalk-marking-height', marking.offsetHeight + 'px' );
+		mw.config.set( 'wgVisualEditorToolbarScrollOffset', editorOffset + marking.offsetHeight );
+	} ).observe( marking );
+}
 
 function markChoice() {
 	toggle.forEach( ( link ) => {

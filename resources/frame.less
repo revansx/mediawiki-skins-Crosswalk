@@ -21,7 +21,8 @@
 	src: url( fonts/Inter-Bold.woff2 ) format( 'woff2' );
 }
 
-/* The part of the header that stays in place. The marking's height, 0 without one, is set by SkinCrosswalk. */
+/* The part of the header that stays in place. The marking's height, 0 without one, is set by
+   SkinCrosswalk, and by init.js if the text needs more than one line. */
 :root {
 	--crosswalk-header-height: ~'calc( var( --crosswalk-marking-height, 0px ) + 120px )';
 }
@@ -46,7 +47,8 @@ html {
 }
 
 .crosswalk-marking {
-	height: 18px;
+	min-height: 18px;
+	padding: 0 12px;
 	background: var( --crosswalk-marking );
 	color: var( --crosswalk-on-marking );
 	font-weight: 700;
@@ -54,6 +56,8 @@ html {
 	line-height: 18px;
 	letter-spacing: 0.03em;
 	text-align: center;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
 }
 
 .crosswalk-topbar {
