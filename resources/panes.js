@@ -228,4 +228,6 @@ if ( header ) {
 	window.addEventListener( 'resize', place );
 	place();
 }
-narrow.addEventListener( 'change', () => all.forEach( ( pane ) => pane.update() ) );
+const updateAll = () => all.forEach( ( pane ) => pane.update() );
+narrow.addEventListener( 'change', updateAll );
+root.addEventListener( 'crosswalk-settings', updateAll );

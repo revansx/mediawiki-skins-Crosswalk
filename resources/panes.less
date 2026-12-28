@@ -176,7 +176,7 @@
 	padding: 16px 20px 8px;
 
 	h2 {
-		flex: 1;
+		flex: 1 0 auto;
 		margin: 0;
 		padding: 0;
 		border: 0;
@@ -188,7 +188,8 @@
 	}
 }
 
-.crosswalk-switch {
+.crosswalk-switch,
+.crosswalk-match {
 	padding: 5px 11px;
 	border: 1px solid var( --crosswalk-line );
 	border-radius: 8px;
@@ -202,7 +203,8 @@
 		color: var( --crosswalk-text );
 	}
 
-	&[ aria-pressed='true' ] {
+	&[ aria-pressed='true' ],
+	:root[ data-crosswalk-mode='auto' ] &.crosswalk-match {
 		border-color: var( --crosswalk-accent );
 		background: var( --crosswalk-accent );
 		color: var( --crosswalk-on-accent );
@@ -473,13 +475,17 @@
 }
 
 .crosswalk-mode-row {
+	display: flex;
 	flex: none;
-	padding: 8px 10px;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 20px 8px 10px;
 	border-top: 1px solid var( --crosswalk-line );
 }
 
 .crosswalk-mode {
-	width: 100%;
+	flex: 1 0 auto;
 	padding: 10px 12px;
 	border: 0;
 	border-radius: 8px;

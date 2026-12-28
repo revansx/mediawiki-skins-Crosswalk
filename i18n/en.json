@@ -41,5 +41,7 @@
 	"crosswalk-comment-text": "Your comment text:",
 	"crosswalk-default-title": "General Comment",
 	"crosswalk-like": "Like",
-	"crosswalk-edited": "$1 (edited)"
+	"crosswalk-edited": "$1 (edited)",
+	"crosswalk-match": "Match my computer",
+	"crosswalk-match-hint": "Follow the light or dark setting of this computer or phone"
 }

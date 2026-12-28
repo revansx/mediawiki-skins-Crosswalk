@@ -11,6 +11,12 @@ function read() {
 	return new URLSearchParams( match ? decodeURIComponent( match[ 1 ] ) : '' );
 }
 
+function write( values ) {
+	document.cookie = COOKIE + '=' + encodeURIComponent( values.toString() ) +
+		'; path=/; max-age=' + SECONDS + '; samesite=lax' +
+		( location.protocol === 'https:' ? '; secure' : '' );
+}
+
 module.exports = {
 	/**
 	 * @param {string} name
@@ -25,8 +31,14 @@ module.exports = {
 	set: ( name, value ) => {
 		const values = read();
 		values.set( name, value );
-		document.cookie = COOKIE + '=' + encodeURIComponent( values.toString() ) +
-			'; path=/; max-age=' + SECONDS + '; samesite=lax' +
-			( location.protocol === 'https:' ? '; secure' : '' );
+		write( values );
+	},
+
+	/** Starts the cookie's time again. Some browsers keep one written by a script for only a week. */
+	renew: () => {
+		const values = read();
+		if ( values.toString() ) {
+			write( values );
+		}
 	}
 };

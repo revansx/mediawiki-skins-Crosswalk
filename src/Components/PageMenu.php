@@ -144,7 +144,17 @@ class PageMenu extends Pane {
 
 		return Html::rawElement( 'div', [ 'class' => 'crosswalk-mode-row' ],
 			Html::rawElement( 'button', [ 'type' => 'button', 'class' => 'crosswalk-mode' ],
-				$label( 'light', 'sun' ) . $label( 'dark', 'moon' ) )
+				$label( 'light', 'sun' ) . $label( 'dark', 'moon' ) ) .
+			Html::element(
+				'button',
+				[
+					'type' => 'button',
+					'class' => 'crosswalk-match',
+					'aria-pressed' => $this->getSkin()->getSettings()->getMode() === 'auto' ? 'true' : 'false',
+					'title' => $this->getSkin()->msg( 'crosswalk-match-hint' )->text()
+				],
+				$this->getSkin()->msg( 'crosswalk-match' )->text()
+			)
 		);
 	}
 

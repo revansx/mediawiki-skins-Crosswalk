@@ -41,5 +41,7 @@
 	"crosswalk-comment-text": "Label of the text field of a new comment topic",
 	"crosswalk-default-title": "Title that a new comment topic starts with",
 	"crosswalk-like": "Button that votes for a comment",
-	"crosswalk-edited": "Time of a comment that was changed later.\n\nParameters:\n* $1 - when it was posted"
+	"crosswalk-edited": "Time of a comment that was changed later.\n\nParameters:\n* $1 - when it was posted",
+	"crosswalk-match": "Button that makes the page follow the light or dark setting of the computer",
+	"crosswalk-match-hint": "Tooltip of the button {{msg-mw|crosswalk-match}}"
 }
