@@ -1,0 +1,580 @@
+/* Page Menu and Page Comments: thin bars at the sides that open over the page. */
+
+:root {
+	--crosswalk-bar: 50px;
+	--crosswalk-left: var( --crosswalk-bar );
+	--crosswalk-right: 0px;
+}
+
+:root:has( .crosswalk-pane-comments ) {
+	--crosswalk-right: var( --crosswalk-bar );
+}
+
+@media ( max-width: 800px ) {
+	:root {
+		--crosswalk-bar: 36px;
+	}
+}
+
+/* "Make room" applies while the pane is open. The first drawing of the page has no script yet. */
+@media ( min-width: 801px ) {
+	:root[ data-crosswalk-menu='pin room' ],
+	:root[ data-crosswalk-menu='room' ].crosswalk-menu-open {
+		--crosswalk-left: var( --crosswalk-menu-width );
+	}
+
+	:root[ data-crosswalk-comments='pin room' ]:has( .crosswalk-pane-comments ),
+	:root[ data-crosswalk-comments='room' ].crosswalk-comments-open:has( .crosswalk-pane-comments ) {
+		--crosswalk-right: var( --crosswalk-comments-width );
+	}
+}
+
+@media screen {
+	.skin-crosswalk {
+		padding: 0 var( --crosswalk-right ) 0 var( --crosswalk-left );
+	}
+
+	.crosswalk-header {
+		margin: 0 ~'calc( -1 * var( --crosswalk-right ) )' 0 ~'calc( -1 * var( --crosswalk-left ) )';
+	}
+}
+
+@media screen and ( max-width: 800px ) {
+	.crosswalk-marking,
+	.crosswalk-topbar,
+	.skin-crosswalk #mw-navigation {
+		margin: 0 ~'calc( -1 * var( --crosswalk-right ) )' 0 ~'calc( -1 * var( --crosswalk-left ) )';
+	}
+}
+
+.crosswalk-pane {
+	position: fixed;
+	z-index: 1010;
+	top: var( --crosswalk-panes-top, var( --crosswalk-header-height ) );
+	bottom: 0;
+	display: flex;
+	overflow: clip;
+	width: var( --crosswalk-bar );
+	background: var( --crosswalk-panel );
+	color: var( --crosswalk-text );
+	font-size: 15px;
+	font-family: var( --crosswalk-font );
+	transition: width 0.16s;
+
+	:focus-visible {
+		outline: 2px solid var( --crosswalk-accent );
+		outline-offset: -2px;
+	}
+}
+
+.crosswalk-pane-menu {
+	--crosswalk-width: var( --crosswalk-menu-width );
+	left: 0;
+	border-right: 1px solid var( --crosswalk-line );
+}
+
+.crosswalk-pane-comments {
+	--crosswalk-width: var( --crosswalk-comments-width );
+	right: 0;
+	border-left: 1px solid var( --crosswalk-line );
+}
+
+.crosswalk-pane-bar {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	padding: 16px 0;
+	border: 0;
+	background: none;
+	color: var( --crosswalk-muted );
+	font-weight: 600;
+	font-size: 13px;
+	letter-spacing: 0.02em;
+
+	&:hover {
+		background: var( --crosswalk-raised );
+		color: var( --crosswalk-text );
+	}
+
+	.crosswalk-icon {
+		width: 22px;
+		height: 22px;
+	}
+}
+
+.crosswalk-pane-name {
+	writing-mode: vertical-rl;
+}
+
+.crosswalk-count {
+	min-width: 22px;
+	padding: 2px 6px;
+	border-radius: 11px;
+	background: var( --crosswalk-accent );
+	color: var( --crosswalk-on-accent );
+	font-size: 12px;
+	line-height: 18px;
+
+	&[ hidden ] {
+		display: none;
+	}
+}
+
+.crosswalk-pane-inner,
+.crosswalk-grip {
+	display: none;
+}
+
+.crosswalk-pane-open() {
+	width: ~'min( var( --crosswalk-width ), 100vw - 2 * var( --crosswalk-bar ) )';
+	box-shadow: 0 0 40px var( --crosswalk-shadow );
+
+	.crosswalk-pane-bar {
+		display: none;
+	}
+
+	.crosswalk-pane-inner {
+		display: flex;
+	}
+
+	.crosswalk-grip {
+		display: block;
+	}
+}
+
+.crosswalk-pane.crosswalk-open,
+.client-nojs .crosswalk-pane:hover,
+.client-nojs .crosswalk-pane:focus-within {
+	.crosswalk-pane-open();
+}
+
+@media ( min-width: 801px ) {
+	[ data-crosswalk-menu~='pin' ] .crosswalk-pane-menu,
+	[ data-crosswalk-comments~='pin' ] .crosswalk-pane-comments {
+		.crosswalk-pane-open();
+	}
+
+	[ data-crosswalk-menu~='room' ] .crosswalk-pane-menu,
+	[ data-crosswalk-comments~='room' ] .crosswalk-pane-comments {
+		box-shadow: none;
+	}
+}
+
+.crosswalk-pane-inner {
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.crosswalk-pane-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 20px 8px;
+
+	h2 {
+		flex: 1;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: var( --crosswalk-text );
+		font-weight: 700;
+		font-size: 20px;
+		font-family: inherit;
+		line-height: 1.3;
+	}
+}
+
+.crosswalk-switch {
+	padding: 5px 11px;
+	border: 1px solid var( --crosswalk-line );
+	border-radius: 8px;
+	background: none;
+	color: var( --crosswalk-muted );
+	font-weight: 600;
+	font-size: 13px;
+
+	&:hover {
+		border-color: var( --crosswalk-edge );
+		color: var( --crosswalk-text );
+	}
+
+	&[ aria-pressed='true' ] {
+		border-color: var( --crosswalk-accent );
+		background: var( --crosswalk-accent );
+		color: var( --crosswalk-on-accent );
+	}
+}
+
+.client-nojs .crosswalk-switch,
+.client-nojs .crosswalk-find,
+.client-nojs .crosswalk-mode-row,
+.client-nojs .crosswalk-pane .crosswalk-grip {
+	display: none;
+}
+
+/* Small screens have no room to make, and a pinned pane would hide the page. */
+@media ( max-width: 800px ) {
+	.crosswalk-switch {
+		display: none;
+	}
+}
+
+.crosswalk-pane-scroll {
+	flex: 1;
+	position: relative;
+	overflow: auto;
+	min-height: 0;
+	padding: 0 10px 24px;
+	overscroll-behavior: contain;
+	scrollbar-color: var( --crosswalk-scrollbar ) transparent;
+}
+
+/* The edge that resizes a pane has a strip of its own beside the scrollbar, so both can be grabbed. */
+.crosswalk-pane-menu .crosswalk-pane-scroll {
+	margin-right: 10px;
+}
+
+.crosswalk-pane-comments .crosswalk-pane-scroll {
+	margin-left: 2px;
+	padding: 12px 20px 24px;
+}
+
+.crosswalk-grip {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 8px;
+	cursor: col-resize;
+	touch-action: none;
+
+	&::after {
+		position: absolute;
+		top: ~'calc( 50% - 18px )';
+		left: 3px;
+		width: 3px;
+		height: 36px;
+		border-radius: 2px;
+		background: var( --crosswalk-rule );
+		content: '';
+	}
+
+	&:hover,
+	&:focus-visible {
+		outline: 0;
+		background: var( --crosswalk-accent );
+	}
+
+	&:hover::after,
+	&:focus-visible::after {
+		background: var( --crosswalk-on-accent );
+	}
+}
+
+.crosswalk-pane-menu .crosswalk-grip {
+	right: 0;
+}
+
+.crosswalk-pane-comments .crosswalk-grip {
+	left: 0;
+}
+
+.crosswalk-sizing {
+	cursor: col-resize;
+	user-select: none;
+
+	.crosswalk-pane {
+		transition: none;
+	}
+}
+
+/* ---------- Page Menu ---------- */
+
+.crosswalk-find {
+	position: sticky;
+	z-index: 1;
+	top: 0;
+	margin: 0 -10px;
+	padding: 8px 14px 12px;
+	background: var( --crosswalk-panel );
+
+	input {
+		width: 100%;
+		padding: 11px 16px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 14px;
+		background: var( --crosswalk-field );
+		color: var( --crosswalk-text );
+
+		&::placeholder {
+			color: var( --crosswalk-muted );
+			opacity: 1;
+		}
+	}
+}
+
+#crosswalk-found {
+	overflow: auto;
+	max-height: 50vh;
+	margin-top: 6px;
+	padding: 6px;
+	border: 1px solid var( --crosswalk-edge );
+	border-radius: 12px;
+	background: var( --crosswalk-field );
+	color: var( --crosswalk-muted );
+	font-size: 14px;
+	scrollbar-color: var( --crosswalk-scrollbar ) transparent;
+
+	&[ hidden ] {
+		display: none;
+	}
+
+	a {
+		padding: 9px 12px;
+
+		&[ aria-selected='true' ] {
+			background: var( --crosswalk-accent );
+			color: var( --crosswalk-on-accent );
+
+			span {
+				color: inherit;
+			}
+		}
+	}
+}
+
+.skin-crosswalk .crosswalk-pane-menu {
+	details {
+		margin: 0 0 2px;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 12px;
+		border-radius: 8px;
+		font-weight: 500;
+		font-size: 15.5px;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&:hover {
+			background: var( --crosswalk-raised );
+		}
+
+		&::after {
+			width: 7px;
+			height: 7px;
+			margin: 0 4px 0 auto;
+			border: solid var( --crosswalk-muted );
+			border-width: 0 2px 2px 0;
+			content: '';
+			transform: rotate( -45deg );
+			transition: transform 0.14s;
+		}
+	}
+
+	[ open ] > summary {
+		font-weight: 600;
+
+		&::after {
+			transform: rotate( 45deg );
+		}
+	}
+
+	summary > .crosswalk-icon {
+		color: var( --crosswalk-muted );
+	}
+
+	summary:hover > .crosswalk-icon,
+	[ open ] > summary > .crosswalk-icon {
+		color: var( --crosswalk-accent );
+	}
+
+	details ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	details a,
+	#crosswalk-found a {
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		border-radius: 8px;
+		color: var( --crosswalk-soft );
+		font-size: 14px;
+		line-height: 20px;
+		text-decoration: none;
+
+		> span + span {
+			flex: none;
+			color: var( --crosswalk-muted );
+			font-size: 12px;
+			white-space: nowrap;
+		}
+
+		&:hover {
+			background: var( --crosswalk-raised );
+			color: var( --crosswalk-text );
+		}
+	}
+
+	details a {
+		padding: 7px 12px 7px 44px;
+
+		&[ aria-current ] {
+			background: var( --crosswalk-accent );
+			color: var( --crosswalk-on-accent );
+			font-weight: 600;
+		}
+	}
+
+	#crosswalk-found a[ aria-selected='true' ] {
+		background: var( --crosswalk-accent );
+		color: var( --crosswalk-on-accent );
+
+		> span {
+			color: inherit;
+		}
+	}
+}
+
+.crosswalk-menu-of {
+	margin: 14px 4px 6px;
+	padding: 14px 8px 2px;
+	border-top: 1px solid var( --crosswalk-rule );
+	color: var( --crosswalk-muted );
+	font-weight: 600;
+	font-size: 13px;
+	font-family: inherit;
+
+	/* No line above the first thing in the menu */
+	&:first-child {
+		margin-top: 0;
+		padding-top: 4px;
+		border-top: 0;
+	}
+}
+
+.crosswalk-hint {
+	padding: 4px 12px 12px;
+	color: var( --crosswalk-muted );
+	font-size: 14px;
+}
+
+.crosswalk-mode-row {
+	flex: none;
+	padding: 8px 10px;
+	border-top: 1px solid var( --crosswalk-line );
+}
+
+.crosswalk-mode {
+	width: 100%;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: inherit;
+	font-weight: 500;
+	font-size: 15.5px;
+	text-align: left;
+
+	&:hover {
+		background: var( --crosswalk-raised );
+	}
+
+	.crosswalk-icon {
+		color: var( --crosswalk-muted );
+	}
+}
+
+.crosswalk-to-light,
+.crosswalk-to-dark {
+	align-items: center;
+	gap: 12px;
+}
+
+.crosswalk-to-light {
+	display: var( --crosswalk-to-light );
+}
+
+.crosswalk-to-dark {
+	display: var( --crosswalk-to-dark );
+}
+
+.crosswalk-user {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 18px;
+	border-top: 1px solid var( --crosswalk-line );
+
+	> a:first-child {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.crosswalk-person-text {
+		min-width: 0;
+
+		b,
+		span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	.echo-icons {
+		display: flex;
+		flex: none;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mw-echo-notifications-badge {
+		filter: var( --crosswalk-icon-filter );
+	}
+}
+
+.crosswalk-preferences {
+	padding: 8px;
+	border-radius: 8px;
+	color: var( --crosswalk-muted );
+	line-height: 0;
+
+	&:hover {
+		background: var( --crosswalk-raised );
+		color: var( --crosswalk-text );
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.crosswalk-pane,
+	.skin-crosswalk .crosswalk-pane-menu summary::after {
+		transition: none;
+	}
+}
+
+@media print {
+	.crosswalk-pane {
+		display: none;
+	}
+}

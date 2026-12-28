@@ -3,8 +3,11 @@
 namespace Skins\Crosswalk;
 
 use MediaWiki\Html\Html;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use Skins\Chameleon\Chameleon;
+use Skins\Crosswalk\Navigation\MenuPages;
+use Skins\Crosswalk\Navigation\Navigation;
 
 /**
  * Chameleon with Crosswalk's own page layout and page parts.
@@ -22,6 +25,10 @@ class SkinCrosswalk extends Chameleon {
 
 	/** @inheritDoc */
 	public $stylename = 'Crosswalk';
+
+	private ?Navigation $navigation = null;
+
+	private ?Settings $settings = null;
 
 	/**
 	 * @param array $options Skin options from skin.json
@@ -45,30 +52,58 @@ class SkinCrosswalk extends Chameleon {
 		return parent::getPageClasses( $title ) . ' skin-chameleon';
 	}
 
+	public function getSettings(): Settings {
+		return $this->settings ??= new Settings( $this->getConfig(), $this->getRequest() );
+	}
+
+	public function getNavigation(): Navigation {
+		$services = MediaWikiServices::getInstance();
+
+		return $this->navigation ??= new Navigation(
+			$this->getContext(),
+			new MenuPages(
+				$services->getWikiPageFactory(),
+				$services->getMessageCache(),
+				$services->getUserGroupManager(),
+				$services->getHookContainer()
+			),
+			$services->getInterwikiLookup()
+		);
+	}
+
 	/**
-	 * The mode is on the html element from the start, so a page never flashes the wrong colors.
+	 * The person's choices are on the html element from the start, so a page never flashes the
+	 * wrong colors or jumps when a pane is pinned open.
 	 *
 	 * @inheritDoc
 	 */
 	public function getHtmlElementAttributes() {
-		$marking = $this->getMarkingHeight();
-
-		return parent::getHtmlElementAttributes() + [
-			'style' => "--crosswalk-marking-height:{$marking}px",
-			'data-crosswalk-mode' => ( new Settings( $this->getConfig(), $this->getRequest() ) )->getMode()
+		$settings = $this->getSettings();
+		$style = "--crosswalk-marking-height:{$this->getMarkingHeight()}px";
+		$attributes = [
+			'data-crosswalk-mode' => $settings->getMode(),
+			'data-crosswalk-by' => $settings->getChoice()
 		];
+
+		foreach ( Settings::PANES as $name ) {
+			$pane = $settings->getPane( $name );
+			$style .= ";--crosswalk-$name-width:{$pane['width']}px";
+			$attributes["data-crosswalk-$name"] =
+				trim( ( $pane['pin'] ? 'pin ' : '' ) . ( $pane['room'] ? 'room' : '' ) );
+		}
+
+		return parent::getHtmlElementAttributes() + [ 'style' => $style ] + $attributes;
 	}
 
 	/** @inheritDoc */
 	public function initPage( OutputPage $out ) {
 		parent::initPage( $out );
 
-		// A shared cache can hand out a page made for someone with another mode. This corrects it
-		// before anything is drawn. See Settings and resources/settings.js for the cookie's format.
-		$out->addHeadItem( 'crosswalk-mode', Html::inlineScript(
-			'(function(m){if(m)document.documentElement.setAttribute("data-crosswalk-mode",m[1])})' .
-			'(decodeURIComponent((document.cookie.match(/(?:^|; )' . Settings::COOKIE . '=([^;]*)/)||[])[1]||"")' .
-			'.match(/(?:^|&)mode=(' . implode( '|', Settings::MODES ) . ')(?:&|$)/))'
+		// A shared cache can hand out a page made for someone with other choices. This corrects it
+		// before anything is drawn.
+		$script = file_get_contents( dirname( __DIR__ ) . '/resources/start.js' );
+		$out->addHeadItem( 'crosswalk-start', Html::inlineScript(
+			'(' . rtrim( trim( $script ), ';' ) . ')(' . json_encode( $this->getSettings()->getDefaultMode() ) . ')'
 		) );
 
 		$marking = (string)$this->getConfig()->get( 'CrosswalkMarking' );

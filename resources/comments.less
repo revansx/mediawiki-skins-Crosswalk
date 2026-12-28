@@ -1,0 +1,446 @@
+/* A thin, chat-style look for Extension:CommentStreams, only inside Page Comments. */
+
+.crosswalk-note {
+	margin: 0 0 14px;
+	color: var( --crosswalk-muted );
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.crosswalk-pane .cs-comments {
+	& {
+		margin: 0;
+		font: 14px/1.45 var( --crosswalk-font );
+		color: var( --crosswalk-text );
+	}
+
+	.cs-stream {
+		margin: 0;
+		padding: 14px 0 8px;
+		border-top: 1px solid var( --crosswalk-line );
+	}
+
+	.cs-comment {
+		overflow: visible;
+	}
+
+	.cs-comment-header,
+	.cs-comment-header:hover {
+		display: grid;
+		grid-template-columns: 28px 1fr auto;
+		column-gap: 10px;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		background: none;
+	}
+
+	.cs-comment-header-left,
+	.cs-comment-header-right {
+		display: block;
+		float: none;
+	}
+
+	.cs-avatar,
+	.crosswalk-initials {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.crosswalk-initials {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var( --crosswalk-avatar );
+		color: var( --crosswalk-on-avatar );
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.cs-comment-header-center {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 8px;
+		padding: 0;
+		min-width: 0;
+	}
+
+	.cs-comment-author {
+		order: 1;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.cs-comment-author a {
+		color: inherit;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.cs-comment-author a:hover {
+		text-decoration: underline;
+	}
+
+	.cs-comment-details {
+		order: 2;
+		font-size: 12px;
+		color: var( --crosswalk-muted );
+		opacity: 1;
+	}
+
+	.cs-comment-title {
+		order: 3;
+		width: 100%;
+		font-size: 14px;
+		font-weight: 600;
+		margin-top: 2px;
+	}
+
+	.cs-comment-body {
+		margin: 1px 0 4px 38px;
+		font-size: 14px;
+		overflow-wrap: anywhere;
+	}
+
+	.cs-comment-body p {
+		margin: 0 0 4px;
+	}
+
+	.cs-reply-comment {
+		margin: 8px 0 0 38px;
+	}
+
+	.cs-reply-comment .cs-comment-header {
+		grid-template-columns: 22px 1fr auto;
+		column-gap: 8px;
+	}
+
+	.cs-reply-comment .cs-avatar,
+	.cs-reply-comment .crosswalk-initials {
+		width: 22px;
+		height: 22px;
+		font-size: 9px;
+	}
+
+	.cs-reply-comment .cs-comment-body {
+		margin-left: 30px;
+	}
+
+	.cs-collapsed .cs-comment-header {
+		margin-bottom: 4px;
+	}
+
+	.cs-target-comment {
+		box-shadow: -10px 0 0 var( --crosswalk-panel ), -12px 0 0 var( --crosswalk-accent );
+	}
+
+	/* small quiet buttons; the ... menu shows when you point at or tab to a comment */
+	.oo-ui-buttonElement-frameless > .oo-ui-buttonElement-button {
+		min-width: 0;
+		min-height: 0;
+		padding: 2px 4px;
+		font: 600 12px/18px inherit;
+		font-size: 12px;
+		border: 0;
+		color: var( --crosswalk-muted );
+	}
+
+	.oo-ui-buttonElement-frameless .oo-ui-iconElement-icon {
+		position: static;
+		display: inline-block;
+		width: 14px;
+		height: 14px;
+		min-width: 14px;
+		min-height: 14px;
+		background-size: 14px;
+		vertical-align: middle;
+	}
+
+	.cs-comment-header-right {
+		white-space: nowrap;
+		line-height: 18px;
+	}
+
+	.cs-voting-span {
+		padding: 0 2px 0 0;
+		font-size: 12px;
+		color: var( --crosswalk-muted );
+	}
+
+	.cs-vote-up-count,
+	.cs-vote-down-count {
+		margin: 0;
+		position: static;
+	}
+
+	.cs-comment-menu {
+		opacity: 0;
+		margin: 0;
+	}
+
+	.cs-comment:hover > .cs-comment-header .cs-comment-menu,
+	.cs-comment-menu:focus-within {
+		opacity: 1;
+	}
+
+	@media ( hover: none ) {
+		.cs-comment-menu {
+			opacity: 1;
+		}
+	}
+
+	.cs-stream-footer {
+		margin: 4px 0 0 34px;
+	}
+
+	.cs-stream-footer .oo-ui-iconElement-icon {
+		display: none !important;
+	}
+
+	.cs-stream-footer .oo-ui-labelElement-label {
+		padding: 0 !important;
+		color: var( --crosswalk-accent );
+	}
+
+	/* composer: one thin line until you use it */
+	.cs-header {
+		padding-bottom: 14px;
+	}
+
+	.cs-header > .oo-ui-buttonWidget {
+		display: block;
+		margin: 0;
+	}
+
+	.cs-header > .oo-ui-buttonWidget > .oo-ui-buttonElement-button {
+		display: block;
+		text-align: left;
+		min-height: 0;
+		padding: 11px 16px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 14px;
+		background: var( --crosswalk-field );
+		color: var( --crosswalk-muted );
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.cs-header > .oo-ui-buttonWidget > .oo-ui-buttonElement-button:hover {
+		border-color: var( --crosswalk-accent );
+	}
+
+	.cs-header > .oo-ui-buttonWidget .oo-ui-iconElement-icon {
+		display: none;
+	}
+
+	.cs-header > .oo-ui-buttonWidget .oo-ui-labelElement-label {
+		font-weight: 400;
+		padding: 0;
+		line-height: 20px;
+	}
+
+	.cs-edit-box {
+		display: flow-root;
+		background: none;
+		padding: 8px 0 0;
+		margin: 0;
+	}
+
+	.cs-reply-edit-box {
+		margin: 8px 0 0 38px;
+		padding: 0;
+	}
+
+	.cs-title-edit-field,
+	.cs-body-edit-field {
+		display: block;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 12px;
+		padding: 9px 14px;
+		color: var( --crosswalk-text );
+		margin: 0 0 6px;
+		font: 14px/1.45 inherit;
+		font-family: inherit;
+		font-size: 14px;
+		font-weight: 400;
+		background: var( --crosswalk-field );
+	}
+
+	.cs-title-edit-field {
+		font-weight: 600;
+	}
+
+	.cs-body-edit-field {
+		height: 66px;
+		min-height: 66px;
+		resize: vertical;
+		field-sizing: content;
+		max-height: 40vh;
+	}
+
+	.cs-title-edit-field:focus,
+	.cs-body-edit-field:focus,
+	.ve-ce-branchNode:focus {
+		outline: 0;
+		border-color: var( --crosswalk-accent );
+		box-shadow: inset 0 0 0 1px var( --crosswalk-accent );
+	}
+
+	div.ve-ce-branchNode {
+		border-color: var( --crosswalk-edge );
+	}
+
+	.cs-edit-box > .oo-ui-buttonWidget .oo-ui-iconElement-icon {
+		display: none;
+	}
+
+	.cs-edit-box > .oo-ui-buttonWidget {
+		float: right;
+		margin: 6px 0 0 6px;
+	}
+
+	.cs-edit-box > .oo-ui-buttonElement-frameless > .oo-ui-buttonElement-button {
+		padding: 4px 12px;
+	}
+
+	.cs-edit-box > .oo-ui-buttonWidget .oo-ui-labelElement-label {
+		padding: 0 !important;
+	}
+
+	.cs-edit-box .cs-submit-btn > .oo-ui-buttonElement-button {
+		background: var( --crosswalk-accent );
+	}
+
+	.cs-edit-box .cs-submit-btn .oo-ui-labelElement-label {
+		color: var( --crosswalk-on-accent ) !important;
+	}
+
+	/* the ... menu opens at page level, so keep it above the pane */
+	.cs-edit-box {
+		border: 0;
+	}
+
+	.cs-header:has(.cs-edit-box) > .oo-ui-buttonWidget {
+		display: none;
+	}
+
+	.cs-header .cs-edit-box {
+		padding-top: 0;
+	}
+
+	.cs-stream-footer {
+		margin-left: 44px;
+	}
+
+	.cs-stream-footer > .oo-ui-buttonWidget {
+		margin: 0;
+	}
+
+	.cs-stream-footer > .oo-ui-buttonWidget > .oo-ui-buttonElement-button {
+		padding-left: 0;
+		margin-left: 0;
+	}
+
+	/* one Like instead of up and down votes; the count hides at zero */
+	.cs-vote-down-button {
+		display: none;
+	}
+
+	.cs-vote-up-button .oo-ui-iconElement-icon {
+		background-image: none;
+		background-color: var( --crosswalk-muted );
+		mask: url( images/like.svg ) center / contain no-repeat;
+		filter: none !important; /* stylelint-disable-line declaration-no-important */
+		opacity: 1;
+	}
+
+	.cs-vote-up-button.oo-ui-flaggedElement-progressive .oo-ui-iconElement-icon {
+		background-color: var( --crosswalk-accent );
+	}
+
+	.cs-vote-up-button.oo-ui-flaggedElement-progressive .cs-vote-up-count {
+		color: var( --crosswalk-accent );
+		font-weight: 600;
+	}
+
+	.cs-vote-up-count.crosswalk-zero {
+		display: none;
+	}
+
+	.cs-edit-box .ve-ce-documentNode {
+		min-height: 66px !important;
+	}
+
+	.cs-stream:first-of-type {
+		border-top: 0;
+	}
+
+	.cs-comment-body a {
+		color: var( --crosswalk-accent );
+	}
+
+	.cs-comment-menu .oo-ui-iconElement-icon {
+		filter: var( --crosswalk-icon-filter );
+		opacity: .7;
+	}
+
+	.cs-edit-box > .oo-ui-buttonWidget > .oo-ui-buttonElement-button {
+		border-radius: 9px;
+	}
+
+	.ve-ui-toolbar > .oo-ui-toolbar-bar {
+		border-color: var( --crosswalk-line );
+		background: none;
+		box-shadow: none;
+	}
+
+	.ve-area-wrapper {
+		background: none !important; /* stylelint-disable-line declaration-no-important */
+	}
+
+	div.ve-ce-branchNode {
+		background: var( --crosswalk-field );
+		color: var( --crosswalk-text );
+		border-radius: 12px;
+	}
+
+	/* same size as the note above the comment box */
+	.crosswalk-label {
+		display: block;
+		margin: 0 0 4px;
+		padding: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		font-weight: 400;
+		text-align: left;
+		color: var( --crosswalk-muted );
+	}
+
+	.cs-title-edit-field {
+		margin-bottom: 12px;
+	}
+
+	/* what people wrote sits in its own soft box, apart from the name, time and title */
+	.cs-comment-body {
+		margin-top: 6px;
+		margin-bottom: 6px;
+		padding: 8px 12px;
+		border: 1px solid var( --crosswalk-box-line );
+		border-radius: 10px;
+		background: var( --crosswalk-box );
+	}
+
+	.cs-comment-body > :last-child,
+	.cs-comment-body > :last-child > p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+/* The menu of a comment opens at page level, so it is kept above the pane. */
+body > .oo-ui-menuSelectWidget {
+	z-index: 1100;
+}

@@ -5,7 +5,7 @@
 	"author": [
 		"Richard Evans"
 	],
-	"version": "0.2.0",
+	"version": "0.4.0",
 	"descriptionmsg": "crosswalk-desc",
 	"license-name": "GPL-3.0-or-later",
 	"requires": {
@@ -39,6 +39,10 @@
 			"value": {},
 			"description": "Extra footer links, as label => web address."
 		},
+		"CrosswalkNameProperty": {
+			"value": "",
+			"description": "Semantic MediaWiki property on user pages that holds the person's name as it should be shown. Empty uses the real name of the account, or the user name."
+		},
 		"CrosswalkOrgProperty": {
 			"value": "",
 			"description": "Semantic MediaWiki property on user pages that holds the person's organization code. Empty shows none."
@@ -46,6 +50,34 @@
 		"CrosswalkEmployerProperty": {
 			"value": "",
 			"description": "Semantic MediaWiki property on user pages that holds the person's employer. Empty shows none."
+		},
+		"CrosswalkSites": {
+			"value": {},
+			"description": "Long names of the sites, as interwiki prefix => name, or prefix => [ short name, long name ]. Also the list of sites if the menu page has none."
+		},
+		"CrosswalkThisSite": {
+			"value": "",
+			"description": "Interwiki prefix of this wiki. Empty uses the wiki's ID."
+		},
+		"CrosswalkNonToolHeadings": {
+			"value": [],
+			"description": "Headings on MediaWiki:Sidebar-site-options whose pages are not tools."
+		},
+		"CrosswalkMenuIcons": {
+			"value": {},
+			"description": "Icons in the Page Menu, as heading => name of an icon in src/Components/Icon.php."
+		},
+		"CrosswalkPageComments": {
+			"value": true,
+			"description": "Whether to show Page Comments. Needs Extension:CommentStreams."
+		},
+		"CrosswalkCommentsNote": {
+			"value": "",
+			"description": "Note above the comment box. Empty shows none."
+		},
+		"CrosswalkDefaultStreamNamespaces": {
+			"value": [],
+			"description": "Namespaces where the normal stream of Extension:CommentStreams also appears."
 		}
 	},
 	"ValidSkinNames": {
@@ -71,6 +103,9 @@
 				"palette.less",
 				"frame.less",
 				"header.less",
+				"topbar.less",
+				"panes.less",
+				"comments.less",
 				"content.less",
 				"extensions.less",
 				"print.less"
@@ -78,8 +113,23 @@
 		},
 		"skins.crosswalk": {
 			"packageFiles": [
-				"mode.js",
-				"settings.js"
+				"init.js",
+				"settings.js",
+				"panes.js",
+				"menu.js",
+				"comments.js"
+			],
+			"messages": [
+				"crosswalk-find-all",
+				"crosswalk-find-at",
+				"crosswalk-find-none",
+				"crosswalk-thread-title",
+				"crosswalk-comment-text",
+				"crosswalk-default-title",
+				"crosswalk-like",
+				"crosswalk-edited",
+				"commentstreams-datetext-posted",
+				"commentstreams-datetext-postedon"
 			]
 		}
 	},

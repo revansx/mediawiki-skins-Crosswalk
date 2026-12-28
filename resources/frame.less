@@ -104,13 +104,11 @@ html {
 	margin-left: auto;
 }
 
-.crosswalk-mode,
 .crosswalk-login {
-	display: flex;
+	display: block;
 	padding: 7px 14px;
 	border: 1px solid var( --crosswalk-line );
 	border-radius: 10px;
-	background: none;
 	color: var( --crosswalk-muted );
 	font-weight: 600;
 	font-size: 14px;
@@ -123,41 +121,25 @@ html {
 	}
 }
 
-.client-nojs .crosswalk-mode {
-	display: none;
-}
-
-.crosswalk-to-light,
-.crosswalk-to-dark {
-	align-items: center;
-	gap: 8px;
-}
-
-.crosswalk-to-light {
-	display: var( --crosswalk-to-light );
-}
-
-.crosswalk-to-dark {
-	display: var( --crosswalk-to-dark );
-}
-
 .crosswalk-icon {
-	width: 18px;
-	height: 18px;
-	background: currentColor;
-	mask: center / contain no-repeat;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-.crosswalk-to-light .crosswalk-icon {
-	mask-image: url( images/sun.svg );
-}
-
-.crosswalk-to-dark .crosswalk-icon {
-	mask-image: url( images/moon.svg );
-}
-
-.crosswalk-topbar .mw-echo-notifications-badge {
-	filter: var( --crosswalk-icon-filter );
+/* Still read by screen readers */
+.crosswalk-hidden {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset( 50% );
+	white-space: nowrap;
 }
 
 .crosswalk-person-button {
@@ -220,6 +202,12 @@ html {
 	}
 }
 
+@media ( max-width: 1240px ) {
+	.crosswalk-topbar .crosswalk-person-text {
+		display: none;
+	}
+}
+
 /* Small screens: the marking and the wiki header stay, the top bar scrolls away. */
 @media ( max-width: 800px ) {
 	.crosswalk-header {
@@ -234,35 +222,13 @@ html {
 
 	.crosswalk-topbar {
 		z-index: 1021;
+		flex-wrap: wrap;
 		gap: 10px;
-		padding: 0 12px;
+		height: auto;
+		padding: 10px 12px;
 	}
 
 	.crosswalk-name {
 		font-size: 18px;
-	}
-
-	.crosswalk-topbar-end {
-		gap: 8px;
-	}
-
-	.crosswalk-person-text {
-		display: none;
-	}
-}
-
-@media ( max-width: 480px ) {
-	.crosswalk-mode {
-		padding: 8px;
-	}
-
-	/* Still read by screen readers */
-	.crosswalk-mode-text {
-		position: absolute;
-		overflow: hidden;
-		width: 1px;
-		height: 1px;
-		clip-path: inset( 50% );
-		white-space: nowrap;
 	}
 }

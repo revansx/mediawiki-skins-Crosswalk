@@ -1,0 +1,50 @@
+<?php
+
+namespace Skins\Crosswalk\Components;
+
+use MediaWiki\Html\Html;
+
+/**
+ * Line icons, drawn in the color of the text beside them.
+ *
+ * @license GPL-3.0-or-later
+ */
+class Icon {
+
+	/** Shown for a menu heading without an icon of its own */
+	public const DEFAULT = 'bookmark';
+
+	private const PATHS = [
+		'menu' => 'M3 6h18M3 12h18M3 18h18',
+		'comments' => 'M4 5h16v11H11l-5 4v-4H4z',
+		'sliders' => 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+		'sun' => 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8' .
+			'M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',
+		'moon' => 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
+		'bookmark' => 'M7 4h10v16l-5-4-5 4z',
+		'equipment' => 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
+		'shield' => 'M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+		'calendar' => 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',
+		'document' => 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7',
+		'people' => 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6' .
+			'M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2.2.8 3.5 2.9 3.5 5.5',
+		'map' => 'M12 21c4.5-4.5 7-8 7-11.5a7 7 0 0 0-14 0C5 13 7.5 16.5 12 21z' .
+			'M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+		'news' => 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 13h6',
+		'wrench' => 'M14.5 6.5a4 4 0 0 1 5-1l-2.5 2.5 1 2 2 0 1.5-1.5a4 4 0 0 1-5.5 4.5L8.5 20.5a2 2 0 0 1' .
+			'-3-3L13 10a4 4 0 0 1 1.5-3.5z',
+		'book' => 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',
+		'factory' => 'M4 20V9l5 3V9l5 3V4h5v16zM8 16h2M13 16h2',
+		'briefcase' => 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+		'globe' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+		'link' => 'M10 14l4-4M8 11l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 16M16 13l2.5-2.5a3.5 3.5 0 0 0-5-5L11 8'
+	];
+
+	public static function getHtml( string $name ): string {
+		return Html::rawElement(
+			'svg',
+			[ 'class' => 'crosswalk-icon', 'viewBox' => '0 0 24 24', 'aria-hidden' => 'true' ],
+			Html::rawElement( 'path', [ 'd' => self::PATHS[$name] ?? self::PATHS[self::DEFAULT] ] )
+		);
+	}
+}

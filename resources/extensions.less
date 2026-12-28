@@ -67,6 +67,17 @@
 		color: inherit;
 	}
 
+	/* Changed words when two versions of a page are compared */
+	.diff ins.diffchange,
+	.diff del.diffchange {
+		background: var( --crosswalk-good-back );
+		color: var( --crosswalk-text );
+	}
+
+	.diff del.diffchange {
+		background: var( --crosswalk-warn-back );
+	}
+
 	.mw-plusminus-pos {
 		color: var( --crosswalk-good );
 	}
@@ -116,6 +127,30 @@
 	> .mw-echo-ui-overlay {
 		position: absolute !important; /* stylelint-disable-line declaration-no-important */
 		z-index: 1060 !important; /* stylelint-disable-line declaration-no-important */
+
+		/* The icons are at the bottom of the Page Menu, so the popup goes upward from there. */
+		.mw-echo-ui-notificationBadgeButtonPopupWidget-popup {
+			position: fixed !important; /* stylelint-disable-line declaration-no-important */
+			top: auto !important; /* stylelint-disable-line declaration-no-important */
+			bottom: 66px !important; /* stylelint-disable-line declaration-no-important */
+			left: 10px !important; /* stylelint-disable-line declaration-no-important */
+
+			> .oo-ui-popupWidget-popup {
+				position: static !important; /* stylelint-disable-line declaration-no-important */
+				overflow: hidden;
+				width: ~'min( 500px, 100vw - 20px )' !important; /* stylelint-disable-line declaration-no-important */
+				margin: 0 !important; /* stylelint-disable-line declaration-no-important */
+				border-radius: 12px;
+			}
+
+			> .oo-ui-popupWidget-anchor {
+				display: none;
+			}
+
+			* {
+				border-color: var( --crosswalk-box-line );
+			}
+		}
 
 		.oo-ui-popupWidget-popup {
 			box-shadow: 0 12px 40px var( --crosswalk-shadow );

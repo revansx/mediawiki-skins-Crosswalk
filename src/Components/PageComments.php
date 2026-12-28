@@ -1,0 +1,87 @@
+<?php
+
+namespace Skins\Crosswalk\Components;
+
+use MediaWiki\Html\Html;
+use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Title\Title;
+
+/**
+ * The right pane: a comment stream of Extension:CommentStreams that belongs to the skin.
+ *
+ * @license GPL-3.0-or-later
+ */
+class PageComments extends Pane {
+
+	/** Comments are stored under this name, so it must never change. */
+	private const STREAM = 'skin-comments';
+
+	/** @inheritDoc */
+	public function getHtml(): string {
+		$skin = $this->getSkin();
+
+		if ( !$skin->getConfig()->get( 'CrosswalkPageComments' ) ||
+			!ExtensionRegistry::getInstance()->isLoaded( 'CommentStreams' )
+		) {
+			return '';
+		}
+
+		if ( $this->isUnreadable() ) {
+			return $this->make( 0, Html::element( 'p', [ 'class' => 'crosswalk-note' ],
+				$skin->msg( 'crosswalk-comments-unavailable' )->text() ) );
+		}
+
+		// CommentStreams has decided by now whether this page has comments. It leaves this out on
+		// special pages, redirects, missing pages and pages with <no-comment-streams />.
+		$data = $skin->getOutput()->getJsConfigVars()['CommentStreams'] ?? null;
+		if ( $data === null ) {
+			return '';
+		}
+
+		$count = 0;
+		foreach ( $data['comments'] as $comment ) {
+			if ( ( $comment['commentblockname'] ?? null ) === self::STREAM ) {
+				$count += 1 + count( $comment['children'] ?? [] );
+			}
+		}
+
+		$note = (string)$skin->getConfig()->get( 'CrosswalkCommentsNote' );
+
+		return $this->make( $count,
+			( $note === '' ? '' : Html::element( 'p', [ 'class' => 'crosswalk-note' ], $note ) ) .
+			Html::element( 'div', [ 'class' => 'cs-comments', 'data-id' => self::STREAM ] )
+		) . $this->getNormalStream();
+	}
+
+	/**
+	 * When someone asks for a page they may not read, MediaWiki gives the skin the title
+	 * Special:Badtitle instead, so the request says which page was meant.
+	 */
+	private function isUnreadable(): bool {
+		$title = $this->getSkin()->getTitle();
+		if ( $title && $title->isSpecial( 'Badtitle' ) ) {
+			$title = Title::newFromText( $this->getSkin()->getRequest()->getText( 'title' ) );
+		}
+
+		return $title && $title->canExist() && !$this->getSkin()->getAuthority()->definitelyCan( 'read', $title );
+	}
+
+	private function make( int $count, string $content ): string {
+		return $this->makePane(
+			'aside', 'comments', $this->getSkin()->msg( 'crosswalk-comment-count' )->text(), $count,
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $content )
+		);
+	}
+
+	/**
+	 * CommentStreams adds its normal stream only to pages without any other, so the skin's own
+	 * stream would hide it. CommentStreams moves this one to the end of the page.
+	 */
+	private function getNormalStream(): string {
+		$namespaces = (array)$this->getSkin()->getConfig()->get( 'CrosswalkDefaultStreamNamespaces' );
+
+		return $this->getSkin()->getTitle()->inNamespaces( $namespaces ) &&
+			!str_contains( $this->getSkin()->getOutput()->getHTML(), 'class="cs-comments"' )
+				? Html::element( 'div', [ 'class' => 'cs-comments' ] ) : '';
+	}
+}

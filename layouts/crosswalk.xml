@@ -37,6 +37,8 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 		</component>
 	</component>
 
+	<component type="Skins\Crosswalk\Components\PageMenu"/>
+
 	<grid class="flex-fill">
 		<row>
 			<cell>
@@ -50,6 +52,8 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 			</cell>
 		</row>
 	</grid>
+
+	<component type="Skins\Crosswalk\Components\PageComments"/>
 
 	<grid class="mb-2 mt-4" mode="fluid">
 		<row>

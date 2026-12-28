@@ -27,8 +27,11 @@ class Person {
 	) {
 	}
 
+	/**
+	 * The name in the chosen property, else the real name of the account, else the user name.
+	 */
 	public function getName(): string {
-		return $this->user->getRealName() ?: $this->user->getName();
+		return $this->getValues()['name'] ?: $this->user->getRealName() ?: $this->user->getName();
 	}
 
 	/**
@@ -46,22 +49,31 @@ class Person {
 	 * Organization code and employer, such as "(AB-12) Example Company". Empty if neither is known.
 	 */
 	public function getAffiliation(): string {
-		$properties = [
-			(string)$this->config->get( 'CrosswalkOrgProperty' ),
-			(string)$this->config->get( 'CrosswalkEmployerProperty' )
-		];
-
-		if ( $properties === [ '', '' ] || !ExtensionRegistry::getInstance()->isLoaded( 'SemanticMediaWiki' ) ) {
-			return '';
-		}
-
-		[ $org, $employer ] = $this->cache->getWithSetCallback(
-			$this->cache->makeKey( 'crosswalk-person', $this->user->getId(), md5( implode( '|', $properties ) ) ),
-			self::CACHE_SECONDS,
-			fn () => array_map( [ $this, 'readProperty' ], $properties )
-		);
+		[ 'org' => $org, 'employer' => $employer ] = $this->getValues();
 
 		return trim( ( $org === '' ? '' : "($org) " ) . $employer );
+	}
+
+	/**
+	 * @return string[] With "name", "org" and "employer", each empty if not known
+	 */
+	private function getValues(): array {
+		$properties = [
+			'name' => (string)$this->config->get( 'CrosswalkNameProperty' ),
+			'org' => (string)$this->config->get( 'CrosswalkOrgProperty' ),
+			'employer' => (string)$this->config->get( 'CrosswalkEmployerProperty' )
+		];
+
+		if ( implode( '', $properties ) === '' || !ExtensionRegistry::getInstance()->isLoaded( 'SemanticMediaWiki' ) ) {
+			return array_fill_keys( array_keys( $properties ), '' );
+		}
+
+		return $this->cache->getWithSetCallback(
+			$this->cache->makeKey( 'crosswalk-person', $this->user->getId(), md5( implode( '|', $properties ) ) ),
+			self::CACHE_SECONDS,
+			fn () => array_map( [ $this, 'readProperty' ], $properties ),
+			[ 'pcTTL' => WANObjectCache::TTL_PROC_LONG ]
+		);
 	}
 
 	private function readProperty( string $label ): string {

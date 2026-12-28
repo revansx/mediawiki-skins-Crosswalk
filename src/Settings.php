@@ -18,6 +18,17 @@ class Settings {
 
 	public const MODES = [ 'dark', 'light', 'auto' ];
 
+	/** What the toggle can be set to */
+	public const CHOICES = [ 'site', 'tool' ];
+
+	/** The toggle is a link with this query parameter for people without JavaScript. */
+	public const CHOICE_PARAMETER = 'crosswalk-by';
+
+	public const PANES = [ 'menu', 'comments' ];
+	public const WIDTH = 480;
+	public const MIN_WIDTH = 280;
+	public const MAX_WIDTH = 900;
+
 	/** @var string[] */
 	private array $values = [];
 
@@ -27,6 +38,11 @@ class Settings {
 		if ( is_string( $cookie ) ) {
 			parse_str( $cookie, $values );
 			$this->values = array_filter( $values, 'is_string' );
+		}
+
+		$choice = $request->getRawVal( self::CHOICE_PARAMETER );
+		if ( $choice !== null ) {
+			$this->values['by'] = $choice;
 		}
 	}
 
@@ -43,5 +59,31 @@ class Settings {
 		$default = $this->config->get( 'CrosswalkDefaultMode' );
 
 		return in_array( $default, self::MODES, true ) ? $default : 'dark';
+	}
+
+	/**
+	 * @return string One of self::CHOICES
+	 */
+	public function getChoice(): string {
+		$chosen = $this->values['by'] ?? '';
+
+		return in_array( $chosen, self::CHOICES, true ) ? $chosen : 'site';
+	}
+
+	/**
+	 * Stored as "pin,room,width", such as "1,0,480".
+	 *
+	 * @param string $name One of self::PANES
+	 * @return array With "pin", "room" and "width"
+	 */
+	public function getPane( string $name ): array {
+		$isValid = preg_match( '/^([01]),([01]),(\d{3})$/D', $this->values[$name] ?? '', $match ) &&
+			$match[3] >= self::MIN_WIDTH && $match[3] <= self::MAX_WIDTH;
+
+		return [
+			'pin' => $isValid && $match[1] === '1',
+			'room' => $isValid && $match[2] === '1',
+			'width' => $isValid ? (int)$match[3] : self::WIDTH
+		];
 	}
 }

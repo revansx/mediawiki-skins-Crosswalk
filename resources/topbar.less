@@ -1,0 +1,155 @@
+/* The toggle, the drop-down and the selection text. Both drop-downs are on the page. */
+
+[ data-crosswalk-by='site' ] .crosswalk-for-tool,
+[ data-crosswalk-by='tool' ] .crosswalk-for-site {
+	display: none;
+}
+
+.crosswalk-toggle {
+	display: flex;
+	flex: none;
+	gap: 2px;
+	margin-left: 10px;
+	padding: 3px;
+	border: 1px solid var( --crosswalk-line );
+	border-radius: 10px;
+	background: var( --crosswalk-page );
+
+	a {
+		padding: 6px 14px;
+		border-radius: 7px;
+		color: var( --crosswalk-muted );
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 20px;
+		text-decoration: none;
+
+		&:hover {
+			color: var( --crosswalk-text );
+		}
+	}
+}
+
+[ data-crosswalk-by='site' ] .crosswalk-toggle [ data-choice='site' ],
+[ data-crosswalk-by='tool' ] .crosswalk-toggle [ data-choice='tool' ] {
+	background: var( --crosswalk-accent );
+	color: var( --crosswalk-on-accent );
+}
+
+.skin-crosswalk .crosswalk-choose {
+	flex: 0 1 auto;
+	min-width: 120px;
+
+	> button {
+		display: flex;
+		align-items: center;
+		max-width: 100%;
+		padding: 8px 14px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 10px;
+		background: var( --crosswalk-field );
+		color: var( --crosswalk-text );
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 20px;
+
+		&:hover,
+		&.show {
+			border-color: var( --crosswalk-accent );
+		}
+
+		> span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&::after {
+			flex: none;
+			width: 7px;
+			height: 7px;
+			margin: -4px 2px 0 14px;
+			border: solid var( --crosswalk-muted );
+			border-width: 0 2px 2px 0;
+			content: '';
+			transform: rotate( 45deg );
+		}
+	}
+
+	.dropdown-menu {
+		overflow-y: auto;
+		max-width: 92vw;
+		max-height: ~'calc( 100vh - var( --crosswalk-marking-height, 0px ) - 80px )';
+		scrollbar-color: var( --crosswalk-scrollbar ) transparent;
+	}
+
+	.dropdown-header {
+		padding: 10px 12px 4px;
+		color: var( --crosswalk-muted );
+		font-weight: 600;
+		font-size: 12.5px;
+	}
+
+	.dropdown-item[ aria-current ] {
+		background: var( --crosswalk-raised );
+		font-weight: 600;
+
+		&:hover,
+		&:focus {
+			background: var( --crosswalk-accent );
+		}
+	}
+}
+
+[ data-crosswalk-by='site' ] .crosswalk-choose.crosswalk-for-tool,
+[ data-crosswalk-by='tool' ] .crosswalk-choose.crosswalk-for-site {
+	display: none;
+}
+
+.crosswalk-selection {
+	flex: 0 1 auto;
+	overflow: hidden;
+	min-width: 0;
+	color: var( --crosswalk-good );
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+}
+
+/* On small screens these take rows of their own below the name and the person. */
+@media ( max-width: 800px ) {
+	.crosswalk-toggle {
+		order: 1;
+		margin-left: 0;
+	}
+
+	.skin-crosswalk .crosswalk-choose {
+		flex: 1 1 140px;
+		order: 1;
+
+		> button {
+			width: 100%;
+			justify-content: space-between;
+		}
+	}
+
+	.crosswalk-selection {
+		order: 2;
+		width: 100%;
+	}
+
+	.crosswalk-toggle a {
+		padding: 6px 10px;
+	}
+}
