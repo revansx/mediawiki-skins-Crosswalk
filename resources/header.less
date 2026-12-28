@@ -193,3 +193,28 @@
 		z-index: 1020;
 	}
 }
+
+/* The search box is as wide as Page Comments when open, also while someone resizes the pane.
+   Where the menus leave less room, the box gives way first. On smaller screens it is in the
+   folded menu; 1105px is where Chameleon folds it. */
+@media ( min-width: 1105px ) {
+	.skin-crosswalk #mw-navigation {
+		.navbar-collapse {
+			min-width: 0;
+		}
+
+		.navbar-nav.right {
+			flex-shrink: 1000;
+			min-width: 0;
+		}
+
+		.p-search {
+			flex: 0 1000 auto;
+			box-sizing: content-box;
+			width: var( --crosswalk-comments-width );
+			/* Ends in line with the button above it */
+			padding-right: 0;
+			min-width: 200px;
+		}
+	}
+}
