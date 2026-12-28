@@ -1,4 +1,61 @@
-/* On paper: the page and its marking, without bars, menus and footer tools. */
+/*
+ * On paper: the page and its marking, without bars and footer tools. A pane prints only if it is
+ * open with "Make room" on. panes.js marks those just before printing.
+ */
+
+/* The page and the panes beside it become the cells of one table row. They continue on the next
+   sheet, and a wide page pushes a pane over instead of printing on top of it. */
+.crosswalk-print-pane( @name ) {
+	.crosswalk-pane.crosswalk-pane-@{name} {
+		position: static;
+		display: table-cell;
+		overflow: visible;
+		width: auto;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		vertical-align: top;
+		transition: none;
+
+		.crosswalk-pane-inner {
+			display: block;
+			width: var( --crosswalk-print-width );
+		}
+
+		.crosswalk-pane-scroll {
+			overflow: visible;
+			margin: 0;
+			padding: 0 12px;
+		}
+
+		.crosswalk-pane-head {
+			padding: 10px 12px 8px;
+		}
+
+		/* What only works on a screen */
+		.crosswalk-pane-bar,
+		.crosswalk-grip,
+		.crosswalk-switch,
+		.crosswalk-find,
+		.crosswalk-mode-row,
+		.crosswalk-user,
+		summary::after,
+		.cs-header,
+		.cs-edit-box,
+		.cs-stream-footer,
+		.cs-comment-menu {
+			display: none;
+		}
+	}
+
+	.skin-crosswalk > .flex-fill {
+		display: table-cell;
+		width: 100%;
+		max-width: none;
+		zoom: var( --crosswalk-print-zoom, 1 );
+		vertical-align: top;
+	}
+}
 
 @media print {
 	/* The first sheet has the marking itself; SkinCrosswalk repeats its text on the others. */
@@ -15,5 +72,63 @@
 	.skin-crosswalk #mw-navigation,
 	.skin-crosswalk > .container-fluid .p-navbar {
 		display: none;
+	}
+
+	.crosswalk-pane,
+	.crosswalk-pane-fixed {
+		display: none;
+	}
+
+	/* A third of a Letter or A4 sheet. In panes.js, fitPrint() counts on the portrait width. */
+	:root {
+		--crosswalk-print-width: 230px;
+	}
+
+	.skin-crosswalk {
+		display: block;
+	}
+
+	:root.crosswalk-print-menu,
+	:root.client-nojs[ data-crosswalk-menu='pin room' ] {
+		.crosswalk-print-pane( menu );
+	}
+
+	:root.crosswalk-print-comments,
+	:root.client-nojs[ data-crosswalk-comments='pin room' ] {
+		.crosswalk-print-pane( comments );
+	}
+
+	/* Backgrounds are usually not printed, so nothing may depend on one. */
+	.skin-crosswalk .crosswalk-pane-menu details a[ aria-current ] {
+		background: none;
+		color: var( --crosswalk-text );
+		text-decoration: underline;
+	}
+
+	.crosswalk-pane .crosswalk-initials {
+		print-color-adjust: exact;
+	}
+
+	/* MediaWiki takes the padding off printed links. */
+	.skin-crosswalk .crosswalk-pane-menu details ul {
+		padding-left: 44px;
+	}
+
+	/* A name stays with what the person wrote, and a group with its first link. */
+	.crosswalk-pane-menu summary,
+	.crosswalk-pane .cs-comments .cs-comment-header {
+		break-inside: avoid;
+		break-after: avoid;
+	}
+
+	.crosswalk-pane .cs-comments .cs-comment-body {
+		orphans: 3;
+		widows: 3;
+	}
+}
+
+@media print and ( orientation: landscape ) {
+	:root {
+		--crosswalk-print-width: 310px;
 	}
 }

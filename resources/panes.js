@@ -228,6 +228,40 @@ if ( header ) {
 	window.addEventListener( 'resize', place );
 	place();
 }
+/**
+ * Browsers shrink a page that is too wide for the paper, but only to about half, and cut off the
+ * rest. A page with a very wide table or chart is made smaller here, so the panes beside it fit.
+ *
+ * @param {number} count Panes that print
+ */
+function fitPrint( count ) {
+	const WIDEST = 1300,
+		PANE = 230,
+		page = document.querySelector( '.skin-crosswalk > .flex-fill' ),
+		old = page.style.cssText;
+
+	page.style.width = 'min-content';
+	page.style.maxWidth = 'none';
+	const needed = page.scrollWidth;
+	page.style.cssText = old;
+	root.style.setProperty( '--crosswalk-print-zoom',
+		Math.min( 1, ( WIDEST - count * PANE ) / needed ).toFixed( 3 ) );
+}
+
+/* Paper is narrow enough to count as a small screen, so what prints is settled just before. */
+window.addEventListener( 'beforeprint', () => {
+	const printed = all.filter( ( pane ) =>
+		( pane.isOpen || pane.isPinned() ) && pane.has( 'room' ) && !narrow.matches );
+	printed.forEach( ( pane ) => root.classList.add( 'crosswalk-print-' + pane.name ) );
+	if ( printed.length ) {
+		fitPrint( printed.length );
+	}
+} );
+window.addEventListener( 'afterprint', () => {
+	all.forEach( ( pane ) => root.classList.remove( 'crosswalk-print-' + pane.name ) );
+	root.style.removeProperty( '--crosswalk-print-zoom' );
+} );
+
 const updateAll = () => all.forEach( ( pane ) => pane.update() );
 narrow.addEventListener( 'change', updateAll );
 root.addEventListener( 'crosswalk-settings', updateAll );

@@ -64,7 +64,7 @@ abstract class Pane extends Component {
 		return $this->indent() . Html::rawElement(
 			$element,
 			[
-				'class' => "crosswalk-pane crosswalk-pane-$name noprint",
+				'class' => "crosswalk-pane crosswalk-pane-$name",
 				'data-pane' => $name,
 				'aria-label' => $title
 			],
