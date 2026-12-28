@@ -5,7 +5,7 @@
 	"author": [
 		"Richard Evans"
 	],
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"descriptionmsg": "crosswalk-desc",
 	"license-name": "GPL-3.0-or-later",
 	"requires": {
@@ -27,8 +27,12 @@
 			"value": "",
 			"description": "Name shown in the top bar. Empty shows the name of the wiki."
 		},
+		"CrosswalkHomePage": {
+			"value": "Main Page",
+			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."
+		},
 		"CrosswalkMarking": {
-			"value": "",
+			"value": "CUI",
 			"description": "Information marking shown at the very top of every page. Empty shows none. A label, not an access control."
 		},
 		"CrosswalkDefaultMode": {

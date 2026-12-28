@@ -89,11 +89,17 @@ html {
 
 .crosswalk-name {
 	overflow: hidden;
+	color: inherit;
 	font-weight: 700;
 	font-size: 20px;
 	letter-spacing: -0.01em;
+	text-decoration: none;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+
+	&:hover {
+		color: var( --crosswalk-accent );
+	}
 }
 
 .crosswalk-topbar-end {

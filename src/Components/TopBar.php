@@ -5,7 +5,6 @@ namespace Skins\Crosswalk\Components;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use Skins\Chameleon\Components\Component;
-use Skins\Chameleon\Components\Logo;
 use Skins\Crosswalk\Navigation\Navigation;
 use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
@@ -20,7 +19,7 @@ class TopBar extends Component {
 
 	/** @inheritDoc */
 	public function getHtml(): string {
-		$logo = new Logo( $this->getSkinTemplate(), null, $this->getIndent() + 1 );
+		$logo = new HomeLogo( $this->getSkinTemplate(), null, $this->getIndent() + 1 );
 		$tools = $this->getSkinTemplate()->getPersonalTools();
 		$navigation = $this->getSkin()->getNavigation();
 
@@ -28,7 +27,8 @@ class TopBar extends Component {
 			'div',
 			[ 'class' => 'crosswalk-topbar' ],
 			$logo->getHtml() .
-			Html::element( 'span', [ 'class' => 'crosswalk-name' ], $this->getName() ) .
+			Html::element( 'a', [ 'class' => 'crosswalk-name', 'href' => $this->getSkin()->getHomeUrl() ],
+				$this->getName() ) .
 			$this->getToggle() .
 			$this->getSites( $navigation ) .
 			$this->getTools( $navigation ) .

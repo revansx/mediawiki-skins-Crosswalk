@@ -5,6 +5,7 @@ namespace Skins\Crosswalk;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Title\Title;
 use Skins\Chameleon\Chameleon;
 use Skins\Crosswalk\Navigation\MenuPages;
 use Skins\Crosswalk\Navigation\Navigation;
@@ -54,6 +55,15 @@ class SkinCrosswalk extends Chameleon {
 
 	public function getSettings(): Settings {
 		return $this->settings ??= new Settings( $this->getConfig(), $this->getRequest() );
+	}
+
+	/**
+	 * Where the logo and the name in the top bar lead.
+	 */
+	public function getHomeUrl(): string {
+		$title = Title::newFromText( (string)$this->getConfig()->get( 'CrosswalkHomePage' ) );
+
+		return ( $title ?? Title::newMainPage() )->getLinkURL();
 	}
 
 	public function getNavigation(): Navigation {
