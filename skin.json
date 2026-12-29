@@ -27,6 +27,14 @@
 			"value": "",
 			"description": "Name shown in the top bar. Empty shows the name of the wiki."
 		},
+		"CrosswalkNameFont": {
+			"value": "",
+			"description": "Font of the name in the top bar, or several separated by commas. Shows where the reader's computer has it, or everywhere with $wgCrosswalkNameFontFile. Empty uses the font of the skin."
+		},
+		"CrosswalkNameFontFile": {
+			"value": "",
+			"description": "Web address of a font file for the name in the top bar, such as /fonts/example.woff2. The license of the font must allow use on websites."
+		},
 		"CrosswalkHomePage": {
 			"value": "Main Page",
 			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."

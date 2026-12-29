@@ -20,6 +20,8 @@ Nothing about your site is built in. All settings are optional:
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `$wgCrosswalkName` | the wiki's name | Name in the top bar |
+| `$wgCrosswalkNameFont` | the skin's font | Font of that name, for example `'Georgia'`, or several separated by commas. Shows on computers that have the font. |
+| `$wgCrosswalkNameFontFile` | none | Web address of a font file for that name, for example `'/fonts/example.woff2'`, so everyone sees it. The font's license must allow use on websites. |
 | `$wgCrosswalkHomePage` | `'Main Page'` | Page that the logo and the name link to |
 | `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe at the top of every page, for example `'INTERNAL USE ONLY'`. `''` shows no stripe. A label, not an access control. |
 | `$wgCrosswalkDefaultMode` | `'dark'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |

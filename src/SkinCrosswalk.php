@@ -118,6 +118,11 @@ class SkinCrosswalk extends Chameleon {
 			json_encode( $this->getUser()->isRegistered() ) . ')'
 		) );
 
+		$nameStyle = $this->getNameStyle();
+		if ( $nameStyle !== '' ) {
+			$out->addHeadItem( 'crosswalk-name', Html::inlineStyle( $nameStyle ) );
+		}
+
 		$marking = (string)$this->getConfig()->get( 'CrosswalkMarking' );
 		if ( $marking !== '' ) {
 			// In the top margin of every printed sheet after the first, which has the banner itself.
@@ -130,6 +135,33 @@ class SkinCrosswalk extends Chameleon {
 
 		// VisualEditor's toolbar stops below the header, which stays in place while the page scrolls.
 		$out->addJsConfigVars( 'wgVisualEditorToolbarScrollOffset', $this->getMarkingHeight() + self::BARS_HEIGHT );
+	}
+
+	/**
+	 * The font of the name in the top bar, if the wiki sets one.
+	 */
+	private function getNameStyle(): string {
+		$file = trim( (string)$this->getConfig()->get( 'CrosswalkNameFontFile' ) );
+		$fonts = array_filter(
+			array_map( 'trim', explode( ',', (string)$this->getConfig()->get( 'CrosswalkNameFont' ) ) ),
+			static fn ( string $font ) => $font !== ''
+		);
+		$style = '';
+
+		if ( $file !== '' ) {
+			$style = '@font-face{font-family:"Crosswalk Name";font-display:swap;src:url("' .
+				$this->escapeCssString( $file ) . '")}';
+			array_unshift( $fonts, 'Crosswalk Name' );
+		}
+
+		if ( !$fonts ) {
+			return '';
+		}
+
+		$list = implode( ',', array_map( fn ( string $font ) => '"' . $this->escapeCssString( $font ) . '"', $fonts ) );
+
+		// Many display fonts have one weight only. A browser would smear it to make a bold one.
+		return $style . ".crosswalk-topbar .crosswalk-name{font-family:$list,var(--crosswalk-font);font-synthesis:none}";
 	}
 
 	/** @inheritDoc */
