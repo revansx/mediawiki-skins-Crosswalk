@@ -1,6 +1,6 @@
 {{Skin
 |status        = beta
-|username      = <!-- your mediawiki.org user name -->
+|username      = Revansx
 |author        = Richard Evans
 |description   = A Chameleon-based skin for moving between sites and tools across a family of wikis
 |image         = Crosswalk skin dark mode.png

@@ -2,4 +2,4 @@
 Screenshot of the Crosswalk skin for MediaWiki (version 0.2.0), showing an example wiki. The organization, people and content in it are invented.
 
 == Licensing ==
-Own work; intended for release under CC BY-SA 4.0 with the skin's documentation.
+Own work, released under CC0 1.0 (public domain).
