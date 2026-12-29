@@ -23,5 +23,5 @@ Use an empty test wiki, never one with real content.
    CW_WIKI_URL=https://wiki.example/w node make-images.mjs images "site list"   # one
    ```
 
-   Pages are read as the visitor sees them. To take them signed in, pass the headers of the session as JSON in `CW_HEADERS`.
+   Take them signed in as Sam Rivera: visitors have no user menu and always get the default mode. Pass the headers of the session as JSON in `CW_HEADERS`.
 4. Look at every picture before using it.

@@ -54,6 +54,14 @@ const mark = ( page, marks ) => page.evaluate( ( list ) => {
 const IMAGES = {
 	'dark mode': {},
 	'light mode': { cookie: 'mode=light' },
+	'mixed mode': { cookie: 'mode=mixed' },
+	'UI Mode': {
+		cookie: 'mode=mixed',
+		act: async ( page ) => {
+			await page.locator( '.crosswalk-person-button' ).click();
+			await page.locator( '.crosswalk-mode' ).hover();
+		}
+	},
 	'Page Menu for a site': { act: showMenu },
 	'Page Menu for a tool': { cookie: 'by=tool', act: showMenu },
 	'menu pages': {

@@ -5,7 +5,7 @@
 |description   = A Chameleon-based skin for moving between sites and tools across a family of wikis
 |image         = Crosswalk skin dark mode.png
 |imagesize     = 300
-|version       = 0.1.1
+|version       = 0.2.0
 |update        = 2026-12-29
 |mediawiki     = 1.43+
 |php           = 8.1+
@@ -14,6 +14,9 @@
 |readme        = [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/README.md README]
 |parameters    =
 * $wgCrosswalkName
+* $wgCrosswalkNameFont
+* $wgCrosswalkNameFontFile
+* $wgCrosswalkNameImage
 * $wgCrosswalkHomePage
 * $wgCrosswalkMarking
 * $wgCrosswalkDefaultMode
@@ -40,14 +43,15 @@ It extends the [[Skin:Chameleon|Chameleon]] skin and adds:
 * a top bar for choosing a site or a tool
 * a '''Page Menu''' that flies out from the left edge, with menus, a search field and notifications
 * '''Page Comments''' that fly out from the right edge, using [[Extension:CommentStreams]]
-* dark and light mode
-* an optional information marking at the top of every page
+* dark, light and mixed mode
+* a stripe at the top of every page for an information marking, which can be turned off
 
 It also works on a single wiki, where the top bar and the Page Menu lead to the wiki's own tools.
 
 <gallery mode="packed" heights="220">
 File:Crosswalk skin dark mode.png|Dark mode
 File:Crosswalk skin light mode.png|Light mode
+File:Crosswalk skin mixed mode.png|Mixed mode
 File:Crosswalk skin phone.png|On a phone
 </gallery>
 
@@ -76,11 +80,11 @@ File:Crosswalk skin tool list.png|Process/Tool: the drop-down lists the tools
 Each pane is a thin bar at the edge of the window until it is needed. The number on a bar is the number of unread notifications, or of comments on the page.
 
 * '''Open''' a pane by moving the mouse over its bar, or by clicking or tapping it. It closes when the mouse leaves it, or with <kbd>Esc</kbd>.
-* '''Pin open''' keeps the pane open.
-* '''Make room''' moves the page over, so an open pane does not cover it.
+* '''Pin open''', the pushpin at the top of the pane, keeps it open.
+* '''Make room''', the button beside it with an arrow, moves the page over, so an open pane does not cover it.
 * '''Drag the inner edge''' to change the width. Double-click it for the normal width.
 
-The skin remembers these choices in a cookie. On small screens a pane opens over the page and cannot be pinned.
+The icon of a button is blue while it is on. The skin remembers these choices in a cookie. On small screens a pane opens over the page and cannot be pinned.
 
 <gallery mode="packed" heights="260">
 File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site/Wiki chosen: the tools of the City Museum
@@ -95,6 +99,29 @@ File:Crosswalk skin phone with Page Menu.png|The Page Menu on a phone
 Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a tool there: <kbd>harbor sch</kbd> finds Schedules on the Harbor wiki.
 
 [[File:Crosswalk skin Find in menu.png|thumb|none|600px|Finding a tool at another site]]
+
+=== Dark, light and mixed mode ===
+'''UI Mode''' in the user menu, above "Log out", shows the current mode. Each click goes on to the next one:
+
+{| class="wikitable"
+! UI Mode !! What it does
+|-
+! Light
+| Everything is light
+|-
+! Dark
+| Everything is dark
+|-
+! Mixed
+| The bars, the panes and their menus are dark. The page and the footer are light. This suits wikis whose content is hard to read on a dark page.
+|-
+! Inherit
+| Light or dark, whichever the reader's browser or computer is set to
+|}
+
+The choice is kept in a cookie. Readers who are not signed in get the mode in <code>$wgCrosswalkDefaultMode</code>. Printed pages are always light.
+
+[[File:Crosswalk skin UI Mode.png|thumb|none|600px|UI Mode in the user menu, here in mixed mode]]
 
 == Requirements ==
 * MediaWiki 1.43 or later. Tested on 1.43 and 1.47.
@@ -118,7 +145,7 @@ These extensions are optional:
 Install [[Skin:Chameleon|Chameleon]] first. Then:
 
 {{SkinInstall
-|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.1.1.zip Download]
+|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.2.0.zip Download]
 |registration=required
 }}
 
@@ -239,11 +266,17 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkName</code> || the wiki's name || Name in the top bar
 |-
+| <code>$wgCrosswalkNameFont</code> || the skin's font || Font of that name, for example <code>'Georgia'</code>, or several separated by commas. It shows on computers that have the font.
+|-
+| <code>$wgCrosswalkNameFontFile</code> || none || Web address of a font file for that name, so everyone sees it. The font's license must allow use on websites.
+|-
+| <code>$wgCrosswalkNameImage</code> || none || Web address of a picture of that name, for example an SVG file, shown in place of the text. Only its shape counts: it is white on dark bars and black on light ones. Crop it to the letters and leave the background transparent.
+|-
 | <code>$wgCrosswalkHomePage</code> || <code>'Main Page'</code> || Page that the logo and the name link to. It can be on another wiki, with its interwiki prefix.
 |-
-| <code>$wgCrosswalkMarking</code> || none || Information marking at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. It is a label, not an access control.
+| <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. <code><nowiki>''</nowiki></code> shows no stripe. It is a label, not an access control.
 |-
-| <code>$wgCrosswalkDefaultMode</code> || <code>'dark'</code> || <code>'dark'</code>, <code>'light'</code>, or <code>'auto'</code> to follow the reader's computer
+| <code>$wgCrosswalkDefaultMode</code> || <code>'dark'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-
