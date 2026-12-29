@@ -21,7 +21,7 @@ Nothing about your site is built in. All settings are optional:
 | --- | --- | --- |
 | `$wgCrosswalkName` | the wiki's name | Name in the top bar |
 | `$wgCrosswalkHomePage` | `'Main Page'` | Page that the logo and the name link to |
-| `$wgCrosswalkMarking` | `'CUI'` | Information marking at the top of every page. `''` shows none. A label, not an access control. |
+| `$wgCrosswalkMarking` | none | Information marking at the top of every page, for example `'INTERNAL USE ONLY'`. A label, not an access control. |
 | `$wgCrosswalkDefaultMode` | `'dark'` | `'dark'`, `'light'`, or `'auto'` to follow the reader's computer |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
