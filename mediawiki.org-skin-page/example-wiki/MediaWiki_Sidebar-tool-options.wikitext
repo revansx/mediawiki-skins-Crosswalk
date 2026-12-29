@@ -1,0 +1,12 @@
+* GROUP-SIDEBAR
+* USER-SIDEBAR
+* CATEGORY-SIDEBAR
+* Museums
+** city:wikiPageName|City
+** harbor:wikiPageName|Harbor
+** rail:wikiPageName|Rail
+** science:wikiPageName|Science
+* Group wikis
+** archive:wikiPageName|Archive
+** shared:wikiPageName|Shared
+* RELATED-TOOLS

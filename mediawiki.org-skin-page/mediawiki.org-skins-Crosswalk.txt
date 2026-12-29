@@ -1,0 +1,275 @@
+{{Skin
+|status        = beta
+|username      = <!-- your mediawiki.org user name -->
+|author        = Richard Evans
+|description   = A Chameleon-based skin for moving between sites and tools across a family of wikis
+|image         = Crosswalk skin dark mode.png
+|imagesize     = 300
+|version       = 0.1.1
+|update        = 2026-12-29
+|mediawiki     = 1.43+
+|php           = 8.1+
+|license       = GPL-3.0-or-later
+|download      = {{GithubDownload|revansx|mediawiki-skins-Crosswalk}}
+|readme        = [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/README.md README]
+|parameters    =
+* $wgCrosswalkName
+* $wgCrosswalkHomePage
+* $wgCrosswalkMarking
+* $wgCrosswalkDefaultMode
+* $wgCrosswalkFooterLinks
+* $wgCrosswalkNameProperty
+* $wgCrosswalkOrgProperty
+* $wgCrosswalkEmployerProperty
+* $wgCrosswalkSites
+* $wgCrosswalkThisSite
+* $wgCrosswalkNonToolHeadings
+* $wgCrosswalkMenuIcons
+* $wgCrosswalkPageComments
+* $wgCrosswalkCommentsNote
+* $wgCrosswalkDefaultStreamNamespaces
+|hook1         = SkinAddFooterLinks
+|hook2         = GetCacheVaryCookies
+|hook3         = MediaWikiServices
+}}
+
+'''Crosswalk''' is a skin for a family of wikis: several wikis, one for each site or team, that keep the same kinds of pages under the same names. It gives readers two ways across the family. From any page they can go to another tool on the same wiki, or to the same tool on another wiki.
+
+It extends the [[Skin:Chameleon|Chameleon]] skin and adds:
+
+* a top bar for choosing a site or a tool
+* a '''Page Menu''' that flies out from the left edge, with menus, a search field and notifications
+* '''Page Comments''' that fly out from the right edge, using [[Extension:CommentStreams]]
+* dark and light mode
+* an optional information marking at the top of every page
+
+It also works on a single wiki, where the top bar and the Page Menu lead to the wiki's own tools.
+
+<gallery mode="packed" heights="220">
+File:Crosswalk skin dark mode.png|Dark mode
+File:Crosswalk skin light mode.png|Light mode
+File:Crosswalk skin phone.png|On a phone
+</gallery>
+
+The pictures on this page show an invented group of museums. "Sites" are its wikis: City, Harbor, Rail and Science. "Tools" are the kinds of pages that each of them has: Exhibits, Schedules, Work Orders and so on.
+
+== Finding your way ==
+=== By site or by tool ===
+The switch in the top bar, '''Site/Wiki''' or '''Process/Tool''', sets what the drop-down beside it lists and what the Page Menu shows.
+
+{| class="wikitable"
+! Switch !! Drop-down lists !! Page Menu shows
+|-
+! Site/Wiki
+| every site: choose one to go to that wiki || the tools of this site
+|-
+! Process/Tool
+| every tool: choose one to go to it on this wiki || the current tool at every site
+|}
+
+<gallery mode="packed" heights="260">
+File:Crosswalk skin site list.png|Site/Wiki: the drop-down lists the sites
+File:Crosswalk skin tool list.png|Process/Tool: the drop-down lists the tools
+</gallery>
+
+=== The flyout panes ===
+Each pane is a thin bar at the edge of the window until it is needed. The number on a bar is the number of unread notifications, or of comments on the page.
+
+* '''Open''' a pane by moving the mouse over its bar, or by clicking or tapping it. It closes when the mouse leaves it, or with <kbd>Esc</kbd>.
+* '''Pin open''' keeps the pane open.
+* '''Make room''' moves the page over, so an open pane does not cover it.
+* '''Drag the inner edge''' to change the width. Double-click it for the normal width.
+
+The skin remembers these choices in a cookie. On small screens a pane opens over the page and cannot be pinned.
+
+<gallery mode="packed" heights="260">
+File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site/Wiki chosen: the tools of the City Museum
+File:Crosswalk skin Page Menu for a tool.png|The Page Menu with Process/Tool chosen: Exhibits at every site
+File:Crosswalk skin Page Menu with Make room.png|Pinned open, with Make room
+File:Crosswalk skin Page Comments.png|Page Comments
+File:Crosswalk skin both panes pinned.png|Both panes pinned open, in light mode
+File:Crosswalk skin phone with Page Menu.png|The Page Menu on a phone
+</gallery>
+
+=== Find in menu ===
+Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a tool there: <kbd>harbor sch</kbd> finds Schedules on the Harbor wiki.
+
+[[File:Crosswalk skin Find in menu.png|thumb|none|600px|Finding a tool at another site]]
+
+== Requirements ==
+* MediaWiki 1.43 or later. Tested on 1.43 and 1.47.
+* [[Skin:Chameleon|Chameleon]] 6 and the [[Extension:Bootstrap|Bootstrap]] extension that it needs
+
+These extensions are optional:
+
+{| class="wikitable"
+! Extension !! Adds
+|-
+| [[Extension:CommentStreams|CommentStreams]] || Page Comments
+|-
+| [[Extension:DynamicSidebar|DynamicSidebar]] || Menus for user groups, for single users and for categories
+|-
+| [[Extension:Echo|Echo]] || Notifications in the Page Menu
+|-
+| [[Extension:Semantic MediaWiki|Semantic MediaWiki]] || People's names, organizations and employers, read from their user pages
+|}
+
+== Installation ==
+Install [[Skin:Chameleon|Chameleon]] first. Then:
+
+{{SkinInstall
+|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.1.1.zip Download]
+|registration=required
+}}
+
+The folder must be named <code>Crosswalk</code>. The one in the ZIP file has a longer name, so rename it. With Git, give the folder name when cloning, in the <code>skins</code> directory:
+
+<syntaxhighlight lang="bash">
+git clone https://github.com/revansx/mediawiki-skins-Crosswalk.git Crosswalk
+</syntaxhighlight>
+
+Chameleon has to be loaded before Crosswalk:
+
+<syntaxhighlight lang="php">
+wfLoadExtension( 'Bootstrap' );
+wfLoadSkin( 'chameleon' );
+wfLoadSkin( 'Crosswalk' );
+$wgDefaultSkin = 'crosswalk';
+</syntaxhighlight>
+
+To try the skin without changing the default, add <code>?useskin=crosswalk</code> to the address of any page.
+
+== Setting up the menus ==
+Menus are wiki pages, written like [[Manual:Interface/Sidebar|MediaWiki:Sidebar]]. This picture shows which page fills which part:
+
+[[File:Crosswalk skin menu pages.png|thumb|none|800px|Where the menus come from]]
+
+{| class="wikitable"
+! !! Part !! Page
+|-
+| 1 || Menu for a user group || <code>MediaWiki:Sidebar/Group:sysop</code>, with the name of the group
+|-
+| 2 || A user's own menu || <code>User:Sam Rivera/Sidebar</code>, with the name of the user
+|-
+| 3 || Menu for pages in a category || <code>MediaWiki:Sidebar/Category:Exhibit</code>, with the name of the category
+|-
+| 4 || Main menu || <code>MediaWiki:Sidebar-site-options</code> for a site, or <code>MediaWiki:Sidebar-tool-options</code> for a tool
+|-
+| 5 || Switch between the two || (none)
+|-
+| 6 || Drop-down || Sites come from <code>MediaWiki:Sidebar-tool-options</code>, tools from <code>MediaWiki:Sidebar-site-options</code>
+|-
+| 7 || Links in the second row || <code>MediaWiki:Sidebar</code>
+|}
+
+Parts 1 to 3 need [[Extension:DynamicSidebar]]. Part 3 also needs <code>$wgDynamicSidebarUsePageCategories = true;</code>.
+
+=== MediaWiki:Sidebar-site-options ===
+This page lists the tools of a site:
+
+<syntaxhighlight lang="text">
+* GROUP-SIDEBAR
+* USER-SIDEBAR
+* CATEGORY-SIDEBAR
+* Exhibits & Collections
+** Exhibits|Exhibits|Exhibit
+** Collections|Collections|Collection
+* Work & Planning
+** Schedules|Schedules|Schedule
+** Work Orders|Work Orders|Work order
+* Help
+** Help:Contents|Using this wiki
+** shared:Style guide|Style guide
+** https://www.mediawiki.org/wiki/Help:Editing|Editing help
+</syntaxhighlight>
+
+A tool has three parts: its page, its label, and the category of its pages. The category tells the skin which tool a page belongs to. In the pictures, the page "Tides and Currents" is in <code>Category:Exhibit</code>, so the skin shows Exhibits as the current tool.
+
+A link can also lead to a page on one other wiki, or to a web address. List headings such as "Help", whose links are not tools, in <code>$wgCrosswalkNonToolHeadings</code>.
+
+<code>GROUP-SIDEBAR</code>, <code>USER-SIDEBAR</code> and <code>CATEGORY-SIDEBAR</code> mark the places of parts 1 to 3.
+
+=== MediaWiki:Sidebar-tool-options ===
+This page lists the sites:
+
+<syntaxhighlight lang="text">
+* GROUP-SIDEBAR
+* USER-SIDEBAR
+* CATEGORY-SIDEBAR
+* Museums
+** city:wikiPageName|City
+** harbor:wikiPageName|Harbor
+** rail:wikiPageName|Rail
+** science:wikiPageName|Science
+* Group wikis
+** archive:wikiPageName|Archive
+** shared:wikiPageName|Shared
+* RELATED-TOOLS
+</syntaxhighlight>
+
+Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current tool there. <code>RELATED-TOOLS</code> lists the other tools under the same heading.
+
+=== Settings for the menus ===
+Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
+
+<syntaxhighlight lang="php">
+$wgCrosswalkName = 'Example Museums';
+$wgCrosswalkThisSite = 'city';
+$wgCrosswalkSites = [
+	'city' => [ 'City', 'City Museum' ],
+	'harbor' => [ 'Harbor', 'Harbor Museum' ],
+	'rail' => [ 'Rail', 'Rail Museum' ],
+	'science' => [ 'Science', 'Science Center' ],
+];
+$wgCrosswalkNonToolHeadings = [ 'Help' ];
+$wgCrosswalkMenuIcons = [
+	'Exhibits & Collections' => 'map',
+	'Work & Planning' => 'calendar',
+];
+</syntaxhighlight>
+
+== Page Comments ==
+Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows, for example <code>$wgCommentStreamsAllowedNamespaces = $wgContentNamespaces;</code>. The comments are kept in a stream of their own, named <code>skin-comments</code>.
+
+== Configuration ==
+All settings are optional.
+
+{| class="wikitable"
+! Setting !! Default !! Purpose
+|-
+| <code>$wgCrosswalkName</code> || the wiki's name || Name in the top bar
+|-
+| <code>$wgCrosswalkHomePage</code> || <code>'Main Page'</code> || Page that the logo and the name link to. It can be on another wiki, with its interwiki prefix.
+|-
+| <code>$wgCrosswalkMarking</code> || none || Information marking at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. It is a label, not an access control.
+|-
+| <code>$wgCrosswalkDefaultMode</code> || <code>'dark'</code> || <code>'dark'</code>, <code>'light'</code>, or <code>'auto'</code> to follow the reader's computer
+|-
+| <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
+|-
+| <code>$wgCrosswalkSites</code> || none || Names of the sites, by interwiki prefix. Also the list of sites if the menu page has none.
+|-
+| <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
+|-
+| <code>$wgCrosswalkNonToolHeadings</code> || none || Menu headings whose pages are not tools
+|-
+| <code>$wgCrosswalkMenuIcons</code> || none || Icons in the Page Menu, by heading. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
+|-
+| <code>$wgCrosswalkPageComments</code> || <code>true</code> || Show Page Comments
+|-
+| <code>$wgCrosswalkCommentsNote</code> || none || Note above the comment box
+|-
+| <code>$wgCrosswalkDefaultStreamNamespaces</code> || none || Namespaces where the normal stream of CommentStreams also appears
+|-
+| <code>$wgCrosswalkNameProperty</code> || none || Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows.
+|-
+| <code>$wgCrosswalkOrgProperty</code> || none || The same for the person's organization code
+|-
+| <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer
+|}
+
+The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>. Colors are CSS variables named <code>--crosswalk-…</code>, listed in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/resources/palette.less palette.less]. A wiki can change them in <code>MediaWiki:Common.css</code>.
+
+== See also ==
+* [[Skin:Chameleon]]
+* [https://github.com/revansx/mediawiki-skins-Crosswalk/issues Report a problem]

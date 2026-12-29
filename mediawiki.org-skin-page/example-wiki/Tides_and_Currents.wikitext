@@ -1,0 +1,25 @@
+'''Tides and Currents''' is a permanent exhibit about how water moves in the harbor. It is on the ground floor and opened in 2019.
+
+{| class="wikitable"
+! Location
+| Gallery 2, ground floor
+|-
+! Curator
+| Kim Tanaka
+|-
+! Opened
+| 14 May 2019
+|-
+! Next inspection
+| 1 March
+|}
+
+== Displays ==
+* '''Wave tank.''' Visitors change the depth and the wind, and watch the waves change.
+* '''Tide clock.''' Shows the time of the next high and low tide.
+* '''Chart room.''' Harbor charts from 1820 to today, on loan from the [[Collections|city collection]].
+
+== Maintenance ==
+The wave tank is drained and cleaned on the first Monday of each month. See [[Procedures]] for the steps and [[Work Orders]] for open repairs.
+
+[[Category:Exhibit]]

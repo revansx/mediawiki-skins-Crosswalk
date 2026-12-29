@@ -1,0 +1,7 @@
+* This wiki
+** mainpage|mainpage-description
+** recentchanges-url|recentchanges
+** randompage-url|randompage
+* Reports
+** Special:NewPages|New pages
+** Special:PopularPages|Popular pages

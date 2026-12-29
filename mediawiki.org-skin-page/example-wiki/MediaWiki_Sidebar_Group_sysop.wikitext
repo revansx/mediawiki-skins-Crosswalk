@@ -1,0 +1,4 @@
+* Administrators
+** Special:UserRights|User rights
+** Special:AllPages|All pages
+** Special:Log|Logs

@@ -1,0 +1,5 @@
+== Summary ==
+Screenshot of the Crosswalk skin for MediaWiki (version 0.1.1), showing an example wiki. The organization, people and content in it are invented.
+
+== Licensing ==
+Own work; intended for release under CC BY-SA 4.0 with the skin's documentation.
