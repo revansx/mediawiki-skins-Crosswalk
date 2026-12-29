@@ -16,6 +16,8 @@ function ( defaultMode, isSignedIn ) {
 		}
 
 		root.dataset.crosswalkMode = isSignedIn ? pick( 'mode', /^(dark|light|mixed|auto)$/, defaultMode ) : defaultMode;
+		root.style.setProperty( '--crosswalk-menu-scale',
+			1 + ( isSignedIn ? pick( 'boost', /^[0-5]?0$/, 0 ) : 0 ) / 100 );
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
 			root.dataset.crosswalkBy = pick( 'by', /^(site|tool)$/, 'site' );
 		}

@@ -23,13 +23,18 @@
 			border-radius: 8px;
 			color: var( --crosswalk-muted );
 			font-weight: 500;
-			font-size: 14.5px;
+			font-size: ~'calc( 14.5px * var( --crosswalk-menu-scale, 1 ) )';
 
 			&:hover,
 			&.show {
 				background: var( --crosswalk-raised );
 				color: var( --crosswalk-text );
 			}
+		}
+
+		/* "Menu Text Size" in the user menu */
+		.dropdown-menu a {
+			font-size: ~'calc( 14px * var( --crosswalk-menu-scale, 1 ) )';
 		}
 
 		.dropdown-toggle::after {
@@ -210,14 +215,15 @@
 			min-width: 0;
 		}
 
-		/* $wgCrosswalkMenuItemMaxWidth. A single long word may be wider. */
+		/* $wgCrosswalkMenuItemMaxWidth, larger with larger text. A single long word may be wider.
+		   With "none" the calculation is not valid, which also means no maximum. */
 		.navbar-collapse > .navbar-nav:not( .right ) {
 			align-items: center;
 		}
 
 		.navbar-collapse > .navbar-nav:not( .right ) > div {
 			min-width: min-content;
-			max-width: var( --crosswalk-menu-item-width, 170px );
+			max-width: ~'calc( var( --crosswalk-menu-item-width, 170px ) * var( --crosswalk-menu-scale, 1 ) )';
 		}
 
 		.navbar-collapse > .navbar-nav:not( .right ) > div > .nav-link {

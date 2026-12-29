@@ -199,11 +199,11 @@ class TopBar extends Component {
 		$affiliation = $person->getAffiliation();
 
 		$items = '';
-		$modeButton = $this->getModeButton();
+		$display = $this->getMenuBoostField() . $this->getModeButton();
 		foreach ( $tools as $key => $item ) {
 			if ( $key === 'logout' ) {
-				$items .= $modeButton;
-				$modeButton = '';
+				$items .= $display;
+				$display = '';
 			}
 			if ( !in_array( $key, self::$notifications, true ) ) {
 				$items .= $this->makeItem( $key, $item,
@@ -235,7 +235,32 @@ class TopBar extends Component {
 			$button .
 			Html::rawElement( 'div', [ 'class' => 'dropdown-menu dropdown-menu-end p-personal-tools' ],
 				// Some ways of signing in leave out "Log out".
-				$items . $modeButton )
+				$items . $display )
+		);
+	}
+
+	/**
+	 * The size of the menu text in the wiki header.
+	 */
+	private function getMenuBoostField(): string {
+		$skin = $this->getSkin();
+		$chosen = $skin->getSettings()->getMenuBoost();
+		$options = '';
+
+		foreach ( Settings::MENU_BOOSTS as $boost ) {
+			$options .= Html::element(
+				'option',
+				[ 'value' => $boost, 'selected' => $boost === $chosen ],
+				$boost === 0 ?
+					$skin->msg( 'crosswalk-menu-boost-none' )->text() :
+					$skin->msg( 'crosswalk-menu-boost-percent' )->numParams( $boost )->text()
+			);
+		}
+
+		return Html::rawElement( 'label', [ 'class' => 'crosswalk-menu-boost' ],
+			Html::element( 'span', [], $skin->msg( 'crosswalk-menu-boost' )->text() ) .
+			// Firefox would otherwise restore an older choice when the page is reloaded.
+			Html::rawElement( 'select', [ 'autocomplete' => 'off' ], $options )
 		);
 	}
 

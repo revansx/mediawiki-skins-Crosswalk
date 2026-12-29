@@ -140,6 +140,31 @@
 	visibility: visible;
 }
 
+.skin-crosswalk .crosswalk-menu-boost {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 5px 12px;
+	font-size: 14px;
+	white-space: nowrap;
+
+	select {
+		padding: 3px 6px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 8px;
+		background: var( --crosswalk-field );
+		color: var( --crosswalk-text );
+		font: inherit;
+
+		&:focus-visible {
+			outline: 2px solid var( --crosswalk-accent );
+			outline-offset: 1px;
+		}
+	}
+}
+
+.client-nojs .skin-crosswalk .crosswalk-menu-boost,
 .client-nojs .skin-crosswalk .crosswalk-mode {
 	display: none;
 }

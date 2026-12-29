@@ -18,6 +18,9 @@ class Settings {
 
 	public const MODES = [ 'dark', 'light', 'mixed', 'auto' ];
 
+	/** Percentages added to the size of the menu text in the wiki header */
+	public const MENU_BOOSTS = [ 0, 10, 20, 30, 40, 50 ];
+
 	/** What the toggle can be set to */
 	public const CHOICES = [ 'site', 'tool' ];
 
@@ -35,7 +38,7 @@ class Settings {
 	/**
 	 * @param Config $config
 	 * @param WebRequest $request
-	 * @param bool $isSignedIn Signed-out readers cannot choose a mode and always get the default
+	 * @param bool $isSignedIn Signed-out readers cannot choose a mode or text size and always get the default
 	 */
 	public function __construct(
 		private readonly Config $config,
@@ -68,6 +71,15 @@ class Settings {
 		$default = $this->config->get( 'CrosswalkDefaultMode' );
 
 		return in_array( $default, self::MODES, true ) ? $default : 'dark';
+	}
+
+	/**
+	 * @return int One of self::MENU_BOOSTS
+	 */
+	public function getMenuBoost(): int {
+		$chosen = $this->isSignedIn ? $this->values['boost'] ?? '' : '';
+
+		return in_array( $chosen, array_map( 'strval', self::MENU_BOOSTS ), true ) ? (int)$chosen : 0;
 	}
 
 	/**
