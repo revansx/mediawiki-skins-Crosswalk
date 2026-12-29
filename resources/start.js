@@ -1,4 +1,4 @@
-function ( defaultMode ) {
+function ( defaultMode, isSignedIn ) {
 	var root = document.documentElement;
 
 	function apply( isFirst ) {
@@ -15,7 +15,7 @@ function ( defaultMode ) {
 			return;
 		}
 
-		root.dataset.crosswalkMode = pick( 'mode', /^(dark|light|auto)$/, defaultMode );
+		root.dataset.crosswalkMode = isSignedIn ? pick( 'mode', /^(dark|light|auto)$/, defaultMode ) : defaultMode;
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
 			root.dataset.crosswalkBy = pick( 'by', /^(site|tool)$/, 'site' );
 		}

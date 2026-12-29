@@ -101,6 +101,48 @@
 	}
 }
 
+/*
+ * The item of the user menu that goes through the modes names the current one. The names lie on top
+ * of each other, so the menu keeps its width.
+ */
+.skin-crosswalk .crosswalk-mode {
+	display: grid;
+	padding: 7px 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: left;
+
+	&:hover,
+	&:focus {
+		background: var( --crosswalk-accent );
+		color: var( --crosswalk-on-accent );
+	}
+
+	> span {
+		display: flex;
+		grid-area: ~'1 / 1';
+		align-items: center;
+		gap: 8px;
+		visibility: hidden;
+	}
+
+	.crosswalk-icon {
+		width: 17.5px;
+		height: 17.5px;
+	}
+}
+
+[ data-crosswalk-mode='light' ] .skin-crosswalk .crosswalk-mode > .crosswalk-mode-light,
+[ data-crosswalk-mode='dark' ] .skin-crosswalk .crosswalk-mode > .crosswalk-mode-dark,
+[ data-crosswalk-mode='auto' ] .skin-crosswalk .crosswalk-mode > .crosswalk-mode-auto {
+	visibility: visible;
+}
+
+.client-nojs .skin-crosswalk .crosswalk-mode {
+	display: none;
+}
+
 [ data-crosswalk-by='site' ] .crosswalk-choose.crosswalk-for-tool,
 [ data-crosswalk-by='tool' ] .crosswalk-choose.crosswalk-for-site {
 	display: none;

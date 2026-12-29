@@ -5,7 +5,7 @@
 	"author": [
 		"Richard Evans"
 	],
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"descriptionmsg": "crosswalk-desc",
 	"license-name": "GPL-3.0-or-later",
 	"requires": {
@@ -32,12 +32,12 @@
 			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."
 		},
 		"CrosswalkMarking": {
-			"value": "",
+			"value": "YOUR SITE'S CONTENT USE POLICY",
 			"description": "Information marking shown at the very top of every page. Empty shows none. A label, not an access control."
 		},
 		"CrosswalkDefaultMode": {
 			"value": "dark",
-			"description": "Mode for people who have not chosen one: dark, light, or auto to follow their computer."
+			"description": "Mode for signed-out readers and for people who have not chosen one: dark, light, or auto to follow the browser."
 		},
 		"CrosswalkFooterLinks": {
 			"value": {},

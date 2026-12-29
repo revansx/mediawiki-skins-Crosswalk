@@ -11,8 +11,8 @@ use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
 /**
- * The left pane: a search field, the person's own menus, the menu of the site or the tool, the
- * mode button and the person's notifications.
+ * The left pane: a search field, the person's own menus, the menu of the site or the tool, and
+ * the person's notifications.
  *
  * @license GPL-3.0-or-later
  */
@@ -35,7 +35,6 @@ class PageMenu extends Pane {
 		return $this->makePane(
 			'nav', 'menu', $this->getSkin()->msg( 'crosswalk-unread' )->text(), $unread,
 			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $this->getFinder() . $menus ) .
-			$this->getModeButton() .
 			$this->getUserStrip( $tools )
 		);
 	}
@@ -128,33 +127,6 @@ class PageMenu extends Pane {
 				Html::element( 'span', [], $group['name'] )
 			) .
 			Html::rawElement( 'ul', [], $links )
-		);
-	}
-
-	/**
-	 * Both labels are sent; the style sheet shows the one that fits the current mode.
-	 */
-	private function getModeButton(): string {
-		$label = fn ( string $mode, string $icon ) => Html::rawElement(
-			'span',
-			[ 'class' => "crosswalk-to-$mode" ],
-			// Messages: crosswalk-mode-light, crosswalk-mode-dark
-			Icon::getHtml( $icon ) . $this->getSkin()->msg( "crosswalk-mode-$mode" )->escaped()
-		);
-
-		return Html::rawElement( 'div', [ 'class' => 'crosswalk-mode-row' ],
-			Html::rawElement( 'button', [ 'type' => 'button', 'class' => 'crosswalk-mode' ],
-				$label( 'light', 'sun' ) . $label( 'dark', 'moon' ) ) .
-			Html::element(
-				'button',
-				[
-					'type' => 'button',
-					'class' => 'crosswalk-match',
-					'aria-pressed' => $this->getSkin()->getSettings()->getMode() === 'auto' ? 'true' : 'false',
-					'title' => $this->getSkin()->msg( 'crosswalk-match-hint' )->text()
-				],
-				$this->getSkin()->msg( 'crosswalk-match' )->text()
-			)
 		);
 	}
 

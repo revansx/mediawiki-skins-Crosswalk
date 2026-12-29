@@ -7,8 +7,9 @@
 	"skinname-crosswalk": "Crosswalk",
 	"crosswalk-desc": "A Chameleon-based skin for moving between sites and tools across a family of wikis",
 	"crosswalk-marking-label": "Information marking",
-	"crosswalk-mode-dark": "Dark mode",
-	"crosswalk-mode-light": "Light mode",
+	"crosswalk-mode-light": "UI Mode: Light",
+	"crosswalk-mode-dark": "UI Mode: Dark",
+	"crosswalk-mode-auto": "UI Mode: Inherit From Browser",
 	"crosswalk-person-label": "$1, user menu",
 	"crosswalk-by-label": "Choose by",
 	"crosswalk-by-site": "Site/Wiki",
@@ -42,7 +43,5 @@
 	"crosswalk-default-title": "General Comment",
 	"crosswalk-like": "Like",
 	"crosswalk-edited": "$1 (edited)",
-	"crosswalk-match": "Match my computer",
-	"crosswalk-match-hint": "Follow the light or dark setting of this computer or phone",
 	"crosswalk-page-comments-missing": "Page Comments (page not created yet)"
 }

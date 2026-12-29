@@ -32,7 +32,16 @@ class Settings {
 	/** @var string[] */
 	private array $values = [];
 
-	public function __construct( private readonly Config $config, WebRequest $request ) {
+	/**
+	 * @param Config $config
+	 * @param WebRequest $request
+	 * @param bool $isSignedIn Signed-out readers cannot choose a mode and always get the default
+	 */
+	public function __construct(
+		private readonly Config $config,
+		WebRequest $request,
+		private readonly bool $isSignedIn
+	) {
 		$cookie = $request->getCookie( self::COOKIE, '' );
 
 		if ( is_string( $cookie ) ) {
@@ -50,7 +59,7 @@ class Settings {
 	 * @return string One of self::MODES
 	 */
 	public function getMode(): string {
-		$chosen = $this->values['mode'] ?? '';
+		$chosen = $this->isSignedIn ? $this->values['mode'] ?? '' : '';
 
 		return in_array( $chosen, self::MODES, true ) ? $chosen : $this->getDefaultMode();
 	}

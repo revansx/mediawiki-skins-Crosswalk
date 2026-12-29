@@ -54,7 +54,8 @@ class SkinCrosswalk extends Chameleon {
 	}
 
 	public function getSettings(): Settings {
-		return $this->settings ??= new Settings( $this->getConfig(), $this->getRequest() );
+		return $this->settings ??= new Settings(
+			$this->getConfig(), $this->getRequest(), $this->getUser()->isRegistered() );
 	}
 
 	/**
@@ -113,7 +114,8 @@ class SkinCrosswalk extends Chameleon {
 		// before anything is drawn.
 		$script = file_get_contents( dirname( __DIR__ ) . '/resources/start.js' );
 		$out->addHeadItem( 'crosswalk-start', Html::inlineScript(
-			'(' . rtrim( trim( $script ), ';' ) . ')(' . json_encode( $this->getSettings()->getDefaultMode() ) . ')'
+			'(' . rtrim( trim( $script ), ';' ) . ')(' . json_encode( $this->getSettings()->getDefaultMode() ) . ',' .
+			json_encode( $this->getUser()->isRegistered() ) . ')'
 		) );
 
 		$marking = (string)$this->getConfig()->get( 'CrosswalkMarking' );

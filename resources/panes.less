@@ -197,8 +197,7 @@
 	}
 }
 
-.crosswalk-switch,
-.crosswalk-match {
+.crosswalk-switch {
 	padding: 5px 11px;
 	border: 1px solid var( --crosswalk-line );
 	border-radius: 8px;
@@ -212,8 +211,7 @@
 		color: var( --crosswalk-text );
 	}
 
-	&[ aria-pressed='true' ],
-	:root[ data-crosswalk-mode='auto' ] &.crosswalk-match {
+	&[ aria-pressed='true' ] {
 		border-color: var( --crosswalk-accent );
 		background: var( --crosswalk-accent );
 		color: var( --crosswalk-on-accent );
@@ -222,7 +220,6 @@
 
 .client-nojs .crosswalk-switch,
 .client-nojs .crosswalk-find,
-.client-nojs .crosswalk-mode-row,
 .client-nojs .crosswalk-pane .crosswalk-grip {
 	display: none;
 }
@@ -481,50 +478,6 @@
 	padding: 4px 12px 12px;
 	color: var( --crosswalk-muted );
 	font-size: 14px;
-}
-
-.crosswalk-mode-row {
-	display: flex;
-	flex: none;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 20px 8px 10px;
-	border-top: 1px solid var( --crosswalk-line );
-}
-
-.crosswalk-mode {
-	flex: 1 0 auto;
-	padding: 10px 12px;
-	border: 0;
-	border-radius: 8px;
-	background: none;
-	color: inherit;
-	font-weight: 500;
-	font-size: 15.5px;
-	text-align: left;
-
-	&:hover {
-		background: var( --crosswalk-raised );
-	}
-
-	.crosswalk-icon {
-		color: var( --crosswalk-muted );
-	}
-}
-
-.crosswalk-to-light,
-.crosswalk-to-dark {
-	align-items: center;
-	gap: 12px;
-}
-
-.crosswalk-to-light {
-	display: var( --crosswalk-to-light );
-}
-
-.crosswalk-to-dark {
-	display: var( --crosswalk-to-dark );
 }
 
 .crosswalk-user {

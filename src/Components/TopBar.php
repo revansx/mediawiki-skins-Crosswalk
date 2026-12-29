@@ -188,7 +188,12 @@ class TopBar extends Component {
 		$affiliation = $person->getAffiliation();
 
 		$items = '';
+		$modeButton = $this->getModeButton();
 		foreach ( $tools as $key => $item ) {
+			if ( $key === 'logout' ) {
+				$items .= $modeButton;
+				$modeButton = '';
+			}
 			if ( !in_array( $key, self::$notifications, true ) ) {
 				$items .= $this->makeItem( $key, $item,
 					[ 'tag' => 'div', 'link-class' => trim( 'dropdown-item ' . ( $item['id'] ?? '' ) ) ] );
@@ -201,6 +206,8 @@ class TopBar extends Component {
 				'type' => 'button',
 				'class' => 'crosswalk-person-button',
 				'data-bs-toggle' => 'dropdown',
+				// Stays open while the reader goes through the modes.
+				'data-bs-auto-close' => 'outside',
 				'aria-expanded' => 'false',
 				'aria-label' => $this->getSkin()->msg( 'crosswalk-person-label' )
 					->plaintextParams( trim( $person->getName() . ' ' . $affiliation ) )->text()
@@ -215,7 +222,26 @@ class TopBar extends Component {
 
 		return Html::rawElement( 'div', [ 'class' => 'crosswalk-person dropdown' ],
 			$button .
-			Html::rawElement( 'div', [ 'class' => 'dropdown-menu dropdown-menu-end p-personal-tools' ], $items )
+			Html::rawElement( 'div', [ 'class' => 'dropdown-menu dropdown-menu-end p-personal-tools' ],
+				// Some ways of signing in leave out "Log out".
+				$items . $modeButton )
 		);
+	}
+
+	/**
+	 * Every label is sent; the style sheet shows the one of the current mode.
+	 */
+	private function getModeButton(): string {
+		$labels = '';
+		foreach ( [ 'light' => 'sun', 'dark' => 'moon', 'auto' => 'contrast' ] as $mode => $icon ) {
+			$labels .= Html::rawElement(
+				'span',
+				[ 'class' => "crosswalk-mode-$mode" ],
+				// Messages: crosswalk-mode-light, crosswalk-mode-dark, crosswalk-mode-auto
+				Icon::getHtml( $icon ) . $this->getSkin()->msg( "crosswalk-mode-$mode" )->escaped()
+			);
+		}
+
+		return Html::rawElement( 'button', [ 'type' => 'button', 'class' => 'dropdown-item crosswalk-mode' ], $labels );
 	}
 }
