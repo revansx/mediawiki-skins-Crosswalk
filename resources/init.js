@@ -6,7 +6,7 @@ const settings = require( './settings.js' ),
 	marking = document.querySelector( '.crosswalk-marking' ),
 	// In the user menu, so only for people who are signed in
 	modeButton = document.querySelector( '.crosswalk-mode' ),
-	MODES = [ 'light', 'dark', 'auto' ],
+	MODES = [ 'light', 'dark', 'mixed', 'auto' ],
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
 
 /* A long marking wraps, more so on a small screen. Everything below it moves down to match. */

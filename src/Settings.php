@@ -16,7 +16,7 @@ class Settings {
 
 	public const COOKIE = 'crosswalk';
 
-	public const MODES = [ 'dark', 'light', 'auto' ];
+	public const MODES = [ 'dark', 'light', 'mixed', 'auto' ];
 
 	/** What the toggle can be set to */
 	public const CHOICES = [ 'site', 'tool' ];

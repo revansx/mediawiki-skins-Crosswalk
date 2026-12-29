@@ -233,11 +233,12 @@ class TopBar extends Component {
 	 */
 	private function getModeButton(): string {
 		$labels = '';
-		foreach ( [ 'light' => 'sun', 'dark' => 'moon', 'auto' => 'contrast' ] as $mode => $icon ) {
+		foreach ( [ 'light' => 'sun', 'dark' => 'moon', 'mixed' => 'frame', 'auto' => 'contrast' ] as $mode => $icon ) {
 			$labels .= Html::rawElement(
 				'span',
 				[ 'class' => "crosswalk-mode-$mode" ],
-				// Messages: crosswalk-mode-light, crosswalk-mode-dark, crosswalk-mode-auto
+				// Messages: crosswalk-mode-light, crosswalk-mode-dark, crosswalk-mode-mixed,
+				// crosswalk-mode-auto
 				Icon::getHtml( $icon ) . $this->getSkin()->msg( "crosswalk-mode-$mode" )->escaped()
 			);
 		}

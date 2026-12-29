@@ -37,7 +37,7 @@
 		},
 		"CrosswalkDefaultMode": {
 			"value": "dark",
-			"description": "Mode for signed-out readers and for people who have not chosen one: dark, light, or auto to follow the browser."
+			"description": "Mode for signed-out readers and for people who have not chosen one: dark, light, mixed (dark bars and side panes around a light page), or auto to follow the browser."
 		},
 		"CrosswalkFooterLinks": {
 			"value": {},

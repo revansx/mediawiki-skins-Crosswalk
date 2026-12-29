@@ -7,7 +7,7 @@ A MediaWiki skin for a family of wikis. It extends the
   that every wiki has under the same name)
 - a **Page Menu** on the left, with search, menus and notifications
 - **Page Comments** on the right, using Extension:CommentStreams
-- an optional information marking, and dark and light mode
+- an optional information marking, and dark, light and mixed mode
 
 Requires MediaWiki 1.43 or later and Chameleon 6. Tested on 1.43 and 1.47.
 
@@ -22,7 +22,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkName` | the wiki's name | Name in the top bar |
 | `$wgCrosswalkHomePage` | `'Main Page'` | Page that the logo and the name link to |
 | `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe at the top of every page, for example `'INTERNAL USE ONLY'`. `''` shows no stripe. A label, not an access control. |
-| `$wgCrosswalkDefaultMode` | `'dark'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
+| `$wgCrosswalkDefaultMode` | `'dark'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code |

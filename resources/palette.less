@@ -80,7 +80,8 @@
 	.crosswalk-dark();
 }
 
-:root[ data-crosswalk-mode='light' ] {
+:root[ data-crosswalk-mode='light' ],
+:root[ data-crosswalk-mode='mixed' ] {
 	.crosswalk-light();
 }
 
@@ -101,7 +102,7 @@
  * The variables that MediaWiki (Codex, OOUI) and Bootstrap read, so that editors, forms, special
  * pages and templates follow the mode without rules of their own.
  */
-:root {
+.crosswalk-codex() {
 	--color-base: var( --crosswalk-text );
 	--color-base--hover: var( --crosswalk-soft );
 	--color-base--subtle: var( --crosswalk-muted );
@@ -177,8 +178,7 @@
 	--box-shadow-color-inverted: var( --crosswalk-field );
 }
 
-/* Bootstrap sets its own on :root in a sheet that comes later. */
-:root[ data-crosswalk-mode ] {
+.crosswalk-bootstrap() {
 	--bs-body-color: var( --crosswalk-text );
 	--bs-body-bg: var( --crosswalk-page );
 	--bs-emphasis-color: var( --crosswalk-text );
@@ -193,4 +193,37 @@
 	--bs-border-color: var( --crosswalk-box-line );
 	--bs-border-color-translucent: var( --crosswalk-box-line );
 	--bs-body-font-family: var( --crosswalk-font );
+}
+
+:root {
+	.crosswalk-codex();
+}
+
+/* Bootstrap sets its own on :root in a sheet that comes later. */
+:root[ data-crosswalk-mode ] {
+	.crosswalk-bootstrap();
+}
+
+/*
+ * Mixed: a light page with dark bars and side panes. What opens from them at page level is dark too:
+ * notifications, search suggestions and the menu of a comment. Everything else at that level opens
+ * from the page, so it is light.
+ */
+:root[ data-crosswalk-mode='mixed' ] {
+	.crosswalk-header,
+	.crosswalk-pane,
+	.crosswalk-pane-fixed,
+	.skin-crosswalk > .mw-echo-ui-overlay,
+	.skin-crosswalk > .suggestions,
+	.skin-crosswalk:has( .crosswalk-pane-comments.crosswalk-open ) > .oo-ui-menuSelectWidget {
+		.crosswalk-dark();
+		.crosswalk-codex();
+		.crosswalk-bootstrap();
+		color: var( --crosswalk-text );
+
+		@media print {
+			.crosswalk-light();
+			--crosswalk-page: #fff;
+		}
+	}
 }

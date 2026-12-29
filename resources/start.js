@@ -15,7 +15,7 @@ function ( defaultMode, isSignedIn ) {
 			return;
 		}
 
-		root.dataset.crosswalkMode = isSignedIn ? pick( 'mode', /^(dark|light|auto)$/, defaultMode ) : defaultMode;
+		root.dataset.crosswalkMode = isSignedIn ? pick( 'mode', /^(dark|light|mixed|auto)$/, defaultMode ) : defaultMode;
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
 			root.dataset.crosswalkBy = pick( 'by', /^(site|tool)$/, 'site' );
 		}
