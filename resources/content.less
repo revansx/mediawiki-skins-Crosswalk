@@ -64,8 +64,15 @@
 		color: var( --crosswalk-soft );
 	}
 
+	/* The box around a section's heading and its edit link, from MediaWiki 1.47 */
+	.mw-body .mw-heading {
+		color: var( --crosswalk-text );
+	}
+
 	.mw-body h1,
-	.mw-body h2 {
+	.mw-body h2,
+	.mw-body .mw-heading1,
+	.mw-body .mw-heading2 {
 		border-bottom-color: var( --crosswalk-rule );
 	}
 
@@ -82,6 +89,13 @@
 	figure[ typeof~='mw:File/Frame' ],
 	figure[ typeof~='mw:File/Thumb' ] > *,
 	figure[ typeof~='mw:File/Frame' ] > * {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+		color: var( --crosswalk-text );
+	}
+
+	/* MediaWiki 1.47 puts a missing picture's name on white. */
+	figure[ typeof ] > * > .mw-broken-media.mw-file-element {
 		border-color: var( --crosswalk-box-line );
 		background-color: var( --crosswalk-panel );
 	}

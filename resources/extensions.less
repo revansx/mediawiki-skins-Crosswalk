@@ -12,6 +12,10 @@
 		filter: none;
 	}
 
+	.mw-search-profile-tabs,
+	#mw-searchoptions,
+	.mw-search-interwiki-project,
+	.searchResultImage-thumbnail-placeholder,
 	.mw-changeslist-legend,
 	.editOptions,
 	.oo-ui-tagMultiselectWidget-handle,
@@ -129,7 +133,9 @@
 		z-index: 1060 !important; /* stylelint-disable-line declaration-no-important */
 
 		/* The icons are at the bottom of the Page Menu, so the popup goes upward from there. */
-		.mw-echo-ui-notificationBadgeButtonPopupWidget-popup {
+		/* The second name is Echo's from MediaWiki 1.47. */
+		.mw-echo-ui-notificationBadgeButtonPopupWidget-popup,
+		.mw-echo-ui-notificationBadgeController-popup {
 			position: fixed !important; /* stylelint-disable-line declaration-no-important */
 			top: auto !important; /* stylelint-disable-line declaration-no-important */
 			bottom: 66px !important; /* stylelint-disable-line declaration-no-important */

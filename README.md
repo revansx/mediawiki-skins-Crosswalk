@@ -9,7 +9,7 @@ A MediaWiki skin for a family of wikis. It extends the
 - **Page Comments** on the right, using Extension:CommentStreams
 - an optional information marking, and dark and light mode
 
-Requires MediaWiki 1.43 and Chameleon 6.
+Requires MediaWiki 1.43 or later and Chameleon 6. Tested on 1.43 and 1.47.
 
 ```php
 wfLoadSkin( 'Crosswalk' );
