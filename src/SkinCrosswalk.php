@@ -96,6 +96,11 @@ class SkinCrosswalk extends Chameleon {
 			'data-crosswalk-by' => $settings->getChoice()
 		];
 
+		$menuWidth = (int)$this->getConfig()->get( 'CrosswalkMenuItemMaxWidth' );
+		$style .= $menuWidth > 0 ?
+			";--crosswalk-menu-item-width:{$menuWidth}px" :
+			';--crosswalk-menu-item-width:none;--crosswalk-menu-item-wrap:nowrap';
+
 		foreach ( Settings::PANES as $name ) {
 			$pane = $settings->getPane( $name );
 			$style .= ";--crosswalk-$name-width:{$pane['width']}px";

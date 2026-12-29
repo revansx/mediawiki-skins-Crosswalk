@@ -3,20 +3,38 @@
  */
 const settings = require( './settings.js' ),
 	root = document.documentElement,
+	header = document.querySelector( '.crosswalk-header' ),
 	marking = document.querySelector( '.crosswalk-marking' ),
 	// In the user menu, so only for people who are signed in
 	modeButton = document.querySelector( '.crosswalk-mode' ),
 	MODES = [ 'light', 'dark', 'mixed', 'auto' ],
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
 
-/* A long marking wraps, more so on a small screen. Everything below it moves down to match. */
-if ( marking ) {
-	const editorOffset = mw.config.get( 'wgVisualEditorToolbarScrollOffset' ) -
-			parseInt( root.style.getPropertyValue( '--crosswalk-marking-height' ), 10 );
-	new ResizeObserver( () => {
-		root.style.setProperty( '--crosswalk-marking-height', marking.offsetHeight + 'px' );
-		mw.config.set( 'wgVisualEditorToolbarScrollOffset', editorOffset + marking.offsetHeight );
-	} ).observe( marking );
+/* A long marking wraps, more so on a small screen, and so do long menu names in the wiki header.
+   Everything below moves down to match. */
+if ( header ) {
+	const unfolded = window.matchMedia( '(min-width: 1105px)' ),
+		usualBars = mw.config.get( 'wgVisualEditorToolbarScrollOffset' ) -
+			parseInt( root.style.getPropertyValue( '--crosswalk-marking-height' ), 10 ),
+		observer = new ResizeObserver( () => {
+			const markingHeight = marking ? marking.offsetHeight : 0;
+			let bars = usualBars;
+			if ( marking ) {
+				root.style.setProperty( '--crosswalk-marking-height', markingHeight + 'px' );
+			}
+			// The folded menu lies over the page when open, so its height does not count.
+			if ( unfolded.matches ) {
+				bars = header.offsetHeight - markingHeight;
+				root.style.setProperty( '--crosswalk-bars-height', bars + 'px' );
+			} else {
+				root.style.removeProperty( '--crosswalk-bars-height' );
+			}
+			mw.config.set( 'wgVisualEditorToolbarScrollOffset', bars + markingHeight );
+		} );
+	observer.observe( header );
+	if ( marking ) {
+		observer.observe( marking );
+	}
 }
 
 function markChoice() {

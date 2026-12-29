@@ -202,26 +202,55 @@
 }
 
 /* The search box is as wide as Page Comments when open, also while someone resizes the pane.
-   Where the menus leave less room, the box gives way first. On smaller screens it is in the
-   folded menu; 1105px is where Chameleon folds it. */
+   Where the menus leave less room, the box gives way first, then the menu names wrap more. On
+   smaller screens both are in the folded menu; 1105px is where Chameleon folds it. */
 @media ( min-width: 1105px ) {
 	.skin-crosswalk #mw-navigation {
 		.navbar-collapse {
 			min-width: 0;
 		}
 
+		/* $wgCrosswalkMenuItemMaxWidth. A single long word may be wider. */
+		.navbar-collapse > .navbar-nav:not( .right ) {
+			align-items: center;
+		}
+
+		.navbar-collapse > .navbar-nav:not( .right ) > div {
+			min-width: min-content;
+			max-width: var( --crosswalk-menu-item-width, 170px );
+		}
+
+		.navbar-collapse > .navbar-nav:not( .right ) > div > .nav-link {
+			line-height: 1.3;
+			text-align: center;
+			white-space: var( --crosswalk-menu-item-wrap, normal );
+		}
+
+		/* The arrow follows the last word but is not part of the line, so it never wraps by itself.
+		   The padding has its room. */
+		.navbar-collapse > .navbar-nav:not( .right ) > div > .dropdown-toggle {
+			padding-right: ~'calc( 12px + 0.855em )';
+
+			&::after {
+				position: absolute;
+				margin-top: 0.5em;
+			}
+		}
+
+		/* As wide as its parts need, plus all the room that the menus leave */
 		.navbar-nav.right {
-			flex-shrink: 1000;
-			min-width: 0;
+			flex: 1 0 auto;
+			justify-content: flex-end;
+			width: min-content;
 		}
 
 		.p-search {
-			flex: 0 1000 auto;
+			flex: 1 1 120px;
 			box-sizing: content-box;
-			width: var( --crosswalk-comments-width );
+			min-width: 120px;
+			max-width: var( --crosswalk-comments-width );
 			/* Ends in line with the button above it */
 			padding-right: 0;
-			min-width: 200px;
 		}
 	}
 }

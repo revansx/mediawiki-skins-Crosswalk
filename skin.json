@@ -43,6 +43,10 @@
 			"value": "Main Page",
 			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."
 		},
+		"CrosswalkMenuItemMaxWidth": {
+			"value": 170,
+			"description": "Widest a menu name in the wiki header gets, in pixels. Longer names wrap and are centered. 0 keeps every name on one line. Does not affect the folded menu of small windows."
+		},
 		"CrosswalkMarking": {
 			"value": "YOUR SITE'S CONTENT USE POLICY",
 			"description": "Information marking shown at the very top of every page. Empty shows none. A label, not an access control."

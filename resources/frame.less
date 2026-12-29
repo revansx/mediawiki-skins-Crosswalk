@@ -22,9 +22,10 @@
 }
 
 /* The part of the header that stays in place. The marking's height, 0 without one, is set by
-   SkinCrosswalk, and by init.js if the text needs more than one line. */
+   SkinCrosswalk, and by init.js if the text needs more than one line. init.js also sets the
+   height of the bars, which grows when menu names wrap. */
 :root {
-	--crosswalk-header-height: ~'calc( var( --crosswalk-marking-height, 0px ) + 120px )';
+	--crosswalk-header-height: ~'calc( var( --crosswalk-marking-height, 0px ) + var( --crosswalk-bars-height, 120px ) )';
 }
 
 @media ( max-width: 800px ) {
