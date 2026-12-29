@@ -35,6 +35,10 @@
 			"value": "",
 			"description": "Web address of a font file for the name in the top bar, such as /fonts/example.woff2. The license of the font must allow use on websites."
 		},
+		"CrosswalkNameImage": {
+			"value": "",
+			"description": "Web address of a picture of the name in the top bar, such as an SVG file, shown in place of the text. Only its shape counts: it is drawn in white on dark bars and in black on light ones. Empty shows the text."
+		},
 		"CrosswalkHomePage": {
 			"value": "Main Page",
 			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."

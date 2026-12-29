@@ -27,14 +27,25 @@ class TopBar extends Component {
 			'div',
 			[ 'class' => 'crosswalk-topbar' ],
 			$logo->getHtml() .
-			Html::element( 'a', [ 'class' => 'crosswalk-name', 'href' => $this->getSkin()->getHomeUrl() ],
-				$this->getName() ) .
+			Html::rawElement( 'a', [ 'class' => 'crosswalk-name', 'href' => $this->getSkin()->getHomeUrl() ],
+				$this->getNameHtml() ) .
 			$this->getToggle() .
 			$this->getSites( $navigation ) .
 			$this->getTools( $navigation ) .
 			$this->getSelection( $navigation ) .
 			Html::rawElement( 'div', [ 'class' => 'crosswalk-topbar-end' ], $this->getPerson( $tools ) )
 		);
+	}
+
+	/**
+	 * The name as text, or a picture of it if the wiki has one.
+	 */
+	private function getNameHtml(): string {
+		$image = (string)$this->getSkin()->getConfig()->get( 'CrosswalkNameImage' );
+
+		return $image === '' ?
+			htmlspecialchars( $this->getName() ) :
+			Html::element( 'img', [ 'src' => $image, 'alt' => $this->getName() ] );
 	}
 
 	private function getName(): string {
