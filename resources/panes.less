@@ -181,7 +181,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px;
+	gap: 6px;
 	padding: 16px 20px 8px;
 
 	h2 {
@@ -198,13 +198,12 @@
 }
 
 .crosswalk-switch {
-	padding: 5px 11px;
+	padding: 5px;
 	border: 1px solid var( --crosswalk-line );
 	border-radius: 8px;
 	background: none;
 	color: var( --crosswalk-muted );
-	font-weight: 600;
-	font-size: 13px;
+	line-height: 0;
 
 	&:hover {
 		border-color: var( --crosswalk-edge );
@@ -212,10 +211,12 @@
 	}
 
 	&[ aria-pressed='true' ] {
-		border-color: var( --crosswalk-accent );
-		background: var( --crosswalk-accent );
-		color: var( --crosswalk-on-accent );
+		color: var( --crosswalk-accent );
 	}
+}
+
+.crosswalk-pane-comments .crosswalk-switch-room > .crosswalk-icon {
+	transform: scaleX( -1 );
 }
 
 .client-nojs .crosswalk-switch,

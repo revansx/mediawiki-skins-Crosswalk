@@ -77,7 +77,7 @@ abstract class Pane extends Component {
 
 	private function makeSwitch( string $name ): string {
 		// Messages: crosswalk-pin, crosswalk-pin-hint, crosswalk-room, crosswalk-room-hint
-		return Html::element(
+		return Html::rawElement(
 			'button',
 			[
 				'type' => 'button',
@@ -86,7 +86,8 @@ abstract class Pane extends Component {
 				'aria-pressed' => 'false',
 				'title' => $this->getSkin()->msg( "crosswalk-$name-hint" )->text()
 			],
-			$this->getSkin()->msg( "crosswalk-$name" )->text()
+			Icon::getHtml( $name ) .
+			Html::element( 'span', [ 'class' => 'crosswalk-hidden' ], $this->getSkin()->msg( "crosswalk-$name" )->text() )
 		);
 	}
 }
