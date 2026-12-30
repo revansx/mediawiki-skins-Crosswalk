@@ -33,10 +33,10 @@
 	}
 
 	/* Bootstrap limits the width of the page area. That is good for reading, and for editing with
-	   a form or VisualEditor, in the main namespace. Everything else uses the whole width:
-	   other namespaces, special pages, wikitext editing, history, comparing versions. */
+	   VisualEditor, in the main namespace. Everything else uses the whole width: other namespaces,
+	   special pages, editing wikitext or with a form, history, comparing versions. */
 	&:not( .ns-0 ) > .flex-fill.container,
-	&:not( .action-view ):not( .action-formedit ) > .flex-fill.container,
+	&:not( .action-view ) > .flex-fill.container,
 	&.mw-article-diff > .flex-fill.container,
 	> .flex-fill.container:has( .ve-init-target-source ) {
 		max-width: none;

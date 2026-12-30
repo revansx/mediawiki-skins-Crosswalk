@@ -80,9 +80,9 @@ stored in a stream named `skin-comments`.
 The logo is the wiki's own (`$wgLogos`). Colors are CSS variables named `--crosswalk-…`, listed in
 `resources/palette.less`; templates can use them, and a wiki can change them in `MediaWiki:Common.css`.
 
-Pages in the main namespace have a limited width for reading, and for editing with a form or VisualEditor.
-Everything else uses the whole screen width: wikitext editing, history, comparing versions, special pages
-and all other namespaces.
+Pages in the main namespace have a limited width for reading, and for editing with VisualEditor.
+Everything else uses the whole screen width: editing wikitext or with a form, history, comparing versions,
+special pages and all other namespaces.
 
 View any page with `?useskin=crosswalk`.
 
