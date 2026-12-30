@@ -35,6 +35,8 @@
 	.wikiEditor-ui-toolbar,
 	.CodeMirror,
 	.cm-editor,
+	.mw-body .CodeMirror, /* CodeMirror has a rule that is as strong as the first ones, and later */
+	.mw-body .cm-editor,
 	.mw-body .ace_editor,
 	.mw-highlight pre {
 		--color-base: var( --crosswalk-ink );
