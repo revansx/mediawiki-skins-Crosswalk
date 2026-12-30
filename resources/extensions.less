@@ -35,6 +35,7 @@
 	.wikiEditor-ui-toolbar,
 	.CodeMirror,
 	.cm-editor,
+	.mw-body .ace_editor,
 	.mw-highlight pre {
 		--color-base: var( --crosswalk-ink );
 		--color-emphasized: var( --crosswalk-ink );
@@ -60,7 +61,8 @@
 		background-color: transparent;
 	}
 
-	.CodeMirror-linenumber {
+	.CodeMirror-linenumber,
+	.ace_editor .ace_gutter-cell {
 		color: var( --crosswalk-ink );
 	}
 
@@ -70,6 +72,54 @@
 
 	.CodeMirror pre {
 		color: inherit;
+	}
+
+	/* CodeEditor is higher than its box, and covers the status bar and the strip that changes the
+	   height. It has a handle of its own for that, which lies over the strip. */
+	.wikiEditor-ui-text[ style*='height' ] > .ui-resizable {
+		height: 100% !important; /* stylelint-disable-line declaration-no-important */
+
+		> .ui-resizable-handle {
+			display: none !important; /* stylelint-disable-line declaration-no-important */
+		}
+	}
+
+	.wikiEditor-ui .wikiEditor-ui-view,
+	.ext-WikiEditor-ResizingDragBar {
+		border-color: var( --crosswalk-box-line );
+	}
+
+	.ext-WikiEditor-ResizingDragBar {
+		background-color: var( --crosswalk-raised );
+
+		> span {
+			background-color: var( --crosswalk-edge );
+		}
+	}
+
+	/* It marks column 80 with a line, which has no meaning in a wiki. */
+	.ace_print-margin {
+		display: none;
+	}
+
+	/* Its lists of suggestions and its hints open over the page, so they keep their background. */
+	> .ace_editor.ace_autocomplete,
+	> .ace_tooltip {
+		filter: var( --crosswalk-icon-filter );
+	}
+
+	.codeEditor-status {
+		border-color: var( --crosswalk-box-line );
+		background-color: var( --crosswalk-panel );
+		color: var( --crosswalk-text );
+	}
+
+	.codeEditor-status-message {
+		border-color: var( --crosswalk-box-line );
+	}
+
+	.codeEditor-status .ace_gutter-cell {
+		color: var( --crosswalk-muted );
 	}
 
 	/* Changed words when two versions of a page are compared */
