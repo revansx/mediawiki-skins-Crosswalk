@@ -29,6 +29,9 @@ class Settings {
 	/** The toggle is a link with this query parameter for people without JavaScript. */
 	public const CHOICE_PARAMETER = 'crosswalk-by';
 
+	/** The note above the comments, whole or as one line */
+	public const NOTE_STATES = [ 'open', 'closed' ];
+
 	public const PANES = [ 'menu', 'comments' ];
 	public const WIDTH = 480;
 	public const MIN_WIDTH = 280;
@@ -95,6 +98,15 @@ class Settings {
 		$chosen = $this->values['by'] ?? '';
 
 		return in_array( $chosen, self::CHOICES, true ) ? $chosen : 'site';
+	}
+
+	/**
+	 * @return string One of self::NOTE_STATES
+	 */
+	public function getNoteState(): string {
+		$chosen = $this->values['note'] ?? '';
+
+		return in_array( $chosen, self::NOTE_STATES, true ) ? $chosen : 'open';
 	}
 
 	/**

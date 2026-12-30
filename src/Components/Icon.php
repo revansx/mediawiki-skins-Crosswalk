@@ -26,6 +26,8 @@ class Icon {
 		'pin' => 'M8 3.5h8M9.5 3.5v6.5L6 14.5h12L14.5 10V3.5M12 14.5V21',
 		// The page moves away from a pane at the left. Mirrored for a pane at the right.
 		'room' => 'M3.5 5h17v14h-17zM9 5v14M12 12h5.5M15 9.5l2.5 2.5-2.5 2.5',
+		// Filled by the style sheet, and turned to point down when open
+		'triangle' => 'M9 6l7 6-7 6z',
 		'bookmark' => 'M7 4h10v16l-5-4-5 4z',
 		'equipment' => 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
 		'shield' => 'M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',

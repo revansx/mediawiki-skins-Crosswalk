@@ -7,6 +7,60 @@
 	line-height: 1.5;
 }
 
+/* The triangle is at the end of the first line, and the other lines run on below it. */
+.crosswalk-note-toggle {
+	float: right;
+	margin: 0 0 0 8px;
+	padding: 1.75px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var( --crosswalk-muted );
+	line-height: 0;
+
+	&:hover {
+		color: var( --crosswalk-text );
+	}
+
+	> .crosswalk-icon {
+		width: 16px;
+		height: 16px;
+		fill: currentColor;
+	}
+}
+
+.crosswalk-note-short {
+	display: none;
+	cursor: pointer;
+
+	&:hover {
+		color: var( --crosswalk-text );
+	}
+}
+
+:root[ data-crosswalk-note='open' ] .crosswalk-note-toggle {
+	color: var( --crosswalk-accent );
+
+	> .crosswalk-icon {
+		transform: rotate( 90deg );
+	}
+}
+
+/* Without JavaScript the note cannot be opened, so it always shows. */
+:root[ data-crosswalk-note='closed' ]:not( .client-nojs ) {
+	.crosswalk-note-text {
+		display: none;
+	}
+
+	.crosswalk-note-short {
+		display: block;
+	}
+}
+
+.client-nojs .crosswalk-note-toggle {
+	display: none;
+}
+
 .crosswalk-pane .cs-comments {
 	& {
 		margin: 0;

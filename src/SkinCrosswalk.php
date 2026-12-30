@@ -109,6 +109,7 @@ class SkinCrosswalk extends Chameleon {
 			$attributes["data-crosswalk-$name"] =
 				trim( ( $pane['pin'] ? 'pin ' : '' ) . ( $pane['room'] ? 'room' : '' ) );
 		}
+		$attributes['data-crosswalk-note'] = $settings->getNoteState();
 
 		return parent::getHtmlElementAttributes() + [ 'style' => $style ] + $attributes;
 	}

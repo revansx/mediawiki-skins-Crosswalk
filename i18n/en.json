@@ -44,6 +44,8 @@
 	"crosswalk-all-sites-tool": "$1 at all sites",
 	"crosswalk-no-menu-page": "This menu comes from $1, which does not exist yet.",
 	"crosswalk-comments-unavailable": "Comments are not available to you on this page.",
+	"crosswalk-note-closed": "Learn about Page Comments...",
+	"crosswalk-note-hint": "Show or hide this note",
 	"crosswalk-thread-title": "Thread Title:",
 	"crosswalk-comment-text": "Your comment text:",
 	"crosswalk-default-title": "General Comment",

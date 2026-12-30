@@ -8,6 +8,7 @@ const settings = require( './settings.js' ),
 	// In the user menu, so only for people who are signed in
 	modeButton = document.querySelector( '.crosswalk-mode' ),
 	boostField = document.querySelector( '.crosswalk-menu-boost' ),
+	noteButton = document.querySelector( '.crosswalk-note-toggle' ),
 	MODES = [ 'light', 'dark', 'mixed', 'auto' ],
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
 
@@ -101,6 +102,21 @@ if ( boostField ) {
 	} );
 	root.addEventListener( 'crosswalk-settings', showPercent );
 	showPercent();
+}
+
+if ( noteButton ) {
+	const isOpen = () => root.dataset.crosswalkNote === 'open',
+		showNote = () => noteButton.setAttribute( 'aria-expanded', isOpen() ),
+		toggleNote = () => {
+			root.dataset.crosswalkNote = isOpen() ? 'closed' : 'open';
+			settings.set( 'note', root.dataset.crosswalkNote );
+			showNote();
+		};
+
+	noteButton.addEventListener( 'click', toggleNote );
+	document.querySelector( '.crosswalk-note-short' ).addEventListener( 'click', toggleNote );
+	root.addEventListener( 'crosswalk-settings', showNote );
+	showNote();
 }
 
 toggle.forEach( ( link ) => link.addEventListener( 'click', ( event ) => {

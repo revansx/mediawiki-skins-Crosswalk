@@ -48,9 +48,35 @@ class PageComments extends Pane {
 		$note = (string)$skin->getConfig()->get( 'CrosswalkCommentsNote' );
 
 		return $this->make( $count,
-			( $note === '' ? '' : Html::element( 'p', [ 'class' => 'crosswalk-note' ], $note ) ) .
+			( $note === '' ? '' : $this->makeNote( $note ) ) .
 			Html::element( 'div', [ 'class' => 'cs-comments', 'data-id' => self::STREAM ] )
 		) . $this->getNormalStream();
+	}
+
+	/**
+	 * The note and the one line that takes its place when closed. The style sheet shows one of them.
+	 */
+	private function makeNote( string $note ): string {
+		$skin = $this->getSkin();
+		$short = $skin->msg( 'crosswalk-note-closed' )->text();
+
+		return Html::rawElement( 'div', [ 'class' => 'crosswalk-note' ],
+			Html::rawElement(
+				'button',
+				[
+					'type' => 'button',
+					'class' => 'crosswalk-note-toggle',
+					'aria-expanded' => $skin->getSettings()->getNoteState() === 'open' ? 'true' : 'false',
+					'aria-controls' => 'crosswalk-note-text',
+					'title' => $skin->msg( 'crosswalk-note-hint' )->text()
+				],
+				Icon::getHtml( 'triangle' ) .
+				Html::element( 'span', [ 'class' => 'crosswalk-hidden' ], $short )
+			) .
+			Html::element( 'div', [ 'class' => 'crosswalk-note-text', 'id' => 'crosswalk-note-text' ], $note ) .
+			// Screen readers have the button, which has the same words.
+			Html::element( 'div', [ 'class' => 'crosswalk-note-short', 'aria-hidden' => 'true' ], $short )
+		);
 	}
 
 	/**
