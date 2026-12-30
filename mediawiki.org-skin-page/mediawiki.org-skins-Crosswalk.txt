@@ -1,7 +1,7 @@
 {{Skin
 |status        = beta
 |username      = Revansx
-|author        = Richard Evans
+|author        = [[User:Revansx|Rich Evans]]
 |description   = A Chameleon-based skin for moving between sites and tools across a family of wikis
 |image         = Crosswalk skin dark mode.png
 |imagesize     = 300
@@ -59,21 +59,21 @@ The pictures on this page show an invented group of museums. "Sites" are its wik
 
 == Finding your way ==
 === By site or by tool ===
-The switch in the top bar, '''Site/Wiki''' or '''Process/Tool''', sets what the drop-down beside it lists and what the Page Menu shows.
+The '''Browse By''' switch in the top bar, '''Site''' or '''Process''', sets what the drop-down beside it lists and what the Page Menu shows.
 
 {| class="wikitable"
-! Switch !! Drop-down lists !! Page Menu shows
+! Browse By !! Drop-down lists !! Page Menu shows
 |-
-! Site/Wiki
+! Site
 | every site: choose one to go to that wiki || the tools of this site
 |-
-! Process/Tool
+! Process
 | every tool: choose one to go to it on this wiki || the current tool at every site
 |}
 
 <gallery mode="packed" heights="260">
-File:Crosswalk skin site list.png|Site/Wiki: the drop-down lists the sites
-File:Crosswalk skin tool list.png|Process/Tool: the drop-down lists the tools
+File:Crosswalk skin site list.png|Site: the drop-down lists the sites
+File:Crosswalk skin tool list.png|Process: the drop-down lists the tools
 </gallery>
 
 === The flyout panes ===
@@ -83,12 +83,13 @@ Each pane is a thin bar at the edge of the window until it is needed. The number
 * '''Pin open''', the pushpin at the top of the pane, keeps it open.
 * '''Make room''', the button beside it with an arrow, moves the page over, so an open pane does not cover it.
 * '''Drag the inner edge''' to change the width. Double-click it for the normal width.
+* '''The triangle''' beside the note at the top of a pane shrinks the note to one line, and brings it back.
 
 The icon of a button is blue while it is on. The skin remembers these choices in a cookie. On small screens a pane opens over the page and cannot be pinned.
 
 <gallery mode="packed" heights="260">
-File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site/Wiki chosen: the tools of the City Museum
-File:Crosswalk skin Page Menu for a tool.png|The Page Menu with Process/Tool chosen: Exhibits at every site
+File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site chosen: the tools of the City Museum
+File:Crosswalk skin Page Menu for a tool.png|The Page Menu with Process chosen: Exhibits at every site
 File:Crosswalk skin Page Menu with Make room.png|Pinned open, with Make room
 File:Crosswalk skin Page Comments.png|Page Comments
 File:Crosswalk skin both panes pinned.png|Both panes pinned open, in light mode
@@ -123,23 +124,55 @@ The choice is kept in a cookie. Readers who are not signed in get the mode in <c
 
 [[File:Crosswalk skin UI Mode.png|thumb|none|600px|UI Mode in the user menu, here in mixed mode]]
 
+== Using the Page Menu ==
+''For everyone who uses a wiki with this skin. To set the menu up, see [[#Setting up the "Page Menu" (Left Side) menu|Setting up the "Page Menu" (Left Side) menu]].''
+
+The Page Menu is the thin bar at the left edge of the window. Move the mouse over it, or click or tap it, and it opens.
+
+What it shows depends on the '''Browse By''' switch at the top of the page:
+
+{| class="wikitable"
+! You want !! Set Browse By to !! The Page Menu shows
+|-
+| Different things at one site: "What is going on at Harbor?" || '''Site''' || Everything at the site you are on
+|-
+| One kind of thing at different sites: "What do the schedules of all our sites look like?" || '''Process''' || The process you are looking at, at every site
+|}
+
+Changing the switch never takes you away from the page. It only changes the Page Menu and the drop-down beside the switch.
+
+'''Some examples'''
+* ''Working at one site.'' Choose '''Site'''. Schedules, work orders and everything else at that site are in the Page Menu.
+* ''Comparing sites.'' Open the Schedules page of any site and choose '''Process'''. The Page Menu now lists every site, and each link opens the schedules there.
+* ''Moving to another site.'' Choose '''Site''' and pick the other site in the drop-down. You arrive at the same process there.
+* ''You know the name.'' Press <kbd>/</kbd> and type part of it, with a site if you like: <kbd>harbor sch</kbd>.
+
+'''Making it yours'''
+* The pushpin keeps the menu open, and the button beside it moves the page over so that nothing is covered.
+* Once you know your way around, click the small triangle to shrink the note at the top of the menu to one line. Page Comments, at the right, has one too.
+
+Your browser remembers these choices, and they apply on all wikis at the same web address.
+
 == Requirements ==
 * MediaWiki 1.43 or later. Tested on 1.43 and 1.47.
 * [[Skin:Chameleon|Chameleon]] 6 and the [[Extension:Bootstrap|Bootstrap]] extension that it needs
 
-These extensions are optional:
+== Functions from Other Extensions ==
+Crosswalk incorporates the use of the following extensions into it's interface:
 
 {| class="wikitable"
 ! Extension !! Adds
 |-
-| [[Extension:CommentStreams|CommentStreams]] || Page Comments
+| [[Extension:CommentStreams|CommentStreams]] || Page Comments (right collapsible flyout menu)
 |-
-| [[Extension:DynamicSidebar|DynamicSidebar]] || Menus for user groups, for single users and for categories
+| [[Extension:DynamicSidebar|DynamicSidebar]] || Menus for user groups, for single users and for categories  (left collapsible flyout menu)
 |-
-| [[Extension:Echo|Echo]] || Notifications in the Page Menu
+| [[Extension:Echo|Echo]] || Notifications in the Page Menu (bottom of the left collapsible flyout menu)
 |-
 | [[Extension:Semantic MediaWiki|Semantic MediaWiki]] || People's names, organizations and employers, read from their user pages
 |}
+
+You can use the Crosswalk skin without these additional extensions, but the features that rely on them simply won't work in a handled, safe way.
 
 == Installation ==
 Install [[Skin:Chameleon|Chameleon]] first. Then:
@@ -166,7 +199,7 @@ $wgDefaultSkin = 'crosswalk';
 
 To try the skin without changing the default, add <code>?useskin=crosswalk</code> to the address of any page.
 
-== Setting up the menus ==
+== Setting up the "Page Menu" (Left Side) menu==
 Menus are wiki pages, written like [[Manual:Interface/Sidebar|MediaWiki:Sidebar]]. This picture shows which page fills which part:
 
 [[File:Crosswalk skin menu pages.png|thumb|none|800px|Where the menus come from]]
@@ -255,10 +288,42 @@ $wgCrosswalkMenuIcons = [
 ];
 </syntaxhighlight>
 
-== Page Comments ==
+== Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows, for example <code>$wgCommentStreamsAllowedNamespaces = $wgContentNamespaces;</code>. The comments are kept in a stream of their own, named <code>skin-comments</code>.
 
 == Configuration ==
+=== Texts and translations ===
+Every text of the skin is a page in the MediaWiki namespace, so a wiki can change it or translate it without touching the code. Add a language code for one language, for example <code>MediaWiki:Crosswalk-by-tool/fr</code>. [[Special:AllMessages]] on your wiki lists all of them with the prefix "crosswalk". The most useful ones:
+
+{| class="wikitable"
+! Page !! Default !! Where it shows
+|-
+| <code>MediaWiki:Crosswalk-by-label</code> || Browse By || Before the switch in the top bar
+|-
+| <code>MediaWiki:Crosswalk-by-site</code> || Site || First choice of the switch
+|-
+| <code>MediaWiki:Crosswalk-by-tool</code> || Process || Second choice of the switch
+|-
+| <code>MediaWiki:Crosswalk-menu-note</code> || What the Page Menu shows || Note at the top of the Page Menu. <code>-</code> removes it.
+|-
+| <code>MediaWiki:Crosswalk-menu-note-more</code> || Link to this page || After that note, without <code>$wgCrosswalkMenuHelpPage</code>
+|-
+| <code>MediaWiki:Crosswalk-menu-note-more-local</code> || Link to this page and to your own guide || After that note, with <code>$wgCrosswalkMenuHelpPage</code>
+|-
+| <code>MediaWiki:Crosswalk-menu-note-closed</code> || Learn about the Page Menu... || In place of the note when it is collapsed
+|-
+| <code>MediaWiki:Crosswalk-comments-note</code> || <code>$wgCrosswalkCommentsNote</code> || Note at the top of Page Comments
+|-
+| <code>MediaWiki:Crosswalk-comments-note-closed</code> || Learn about Page Comments... || In place of the note when it is collapsed
+|-
+| <code>MediaWiki:Crosswalk-name</code> || <code>$wgCrosswalkName</code> || Name in the top bar
+|-
+| <code>MediaWiki:Crosswalk-marking</code> || <code>$wgCrosswalkMarking</code> || Stripe at the top of every page
+|}
+
+The pages that have a setting as their default take its place when they exist. <code>-</code> goes back to the setting. Headings and labels on the menu pages, names in <code>$wgCrosswalkSites</code> and labels in <code>$wgCrosswalkFooterLinks</code> can also be the name of a message in lower case, as in <code>MediaWiki:Sidebar</code>.
+
+=== Settings ===
 All settings are optional.
 
 {| class="wikitable"
@@ -288,6 +353,8 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkMenuIcons</code> || none || Icons in the Page Menu, by heading. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
 |-
+| <code>$wgCrosswalkMenuHelpPage</code> || none || Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, such as <code>'Help:Page Menu'</code>, a page of another wiki with its interwiki prefix, or a web address
+|-
 | <code>$wgCrosswalkPageComments</code> || <code>true</code> || Show Page Comments
 |-
 | <code>$wgCrosswalkCommentsNote</code> || none || Note above the comment box
@@ -300,8 +367,11 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer
 |}
+===Logo Configuration ===
+The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>.
 
-The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>. Colors are CSS variables named <code>--crosswalk-…</code>, listed in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/resources/palette.less palette.less]. A wiki can change them in <code>MediaWiki:Common.css</code>.
+===Customizing the colors===
+Colors are CSS variables named <code>--crosswalk-…</code>, listed in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/resources/palette.less palette.less]. A wiki can change them in <code>MediaWiki:Common.css</code>.
 
 == See also ==
 * [[Skin:Chameleon]]

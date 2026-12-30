@@ -75,6 +75,42 @@ abstract class Pane extends Component {
 		);
 	}
 
+	/**
+	 * A note at the top of the pane, and the one line that takes its place when closed. The style
+	 * sheet shows one of them.
+	 *
+	 * @param string $pane One of Settings::PANES
+	 * @param string $html Empty for no note
+	 */
+	protected function makeNote( string $pane, string $html ): string {
+		if ( $html === '' ) {
+			return '';
+		}
+
+		$skin = $this->getSkin();
+		// Messages: crosswalk-comments-note-closed, crosswalk-menu-note-closed
+		$short = $skin->msg( "crosswalk-$pane-note-closed" )->text();
+
+		return Html::rawElement( 'div', [ 'class' => 'crosswalk-note' ],
+			Html::rawElement(
+				'button',
+				[
+					'type' => 'button',
+					'class' => 'crosswalk-note-toggle',
+					'data-note' => Settings::NOTES[$pane],
+					'aria-expanded' => $skin->getSettings()->getNoteState( $pane ) === 'open' ? 'true' : 'false',
+					'aria-controls' => "crosswalk-$pane-note",
+					'title' => $skin->msg( 'crosswalk-note-hint' )->text()
+				],
+				Icon::getHtml( 'triangle' ) .
+				Html::element( 'span', [ 'class' => 'crosswalk-hidden' ], $short )
+			) .
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-note-text', 'id' => "crosswalk-$pane-note" ], $html ) .
+			// Screen readers have the button, which has the same words.
+			Html::element( 'div', [ 'class' => 'crosswalk-note-short', 'aria-hidden' => 'true' ], $short )
+		);
+	}
+
 	private function makeSwitch( string $name ): string {
 		// Messages: crosswalk-pin, crosswalk-pin-hint, crosswalk-room, crosswalk-room-hint
 		return Html::rawElement(

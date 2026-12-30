@@ -14,9 +14,9 @@ class Marking extends Component {
 
 	/** @inheritDoc */
 	public function getHtml(): string {
-		$marking = $this->getSkin()->getConfig()->get( 'CrosswalkMarking' );
+		$marking = $this->getSkin()->getSiteText( 'marking' );
 
-		if ( !is_string( $marking ) || $marking === '' ) {
+		if ( $marking === '' ) {
 			return '';
 		}
 

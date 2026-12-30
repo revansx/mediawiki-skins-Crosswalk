@@ -23,7 +23,10 @@ class Main implements SkinAddFooterLinksHook, GetCacheVaryCookiesHook {
 		$number = 0;
 		foreach ( (array)$skin->getConfig()->get( 'CrosswalkFooterLinks' ) as $label => $url ) {
 			if ( is_string( $url ) && preg_match( '#^(https?://|mailto:|/(?!/))#i', $url ) ) {
-				$footerItems['crosswalk-' . ++$number] = Html::element( 'a', [ 'href' => $url ], (string)$label );
+				// As in MediaWiki:Sidebar, a label can be the name of an interface message.
+				$message = preg_match( '/^[a-z][\w-]*$/', (string)$label ) ? $skin->msg( $label ) : null;
+				$footerItems['crosswalk-' . ++$number] = Html::element( 'a', [ 'href' => $url ],
+					$message?->exists() ? $message->text() : (string)$label );
 			}
 		}
 	}

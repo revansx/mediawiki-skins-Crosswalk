@@ -17,6 +17,9 @@ use Skins\Crosswalk\Navigation\Navigation;
  */
 class SkinCrosswalk extends Chameleon {
 
+	/** Texts that a wiki page can set, and the setting that is used without one */
+	private const SITE_TEXTS = [ 'name' => 'CrosswalkName', 'marking' => 'CrosswalkMarking' ];
+
 	/** Heights in pixels of the parts of the header, as the style sheets draw them */
 	private const MARKING_HEIGHT = 18;
 	private const BARS_HEIGHT = 120;
@@ -109,7 +112,9 @@ class SkinCrosswalk extends Chameleon {
 			$attributes["data-crosswalk-$name"] =
 				trim( ( $pane['pin'] ? 'pin ' : '' ) . ( $pane['room'] ? 'room' : '' ) );
 		}
-		$attributes['data-crosswalk-note'] = $settings->getNoteState();
+		foreach ( Settings::NOTES as $pane => $note ) {
+			$attributes["data-crosswalk-$note"] = $settings->getNoteState( $pane );
+		}
 
 		return parent::getHtmlElementAttributes() + [ 'style' => $style ] + $attributes;
 	}
@@ -131,7 +136,7 @@ class SkinCrosswalk extends Chameleon {
 			$out->addHeadItem( 'crosswalk-name', Html::inlineStyle( $nameStyle ) );
 		}
 
-		$marking = (string)$this->getConfig()->get( 'CrosswalkMarking' );
+		$marking = $this->getSiteText( 'marking' );
 		if ( $marking !== '' ) {
 			// In the top margin of every printed sheet after the first, which has the banner itself.
 			$out->addHeadItem( 'crosswalk-print', Html::inlineStyle(
@@ -178,8 +183,22 @@ class SkinCrosswalk extends Chameleon {
 		$this->getOutput()->addModules( 'skins.crosswalk' );
 	}
 
+	/**
+	 * A text of the wiki's own: from its message page, such as MediaWiki:Crosswalk-marking, or from
+	 * the setting if there is no such page, or if it is empty or "-".
+	 *
+	 * @param string $name One of the keys of self::SITE_TEXTS
+	 */
+	public function getSiteText( string $name ): string {
+		// Messages: crosswalk-name, crosswalk-marking
+		$message = $this->msg( "crosswalk-$name" );
+
+		return $message->isDisabled() ?
+			(string)$this->getConfig()->get( self::SITE_TEXTS[$name] ) : $message->text();
+	}
+
 	private function getMarkingHeight(): int {
-		return $this->getConfig()->get( 'CrosswalkMarking' ) === '' ? 0 : self::MARKING_HEIGHT;
+		return $this->getSiteText( 'marking' ) === '' ? 0 : self::MARKING_HEIGHT;
 	}
 
 	/**

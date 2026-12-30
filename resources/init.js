@@ -8,7 +8,6 @@ const settings = require( './settings.js' ),
 	// In the user menu, so only for people who are signed in
 	modeButton = document.querySelector( '.crosswalk-mode' ),
 	boostField = document.querySelector( '.crosswalk-menu-boost' ),
-	noteButton = document.querySelector( '.crosswalk-note-toggle' ),
 	MODES = [ 'light', 'dark', 'mixed', 'auto' ],
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
 
@@ -104,20 +103,24 @@ if ( boostField ) {
 	showPercent();
 }
 
-if ( noteButton ) {
-	const isOpen = () => root.dataset.crosswalkNote === 'open',
-		showNote = () => noteButton.setAttribute( 'aria-expanded', isOpen() ),
+/* The notes at the top of the panes, each with a triangle that opens and closes it */
+document.querySelectorAll( '.crosswalk-note-toggle' ).forEach( ( button ) => {
+	const name = button.dataset.note,
+		attribute = 'data-crosswalk-' + name,
+		isOpen = () => root.getAttribute( attribute ) === 'open',
+		showNote = () => button.setAttribute( 'aria-expanded', isOpen() ),
 		toggleNote = () => {
-			root.dataset.crosswalkNote = isOpen() ? 'closed' : 'open';
-			settings.set( 'note', root.dataset.crosswalkNote );
+			const state = isOpen() ? 'closed' : 'open';
+			root.setAttribute( attribute, state );
+			settings.set( name, state );
 			showNote();
 		};
 
-	noteButton.addEventListener( 'click', toggleNote );
-	document.querySelector( '.crosswalk-note-short' ).addEventListener( 'click', toggleNote );
+	button.addEventListener( 'click', toggleNote );
+	button.parentNode.querySelector( '.crosswalk-note-short' ).addEventListener( 'click', toggleNote );
 	root.addEventListener( 'crosswalk-settings', showNote );
 	showNote();
-}
+} );
 
 toggle.forEach( ( link ) => link.addEventListener( 'click', ( event ) => {
 	if ( event.ctrlKey || event.metaKey || event.shiftKey ) {

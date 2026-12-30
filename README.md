@@ -36,10 +36,15 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkNonToolHeadings` | none | Menu headings whose pages are not tools |
 | `$wgCrosswalkMenuIcons` | none | Icons in the Page Menu: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
+| `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
 | `$wgCrosswalkCommentsNote` | none | Note above the comment box. Each person can collapse it to one line, "Learn about Page Comments..." |
 | `$wgCrosswalkDefaultStreamNamespaces` | none | Namespaces where the normal stream of CommentStreams also appears |
 
 People who are signed in can set the size of the menu text in the wiki header with "Menu Text Size" in the user menu, from 40 to 200% in steps of 5. It works like a browser's zoom: the − and + buttons change the size and the percentage between them goes back to 100%. The keys `-`, `+` and `0` do the same while the user menu is open. Like "UI Mode", the choice is kept in the browser and applies on all wikis at the same web address.
+
+## Texts
+
+Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name`, `MediaWiki:Crosswalk-marking` and `MediaWiki:Crosswalk-comments-note` take the place of `$wgCrosswalkName`, `$wgCrosswalkMarking` and `$wgCrosswalkCommentsNote` when they exist; `-` goes back to the setting. `-` in `MediaWiki:Crosswalk-menu-note` removes the note in the Page Menu.
 
 ## Menus
 

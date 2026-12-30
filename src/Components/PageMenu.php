@@ -11,7 +11,7 @@ use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
 /**
- * The left pane: a search field, the person's own menus, the menu of the site or the tool, and
+ * The left pane: a note about the menu, a search field, the person's own menus, the menu of the site or the tool, and
  * the person's notifications.
  *
  * @license GPL-3.0-or-later
@@ -34,9 +34,43 @@ class PageMenu extends Pane {
 
 		return $this->makePane(
 			'nav', 'menu', $this->getSkin()->msg( 'crosswalk-unread' )->text(), $unread,
-			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $this->getFinder() . $menus ) .
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $this->makeNote( 'menu', $this->getNote() ) .
+				$this->getFinder() . $menus ) .
 			$this->getUserStrip( $tools )
 		);
+	}
+
+	/**
+	 * What the menu shows, and where to read more.
+	 *
+	 * @return string HTML
+	 */
+	private function getNote(): string {
+		$skin = $this->getSkin();
+		$note = $skin->msg( 'crosswalk-menu-note' );
+		if ( $note->isDisabled() ) {
+			return '';
+		}
+
+		$guide = $this->getLocalGuideUrl();
+		$more = $guide === '' ?
+			$skin->msg( 'crosswalk-menu-note-more' ) :
+			$skin->msg( 'crosswalk-menu-note-more-local', $guide );
+
+		return $note->parse() . ( $more->isDisabled() ? '' : ' ' . $more->parse() );
+	}
+
+	/**
+	 * Address of the page in $wgCrosswalkMenuHelpPage: here, on another wiki, or anywhere.
+	 */
+	private function getLocalGuideUrl(): string {
+		$page = trim( (string)$this->getSkin()->getConfig()->get( 'CrosswalkMenuHelpPage' ) );
+		if ( preg_match( '#^(https?:)?//#i', $page ) ) {
+			// These would end the address in a wikitext link.
+			return strtr( $page, [ ' ' => '%20', '[' => '%5B', ']' => '%5D', '<' => '%3C', '>' => '%3E', '"' => '%22' ] );
+		}
+
+		return Title::newFromText( $page )?->getFullURL() ?? '';
 	}
 
 	private function getFinder(): string {
@@ -123,7 +157,7 @@ class PageMenu extends Pane {
 			'details',
 			[ 'open' => $group['open'] ],
 			Html::rawElement( 'summary', [],
-				Icon::getHtml( (string)( $icons[$group['name']] ?? Icon::DEFAULT ) ) .
+				Icon::getHtml( (string)( $icons[$group['name']] ?? $icons[$group['key']] ?? Icon::DEFAULT ) ) .
 				Html::element( 'span', [], $group['name'] )
 			) .
 			Html::rawElement( 'ul', [], $links )

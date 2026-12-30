@@ -83,6 +83,10 @@
 			"value": [],
 			"description": "Headings on MediaWiki:Sidebar-site-options whose pages are not tools."
 		},
+		"CrosswalkMenuHelpPage": {
+			"value": "",
+			"description": "Your own guide to the Page Menu, linked from the note at its top: a page of this wiki, a page of another wiki with its interwiki prefix, or a web address. Empty leaves the link out."
+		},
 		"CrosswalkMenuIcons": {
 			"value": {},
 			"description": "Icons in the Page Menu, as heading => name of an icon in src/Components/Icon.php."

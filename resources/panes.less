@@ -302,6 +302,92 @@
 
 /* ---------- Page Menu ---------- */
 
+/* The note at the top of a pane */
+.crosswalk-note {
+	margin: 0 0 14px;
+	color: var( --crosswalk-muted );
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* The triangle is at the end of the first line, and the other lines run on below it. */
+.crosswalk-note-toggle {
+	float: right;
+	margin: 0 0 0 8px;
+	padding: 1.75px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var( --crosswalk-muted );
+	line-height: 0;
+
+	&:hover {
+		color: var( --crosswalk-text );
+	}
+
+	> .crosswalk-icon {
+		width: 16px;
+		height: 16px;
+		fill: currentColor;
+	}
+}
+
+.crosswalk-note-short {
+	display: none;
+	cursor: pointer;
+
+	&:hover {
+		color: var( --crosswalk-text );
+	}
+}
+
+.crosswalk-note-states( @open, @closed ) {
+	@{open} .crosswalk-note-toggle {
+		color: var( --crosswalk-accent );
+
+		> .crosswalk-icon {
+			transform: rotate( 90deg );
+		}
+	}
+
+	/* Without JavaScript the note cannot be opened, so it always shows. */
+	@{closed} {
+		.crosswalk-note-text {
+			display: none;
+		}
+
+		.crosswalk-note-short {
+			display: block;
+		}
+	}
+}
+
+.crosswalk-note-states(
+	~":root[ data-crosswalk-note='open' ] .crosswalk-pane-comments",
+	~":root[ data-crosswalk-note='closed' ]:not( .client-nojs ) .crosswalk-pane-comments"
+);
+.crosswalk-note-states(
+	~":root[ data-crosswalk-menunote='open' ] .crosswalk-pane-menu",
+	~":root[ data-crosswalk-menunote='closed' ]:not( .client-nojs ) .crosswalk-pane-menu"
+);
+
+.client-nojs .crosswalk-note-toggle {
+	display: none;
+}
+
+/* In line with the note in Page Comments. The search field below it has room of its own. */
+.crosswalk-pane-menu .crosswalk-note {
+	margin: 12px 0 4px 10px;
+}
+
+/* Outranks MediaWiki's and Chameleon's colors for links to other sites */
+.skin-crosswalk .crosswalk-pane .crosswalk-note a,
+.skin-crosswalk .crosswalk-pane .crosswalk-note a:visited,
+.skin-crosswalk .crosswalk-pane .crosswalk-note a.external {
+	color: var( --crosswalk-link );
+	text-decoration: underline;
+}
+
 .crosswalk-find {
 	position: sticky;
 	z-index: 1;

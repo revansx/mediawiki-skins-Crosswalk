@@ -5,11 +5,25 @@
 	display: none;
 }
 
+.crosswalk-topbar .crosswalk-browse {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	margin-left: 10px;
+
+	> span {
+		color: var( --crosswalk-muted );
+		font-weight: 600;
+		font-size: 14px;
+		white-space: nowrap;
+	}
+}
+
 .crosswalk-topbar .crosswalk-toggle {
 	display: flex;
 	flex: none;
 	gap: 2px;
-	margin-left: 10px;
 	padding: 3px;
 	border: 1px solid var( --crosswalk-line );
 	border-radius: 10px;
@@ -226,7 +240,7 @@
 
 /* On small screens these take rows of their own below the name and the person. */
 @media ( max-width: 800px ) {
-	.crosswalk-topbar .crosswalk-toggle {
+	.crosswalk-topbar .crosswalk-browse {
 		order: 1;
 		margin-left: 0;
 	}
@@ -248,5 +262,12 @@
 
 	.crosswalk-topbar .crosswalk-toggle a {
 		padding: 6px 10px;
+	}
+}
+
+/* Phones: room for the drop-down in the same row. Screen readers still have the label. */
+@media ( max-width: 480px ) {
+	.crosswalk-topbar .crosswalk-browse > span {
+		display: none;
 	}
 }

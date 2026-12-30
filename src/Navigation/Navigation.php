@@ -115,7 +115,8 @@ class Navigation {
 	 * The groups of the menu for a mode.
 	 *
 	 * @param string $mode "site" or "tool"
-	 * @return array[] Each with "name", "own" (the person's own menus), "open" and "links";
+	 * @return array[] Each with "name", "key" (the name as on the menu page), "own" (the person's
+	 *  own menus), "open" and "links";
 	 *  each link with "label", "url", "current" and "external"
 	 */
 	public function getMenu( string $mode ): array {
@@ -164,6 +165,7 @@ class Navigation {
 
 		return [
 			'name' => $this->getText( $group['name'] ),
+			'key' => $group['name'],
 			'own' => $own,
 			'open' => $own || $chosen > 2,
 			'links' => $links
@@ -180,6 +182,7 @@ class Navigation {
 
 		return [
 			'name' => $this->context->msg( 'crosswalk-related-tools' )->text(),
+			'key' => self::RELATED,
 			'own' => false,
 			'open' => true,
 			'links' => $links
@@ -234,7 +237,7 @@ class Navigation {
 			foreach ( $group['lines'] as $line ) {
 				$id = $this->getSitePrefix( $line['target'] );
 				if ( $id !== null && !isset( $listed[$id] ) ) {
-					$listed[$id] = [ $line['label'], $group['name'] ];
+					$listed[$id] = [ $this->getText( $line['label'] ), $this->getText( $group['name'] ) ];
 				}
 			}
 		}
@@ -259,6 +262,7 @@ class Navigation {
 
 			$name = $names[$id] ?? '';
 			[ $short, $long ] = is_array( $name ) ? array_pad( array_values( $name ), 2, '' ) : [ '', $name ];
+			[ $short, $long ] = [ $this->getText( (string)$short ), $this->getText( (string)$long ) ];
 			$short = $label ?: $short ?: ( $isThis ? $config->get( 'Sitename' ) : $id );
 			$site = new Site( $id, $short, $long, $group, $isThis );
 			$this->sites[] = $site;
@@ -299,7 +303,7 @@ class Navigation {
 				$seen[$title->getDBkey()] = true;
 				$category = Title::makeTitleSafe( NS_CATEGORY, $line['category'] );
 				$this->tools[] = new Tool( $title, $this->getText( $line['label'] ),
-					$category ? $category->getText() : '', $group['name'] );
+					$category ? $category->getText() : '', $this->getText( $group['name'] ) );
 			}
 		}
 	}

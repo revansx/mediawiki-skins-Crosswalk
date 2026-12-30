@@ -49,9 +49,7 @@ class TopBar extends Component {
 	}
 
 	private function getName(): string {
-		$config = $this->getSkin()->getConfig();
-
-		return (string)$config->get( 'CrosswalkName' ) ?: $config->get( 'Sitename' );
+		return $this->getSkin()->getSiteText( 'name' ) ?: $this->getSkin()->getConfig()->get( 'Sitename' );
 	}
 
 	/**
@@ -77,14 +75,12 @@ class TopBar extends Component {
 			);
 		}
 
-		return Html::rawElement(
-			'div',
-			[
-				'class' => 'crosswalk-toggle',
-				'role' => 'group',
-				'aria-label' => $skin->msg( 'crosswalk-by-label' )->text()
-			],
-			$links
+		return Html::rawElement( 'div', [ 'class' => 'crosswalk-browse' ],
+			Html::element( 'span', [ 'id' => 'crosswalk-by-label' ], $skin->msg( 'crosswalk-by-label' )->text() ) .
+			Html::rawElement( 'div',
+				[ 'class' => 'crosswalk-toggle', 'role' => 'group', 'aria-labelledby' => 'crosswalk-by-label' ],
+				$links
+			)
 		);
 	}
 
@@ -149,6 +145,9 @@ class TopBar extends Component {
 			);
 		}
 
+		// Messages: crosswalk-choose-site, crosswalk-choose-tool
+		$label = $this->getSkin()->msg( "crosswalk-choose-$choice" )->plaintextParams( $chosen )->text();
+
 		return Html::rawElement( 'div', [ 'class' => "crosswalk-choose crosswalk-for-$choice dropdown" ],
 			Html::rawElement(
 				'button',
@@ -156,9 +155,8 @@ class TopBar extends Component {
 					'type' => 'button',
 					'data-bs-toggle' => 'dropdown',
 					'aria-expanded' => 'false',
-					// Messages: crosswalk-choose-site, crosswalk-choose-tool
-					'aria-label' => $this->getSkin()->msg( "crosswalk-choose-$choice" )
-						->plaintextParams( $chosen )->text()
+					'aria-label' => $label,
+					'title' => $label
 				],
 				Html::element( 'span', [], $chosen )
 			) .

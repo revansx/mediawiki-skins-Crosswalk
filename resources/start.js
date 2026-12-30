@@ -21,7 +21,9 @@ function ( defaultMode, isSignedIn ) {
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
 			root.dataset.crosswalkBy = pick( 'by', /^(site|tool)$/, 'site' );
 		}
-		root.dataset.crosswalkNote = pick( 'note', /^(open|closed)$/, 'open' );
+		[ 'note', 'menunote' ].forEach( function ( name ) {
+			root.setAttribute( 'data-crosswalk-' + name, pick( name, /^(open|closed)$/, 'open' ) );
+		} );
 		[ 'menu', 'comments' ].forEach( function ( name ) {
 			var parts = pick( name, /^[01],[01],([3-8]\d\d|2[89]\d|900)$/, '0,0,480' ).split( ',' );
 			root.setAttribute( 'data-crosswalk-' + name,

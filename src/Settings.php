@@ -29,7 +29,10 @@ class Settings {
 	/** The toggle is a link with this query parameter for people without JavaScript. */
 	public const CHOICE_PARAMETER = 'crosswalk-by';
 
-	/** The note above the comments, whole or as one line */
+	/** The notes at the top of Page Comments and of the Page Menu, by the pane they are in */
+	public const NOTES = [ 'comments' => 'note', 'menu' => 'menunote' ];
+
+	/** A note shows whole or as one line */
 	public const NOTE_STATES = [ 'open', 'closed' ];
 
 	public const PANES = [ 'menu', 'comments' ];
@@ -101,10 +104,11 @@ class Settings {
 	}
 
 	/**
+	 * @param string $pane One of self::PANES
 	 * @return string One of self::NOTE_STATES
 	 */
-	public function getNoteState(): string {
-		$chosen = $this->values['note'] ?? '';
+	public function getNoteState( string $pane ): string {
+		$chosen = $this->values[self::NOTES[$pane]] ?? '';
 
 		return in_array( $chosen, self::NOTE_STATES, true ) ? $chosen : 'open';
 	}
