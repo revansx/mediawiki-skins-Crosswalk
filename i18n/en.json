@@ -46,7 +46,7 @@
 	"crosswalk-all-sites-process": "$1 at all sites",
 	"crosswalk-no-menu-page": "This menu comes from $1, which does not exist yet.",
 	"crosswalk-comments-unavailable": "Comments are not available to you on this page.",
-	"crosswalk-comments-note": "-",
+	"crosswalk-comments-note": "Comments posted here are about this page only. They are a convenient place for quick thoughts and discussion. Please record official information and decisions in the proper place.",
 	"crosswalk-comments-note-closed": "Learn about Page Comments...",
 	"crosswalk-menu-note": "This menu follows the '''{{int:crosswalk-by-label}}''' switch at the top of the page. '''{{int:crosswalk-by-site}}''' shows everything at one site. '''{{int:crosswalk-by-process}}''' shows one process at every site.",
 	"crosswalk-menu-note-more": "Learn more in [https://www.mediawiki.org/wiki/Skin:Crosswalk#Using_the_Page_Menu the skin's guide].",

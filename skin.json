@@ -104,7 +104,7 @@
 		},
 		"CrosswalkCommentsNote": {
 			"value": "",
-			"description": "Note above the comment box. Empty shows none."
+			"description": "Note at the top of Page Comments, as plain text. The page MediaWiki:Crosswalk-comments-note comes before it, and can also remove the note. Empty shows a standard text."
 		},
 		"CrosswalkDefaultStreamNamespaces": {
 			"value": [],

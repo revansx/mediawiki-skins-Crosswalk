@@ -341,7 +341,7 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 |-
 | <code>MediaWiki:Crosswalk-menu-note-closed</code> || Learn about the Page Menu... || In place of the note when it is collapsed
 |-
-| <code>MediaWiki:Crosswalk-comments-note</code> || <code>$wgCrosswalkCommentsNote</code> || Note at the top of Page Comments
+| <code>MediaWiki:Crosswalk-comments-note</code> || <code>$wgCrosswalkCommentsNote</code>, or else a standard text || Note at the top of Page Comments. <code>-</code> removes it.
 |-
 | <code>MediaWiki:Crosswalk-comments-note-closed</code> || Learn about Page Comments... || In place of the note when it is collapsed
 |-
@@ -350,7 +350,7 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 | <code>MediaWiki:Crosswalk-marking</code> || <code>$wgCrosswalkMarking</code> || Stripe at the top of every page
 |}
 
-The pages that have a setting as their default take its place when they exist. <code>-</code> goes back to the setting. Headings and labels on the menu pages, names in <code>$wgCrosswalkSites</code> and labels in <code>$wgCrosswalkFooterLinks</code> can also be the name of a message in lower case, as in <code>MediaWiki:Sidebar</code>.
+The pages that have a setting as their default take its place when they exist. For the name and the marking, <code>-</code> goes back to the setting. Headings and labels on the menu pages, names in <code>$wgCrosswalkSites</code> and labels in <code>$wgCrosswalkFooterLinks</code> can also be the name of a message in lower case, as in <code>MediaWiki:Sidebar</code>.
 
 === Settings ===
 All settings are optional.
@@ -388,7 +388,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkPageComments</code> || <code>true</code> || Show Page Comments
 |-
-| <code>$wgCrosswalkCommentsNote</code> || none || Note above the comment box
+| <code>$wgCrosswalkCommentsNote</code> || a standard text || Note at the top of Page Comments
 |-
 | <code>$wgCrosswalkDefaultStreamNamespaces</code> || none || Namespaces where the normal stream of CommentStreams also appears
 |-

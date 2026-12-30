@@ -52,16 +52,27 @@ class PageComments extends Pane {
 	}
 
 	/**
-	 * From its message page, where it can have links, or else plain text from the setting.
+	 * From the wiki's own message page, where it can have links, or else plain text from the
+	 * setting, or else the text that comes with the skin. "-" is for no note.
 	 *
 	 * @return string HTML
 	 */
 	private function getNote(): string {
-		$message = $this->getSkin()->msg( 'crosswalk-comments-note' );
+		$skin = $this->getSkin();
+		$message = $skin->msg( 'crosswalk-comments-note' );
+		$text = trim( $message->plain() );
+		$standard = $skin->msg( 'crosswalk-comments-note' )->useDatabase( false );
 
-		return $message->isDisabled() ?
-			htmlspecialchars( (string)$this->getSkin()->getConfig()->get( 'CrosswalkCommentsNote' ) ) :
-			$message->parse();
+		if ( $text === '-' ) {
+			return '';
+		}
+		if ( $text !== '' && $text !== trim( $standard->plain() ) ) {
+			return $message->parse();
+		}
+
+		$setting = trim( (string)$skin->getConfig()->get( 'CrosswalkCommentsNote' ) );
+
+		return $setting !== '' ? htmlspecialchars( $setting ) : $standard->parse();
 	}
 
 	/**
