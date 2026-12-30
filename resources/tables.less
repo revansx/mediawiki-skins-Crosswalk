@@ -61,9 +61,12 @@
 }
 
 /* The strong line is on the row below the headings, so that it also goes under a heading that is
-   several rows high. */
-@{crosswalk-table} > * > @{crosswalk-heading-row} + @{crosswalk-data-row} > *,
-@{crosswalk-table} > thead:where( :not( :has( td ) ) ) + tbody > @{crosswalk-data-row}:where( :first-child ) > * {
+   several rows high. Not "> *": with ":has", browsers would then check every element of the page
+   after each change to it. */
+@{crosswalk-table} > * > @{crosswalk-heading-row} + @{crosswalk-data-row} > th,
+@{crosswalk-table} > * > @{crosswalk-heading-row} + @{crosswalk-data-row} > td,
+@{crosswalk-table} > thead:where( :not( :has( td ) ) ) + tbody > @{crosswalk-data-row}:where( :first-child ) > th,
+@{crosswalk-table} > thead:where( :not( :has( td ) ) ) + tbody > @{crosswalk-data-row}:where( :first-child ) > td {
 	.crosswalk-table-line();
 }
 
