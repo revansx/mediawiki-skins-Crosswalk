@@ -3,7 +3,13 @@ function ( defaultMode, isSignedIn ) {
 
 	function apply( isFirst ) {
 		var cookie = document.cookie.match( /(?:^|; )crosswalk=([^;]*)/ ),
+			values;
+
+		try {
 			values = new URLSearchParams( cookie ? decodeURIComponent( cookie[ 1 ] ) : '' );
+		} catch ( error ) {
+			values = new URLSearchParams();
+		}
 
 		function pick( name, allowed, standard ) {
 			var value = values.get( name );

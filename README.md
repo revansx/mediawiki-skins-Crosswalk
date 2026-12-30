@@ -75,6 +75,9 @@ the other processes under the same heading.
 Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. Comments are
 stored in a stream named `skin-comments`.
 
+If a script gets lost on the way, the skin asks for it again.
+If the comments still do not come, the pane says so, names what is missing and offers to try again.
+
 ## Look
 
 The logo is the wiki's own (`$wgLogos`). Colors are CSS variables named `--crosswalk-…`, listed in

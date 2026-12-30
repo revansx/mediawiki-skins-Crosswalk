@@ -154,8 +154,9 @@
 }
 
 .crosswalk-pane.crosswalk-open,
-.client-nojs .crosswalk-pane:hover,
-.client-nojs .crosswalk-pane:focus-within {
+/* Before the scripts are ready, or without them */
+:root:not( .crosswalk-ready ) .crosswalk-pane:hover,
+:root:not( .crosswalk-ready ) .crosswalk-pane:focus-within {
 	.crosswalk-pane-open();
 }
 
@@ -573,7 +574,7 @@
 	align-items: center;
 	gap: 12px;
 	padding: 11px 18px;
-	border-top: 1px solid var( --crosswalk-marking );
+	border-top: 1px solid var( --crosswalk-box-line );
 
 	> a:first-child {
 		display: flex;

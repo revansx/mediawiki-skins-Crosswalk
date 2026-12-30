@@ -140,6 +140,3 @@ toggle.forEach( ( link ) => link.addEventListener( 'click', ( event ) => {
 markChoice();
 root.addEventListener( 'crosswalk-settings', markChoice );
 settings.renew();
-require( './panes.js' );
-require( './menu.js' );
-require( './comments.js' );

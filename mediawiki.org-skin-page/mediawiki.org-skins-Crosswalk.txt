@@ -350,6 +350,8 @@ $wgCrosswalkMenuIcons = [
 == Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows, for example <code>$wgCommentStreamsAllowedNamespaces = $wgContentNamespaces;</code>. The comments are kept in a stream of their own, named <code>skin-comments</code>.
 
+If a script gets lost on the way, the skin asks for it again. If the comments still do not come, the pane says so, names what is missing and offers to try again.
+
 == Configuration ==
 === Texts and translations ===
 Every text of the skin is a page in the MediaWiki namespace, so a wiki can change it or translate it without touching the code. Add a language code for one language, for example <code>MediaWiki:Crosswalk-by-process/fr</code>. [[Special:AllMessages]] on your wiki lists all of them with the prefix "crosswalk". The most useful ones:

@@ -130,6 +130,9 @@ class SkinCrosswalk extends Chameleon {
 			'(' . rtrim( trim( $script ), ';' ) . ')(' . json_encode( $this->getSettings()->getDefaultMode() ) . ',' .
 			json_encode( $this->getUser()->isRegistered() ) . ')'
 		) );
+		$out->addHeadItem( 'crosswalk-rescue', Html::inlineScript(
+			'(' . trim( file_get_contents( dirname( __DIR__ ) . '/resources/rescue.js' ) ) . ')()'
+		) );
 
 		$nameStyle = $this->getNameStyle();
 		if ( $nameStyle !== '' ) {

@@ -8,7 +8,12 @@ const COOKIE = 'crosswalk',
 
 function read() {
 	const match = document.cookie.match( /(?:^|; )crosswalk=([^;]*)/ );
-	return new URLSearchParams( match ? decodeURIComponent( match[ 1 ] ) : '' );
+	try {
+		return new URLSearchParams( match ? decodeURIComponent( match[ 1 ] ) : '' );
+	} catch ( error ) {
+		// Damaged, so the next choice replaces it
+		return new URLSearchParams();
+	}
 }
 
 function write( values ) {

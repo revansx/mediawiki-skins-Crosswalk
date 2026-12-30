@@ -16,6 +16,19 @@ class PageComments extends Pane {
 	/** Comments are stored under this name, so it must never change. */
 	private const STREAM = 'skin-comments';
 
+	/** CommentStreams asks for these only when it runs. With the page's other scripts they come sooner. */
+	private const MODULES = [
+		'oojs-ui-core',
+		'oojs-ui-widgets',
+		'oojs-ui-windows',
+		'oojs-ui.styles.icons-alerts',
+		'oojs-ui.styles.icons-content',
+		'oojs-ui.styles.icons-editing-core',
+		'oojs-ui.styles.icons-interactions',
+		'oojs-ui.styles.icons-moderation',
+		'oojs-ui.styles.icons-movement'
+	];
+
 	/** @inheritDoc */
 	public function getHtml(): string {
 		$skin = $this->getSkin();
@@ -38,6 +51,8 @@ class PageComments extends Pane {
 			return $this->isNotCreatedYet() ? $this->makeFixedBar() : '';
 		}
 
+		$skin->getOutput()->addModules( self::MODULES );
+
 		$count = 0;
 		foreach ( $data['comments'] as $comment ) {
 			if ( ( $comment['commentblockname'] ?? null ) === self::STREAM ) {
@@ -47,8 +62,26 @@ class PageComments extends Pane {
 
 		return $this->make( $count,
 			$this->makeNote( 'comments', $this->getNote() ) .
-			Html::element( 'div', [ 'class' => 'cs-comments', 'data-id' => self::STREAM ] )
+			Html::element( 'div', [ 'class' => 'cs-comments', 'data-id' => self::STREAM ] ) .
+			$this->getStatus()
 		) . $this->getNormalStream();
+	}
+
+	/**
+	 * What the pane says while the comments are not there. See rescue.js.
+	 */
+	private function getStatus(): string {
+		$skin = $this->getSkin();
+
+		return Html::rawElement( 'div', [ 'class' => 'crosswalk-status', 'role' => 'status' ],
+			Html::element( 'span', [ 'class' => 'crosswalk-status-loading' ],
+				$skin->msg( 'crosswalk-comments-loading' )->text() ) .
+			Html::rawElement( 'span', [ 'class' => 'crosswalk-status-failed' ],
+				$skin->msg( 'crosswalk-comments-failed' )->escaped() . ' ' .
+				Html::element( 'button', [ 'type' => 'button' ], $skin->msg( 'crosswalk-comments-retry' )->text() ) .
+				Html::element( 'small' )
+			)
+		);
 	}
 
 	/**

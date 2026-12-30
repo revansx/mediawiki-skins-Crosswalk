@@ -29,9 +29,10 @@ class Pane {
 		this.bar = element.querySelector( '.crosswalk-pane-bar' );
 		this.grip = element.querySelector( '.crosswalk-grip' );
 		this.attribute = 'data-crosswalk-' + this.name;
-		this.isOpen = false;
+		// Until now the style sheet opened it under the mouse. It stays open then.
+		this.isOpen = element.matches( ':hover' ) || element.contains( document.activeElement );
 		this.isSizing = false;
-		this.goal = null;
+		this.goal = this.isOpen || null;
 		this.timer = null;
 
 		this.bar.addEventListener( 'click', () => {
@@ -175,6 +176,7 @@ document.querySelectorAll( '.crosswalk-pane' ).forEach( ( element ) => {
 } );
 
 const all = Object.values( panes );
+root.classList.add( 'crosswalk-ready' );
 
 // Browsers also report movement when the page shifts under a mouse that is at rest.
 document.addEventListener( 'pointermove', ( event ) => {

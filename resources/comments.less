@@ -1,5 +1,33 @@
 /* A thin, chat-style look for Extension:CommentStreams, only inside Page Comments. */
 
+/* Shows until CommentStreams has drawn something */
+.crosswalk-status {
+	margin: 0;
+	color: var( --crosswalk-muted );
+	font-size: 14px;
+
+	.cs-comments:not( :empty ) + &,
+	.client-nojs &,
+	&:not( .crosswalk-failed ) > .crosswalk-status-failed,
+	&.crosswalk-failed > .crosswalk-status-loading {
+		display: none;
+	}
+
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var( --crosswalk-link );
+		text-decoration: underline;
+	}
+
+	small {
+		display: block;
+		margin-top: 6px;
+		font-size: 12px;
+	}
+}
+
 .crosswalk-pane .cs-comments {
 	& {
 		margin: 0;
