@@ -145,6 +145,16 @@
 }
 
 /*
+ * For editors: hides anything, such as the diagnostics of a template. The skin does not use it.
+ * On small screens MediaWiki sets "display" on tables, which the second selector outranks.
+ */
+.HideMe,
+.mw-body table.HideMe {
+	display: none;
+	visibility: hidden;
+}
+
+/*
  * Tables in pages, whatever their class: cells start at the top left, headings at the bottom left,
  * and the caption is below. What an editor writes on a table, a row or a cell comes first. That is
  * why most of this is inherited, and why the selectors are weak: styles of templates and of the

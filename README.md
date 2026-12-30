@@ -92,6 +92,9 @@ In every table on a page, with or without a class such as `wikitable`, cells sta
 are at the bottom left, and the caption is below the table. Styles and attributes in the wikitext come first,
 on a cell, a row or the whole table. Apart from that, a table without a class has no styles at all.
 
+The class `HideMe` hides any element, for example the diagnostics of a template:
+`<span class="HideMe">…</span>`. The text is still in the source of the page, so it is not for secrets.
+
 View any page with `?useskin=crosswalk`.
 
 For development, `scripts/install-dev.sh` checks the working tree and copies it into a local wiki.

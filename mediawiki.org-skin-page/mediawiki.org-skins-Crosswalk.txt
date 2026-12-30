@@ -127,6 +127,13 @@ What an editor writes comes first, on a cell, a row or the whole table. For exam
 |}
 </syntaxhighlight>
 
+=== Hiding parts of a page ===
+The class <code>HideMe</code> hides any element, for example the diagnostics of a template:
+<syntaxhighlight lang="wikitext">
+<span class="HideMe">Case 3 was used</span>
+</syntaxhighlight>
+The text is still in the source of the page, so do not use this for anything secret.
+
 === Dark, light and mixed mode ===
 '''UI Mode''' in the user menu, above "Log out", shows the current mode. Each click goes on to the next one:
 
