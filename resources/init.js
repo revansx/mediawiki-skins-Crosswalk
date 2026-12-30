@@ -38,6 +38,11 @@ if ( header ) {
 	}
 }
 
+// VisualEditor shows the saved page without loading it again. __WIDE__ may have come or gone.
+mw.hook( 'postEdit' ).add( () => {
+	document.body.classList.toggle( 'crosswalk-wide', mw.config.get( 'wgCrosswalkWide' ) === true );
+} );
+
 function markChoice() {
 	toggle.forEach( ( link ) => {
 		if ( link.dataset.choice === root.dataset.crosswalkBy ) {

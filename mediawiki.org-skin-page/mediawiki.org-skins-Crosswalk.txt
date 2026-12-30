@@ -106,6 +106,15 @@ Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well fi
 === Menu text size ===
 '''Menu Text Size''' in the user menu makes the text of the menus in the wiki header smaller or larger, from 40 to 200%. The − and + buttons change it, and the percentage between them goes back to 100%. The keys <kbd>-</kbd>, <kbd>+</kbd> and <kbd>0</kbd> do the same while the user menu is open.
 
+=== Page width ===
+Pages in the main namespace have a limited width, which is easier to read. Everything else uses the whole width of the window: editing wikitext or with a form, history, comparing versions, special pages and all other namespaces.
+
+To give one page in the main namespace the whole width too, for example because it has a wide table, write this anywhere in its wikitext:
+<syntaxhighlight lang="wikitext">
+__WIDE__
+</syntaxhighlight>
+The page is then wide for reading and in VisualEditor. The word itself is not shown. In a template, it widens every page that uses the template.
+
 === Dark, light and mixed mode ===
 '''UI Mode''' in the user menu, above "Log out", shows the current mode. Each click goes on to the next one:
 

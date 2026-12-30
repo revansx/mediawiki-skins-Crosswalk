@@ -22,6 +22,9 @@
 			"i18n"
 		]
 	},
+	"ExtensionMessagesFiles": {
+		"CrosswalkMagic": "Crosswalk.magic.php"
+	},
 	"config": {
 		"CrosswalkName": {
 			"value": "",
@@ -182,6 +185,8 @@
 	"Hooks": {
 		"SkinAddFooterLinks": "main",
 		"GetCacheVaryCookies": "main",
+		"GetDoubleUnderscoreIDs": "main",
+		"OutputPageParserOutput": "main",
 		"MediaWikiServices": "Skins\\Crosswalk\\Hooks\\Services::onMediaWikiServices"
 	},
 	"HookHandlers": {

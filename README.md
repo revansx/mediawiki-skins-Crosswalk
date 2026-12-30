@@ -84,6 +84,10 @@ Pages in the main namespace have a limited width for reading, and for editing wi
 Everything else uses the whole screen width: editing wikitext or with a form, history, comparing versions,
 special pages and all other namespaces.
 
+An editor can give one page in the main namespace the whole width too, by writing `__WIDE__` anywhere in its
+wikitext. In a template, the word widens every page that uses the template; inside `<noinclude>` it only
+counts for the template's own page. The word itself is never shown.
+
 View any page with `?useskin=crosswalk`.
 
 For development, `scripts/install-dev.sh` checks the working tree and copies it into a local wiki.
