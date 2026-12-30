@@ -215,15 +215,15 @@
 			min-width: 0;
 		}
 
-		/* $wgCrosswalkMenuItemMaxWidth, larger with larger text. A single long word may be wider.
-		   With "none" the calculation is not valid, which also means no maximum. */
+		/* $wgCrosswalkMenuItemMaxWidth, the same at every text size: smaller text must never wrap
+		   where larger text does not. A single long word may be wider. */
 		.navbar-collapse > .navbar-nav:not( .right ) {
 			align-items: center;
 		}
 
 		.navbar-collapse > .navbar-nav:not( .right ) > div {
 			min-width: min-content;
-			max-width: ~'calc( var( --crosswalk-menu-item-width, 170px ) * var( --crosswalk-menu-scale, 1 ) )';
+			max-width: var( --crosswalk-menu-item-width, 170px );
 		}
 
 		.navbar-collapse > .navbar-nav:not( .right ) > div > .nav-link {
