@@ -37,6 +37,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
+| `$wgCrosswalkCommentsNamespaces` | content namespaces | Namespaces with Page Comments when `$wgCommentStreamsAllowedNamespaces` is `-1`. `[]` leaves them to pages with `<comment-streams/>` |
 | `$wgCrosswalkCommentsNote` | a standard text | Note at the top of Page Comments. Each person can collapse it to one line, "Learn about Page Comments..." |
 | `$wgCrosswalkDefaultStreamNamespaces` | none | Namespaces where the normal stream of CommentStreams also appears |
 
@@ -72,13 +73,10 @@ which process a page belongs to. The second is a site, by its interwiki prefix. 
 `USER-SIDEBAR` and `CATEGORY-SIDEBAR` work as in Extension:DynamicSidebar, and `RELATED-PROCESSES` lists
 the other processes under the same heading.
 
-Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. Comments are
-stored in a stream named `skin-comments`.
-
-If Page Comments is missing on some pages, check that setting. Some setups have `-1`, which allows comments
-only on pages that have `<comment-streams/>` in their text. For all pages of the main namespace, put this after
-the line that sets it to `-1`: `$wgCommentStreamsAllowedNamespaces = [ 0 ];`. Other skins then show comments at the end of
-those pages too.
+Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. If that is `-1`
+(comments only on pages with `<comment-streams/>`), they appear in the content namespaces, or in those of
+`$wgCrosswalkCommentsNamespaces`. Other skins keep to `-1`, so they get no comments at the end of every page.
+A page with `<no-comment-streams/>` has none. Comments are stored in a stream named `skin-comments`.
 
 If a script gets lost on the way, the skin asks for it again.
 If the comments still do not come, the pane says so, names what is missing and offers to try again.

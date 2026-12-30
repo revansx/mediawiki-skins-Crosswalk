@@ -7,6 +7,8 @@ use MediaWiki\Hook\SkinAddFooterLinksHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Output\Hook\GetCacheVaryCookiesHook;
 use MediaWiki\Output\Hook\OutputPageParserOutputHook;
+use MediaWiki\Output\OutputPage;
+use MediaWiki\Registration\ExtensionRegistry;
 use Skin;
 use Skins\Crosswalk\Settings;
 use Skins\Crosswalk\SkinCrosswalk;
@@ -57,6 +59,8 @@ class Main implements
 			return;
 		}
 
+		$this->allowComments( $outputPage );
+
 		// The script variable is for init.js: VisualEditor saves without loading the page again.
 		// Other texts on the page, such as notices, come here too and must not undo the page's own word.
 		if ( $parserOutput->getPageProperty( self::WIDE ) !== null ) {
@@ -64,6 +68,24 @@ class Main implements
 			$outputPage->addJsConfigVars( 'wgCrosswalkWide', true );
 		} elseif ( !isset( $outputPage->getJsConfigVars()['wgCrosswalkWide'] ) ) {
 			$outputPage->addJsConfigVars( 'wgCrosswalkWide', false );
+		}
+	}
+
+	/**
+	 * CommentStreams can be set to leave comments to pages that ask for them. Page Comments then
+	 * would be missing on all others. CommentStreams has no other way to allow them than its
+	 * setting, which it reads after this. The change lasts for this page view only, and other
+	 * skins do not get a stream at the end of every page.
+	 */
+	private function allowComments( OutputPage $outputPage ): void {
+		$config = $outputPage->getConfig();
+
+		if ( $config->get( 'CrosswalkPageComments' ) &&
+			ExtensionRegistry::getInstance()->isLoaded( 'CommentStreams' ) &&
+			$config->get( 'CommentStreamsAllowedNamespaces' ) === -1
+		) {
+			$GLOBALS['wgCommentStreamsAllowedNamespaces'] = $config->get( 'CrosswalkCommentsNamespaces' ) ??
+				$config->get( 'ContentNamespaces' );
 		}
 	}
 }

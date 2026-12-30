@@ -31,6 +31,7 @@
 * $wgCrosswalkMenuIcons
 * $wgCrosswalkMenuHelpPage
 * $wgCrosswalkPageComments
+* $wgCrosswalkCommentsNamespaces
 * $wgCrosswalkCommentsNote
 * $wgCrosswalkDefaultStreamNamespaces
 |hook1         = SkinAddFooterLinks
@@ -348,9 +349,7 @@ $wgCrosswalkMenuIcons = [
 </syntaxhighlight>
 
 == Setting-up the "Page Comments" (Right Side) menu ==
-Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows, for example <code>$wgCommentStreamsAllowedNamespaces = $wgContentNamespaces;</code>. The comments are kept in a stream of their own, named <code>skin-comments</code>.
-
-If Page Comments is missing on some pages, check that setting. Some setups have <code>-1</code>, which allows comments only on pages that have <code><nowiki><comment-streams/></nowiki></code> in their text. For all pages of the main namespace, put this after the line that sets it to <code>-1</code>: <code>$wgCommentStreamsAllowedNamespaces = [ 0 ];</code>. Other skins then show comments at the end of those pages too.
+Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows. If that is <code>-1</code> (comments only on pages with <code><nowiki><comment-streams/></nowiki></code>), they appear in the content namespaces, or in those of <code>$wgCrosswalkCommentsNamespaces</code>. Other skins keep to <code>-1</code>, so they get no comments at the end of every page. A page with <code><nowiki><no-comment-streams/></nowiki></code> has none. The comments are kept in a stream of their own, named <code>skin-comments</code>.
 
 If a script gets lost on the way, the skin asks for it again. If the comments still do not come, the pane says so, names what is missing and offers to try again.
 
@@ -421,6 +420,8 @@ All settings are optional.
 | <code>$wgCrosswalkMenuHelpPage</code> || none || Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, such as <code>'Help:Page Menu'</code>, a page of another wiki with its interwiki prefix, or a web address
 |-
 | <code>$wgCrosswalkPageComments</code> || <code>true</code> || Show Page Comments
+|-
+| <code>$wgCrosswalkCommentsNamespaces</code> || content namespaces || Namespaces with Page Comments when <code>$wgCommentStreamsAllowedNamespaces</code> is <code>-1</code>. <code>[]</code> leaves them to pages with <code><nowiki><comment-streams/></nowiki></code>
 |-
 | <code>$wgCrosswalkCommentsNote</code> || a standard text || Note at the top of Page Comments
 |-

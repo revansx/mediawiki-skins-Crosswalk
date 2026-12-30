@@ -102,6 +102,10 @@
 			"value": true,
 			"description": "Whether to show Page Comments. Needs Extension:CommentStreams."
 		},
+		"CrosswalkCommentsNamespaces": {
+			"value": null,
+			"description": "Namespaces with Page Comments when $wgCommentStreamsAllowedNamespaces is -1, which allows comments only on pages that ask for them. Applies in this skin only. Null is for the content namespaces. An empty list leaves it at the pages that ask."
+		},
 		"CrosswalkCommentsNote": {
 			"value": "",
 			"description": "Note at the top of Page Comments, as plain text. The page MediaWiki:Crosswalk-comments-note comes before it, and can also remove the note. Empty shows a standard text."
