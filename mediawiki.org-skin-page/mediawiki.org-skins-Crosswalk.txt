@@ -5,7 +5,7 @@
 |description   = A Chameleon-based skin for moving between sites and processes across a family of wikis
 |image         = Crosswalk skin dark mode.png
 |imagesize     = 300
-|version       = 0.3.0
+|version       = 0.3.1
 |update        = 2026-12-30
 |mediawiki     = 1.43+
 |php           = 8.1+
@@ -183,7 +183,7 @@ You can use the Crosswalk skin without these additional extensions, but the feat
 Install [[Skin:Chameleon|Chameleon]] first. Then:
 
 {{SkinInstall
-|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.3.0.zip Download]
+|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.3.1.zip Download]
 |registration=required
 }}
 
