@@ -19,7 +19,7 @@ function ( defaultMode, isSignedIn ) {
 		root.style.setProperty( '--crosswalk-menu-scale',
 			1 + ( isSignedIn ? pick( 'boost', /^(-[1-5]?5|-[1-6]0|[1-9]?[05]|100)$/, 0 ) : 0 ) / 100 );
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
-			root.dataset.crosswalkBy = pick( 'by', /^(site|tool)$/, 'site' );
+			root.dataset.crosswalkBy = pick( 'by', /^(site|process)$/, 'site' );
 		}
 		[ 'note', 'menunote' ].forEach( function ( name ) {
 			root.setAttribute( 'data-crosswalk-' + name, pick( name, /^(open|closed)$/, 'open' ) );

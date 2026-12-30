@@ -11,8 +11,8 @@ use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
 /**
- * The left pane: a note about the menu, a search field, the person's own menus, the menu of the site or the tool, and
- * the person's notifications.
+ * The left pane: a note about the menu, a search field, the person's own menus, the menu of the site or
+ * the process, and the person's notifications.
  *
  * @license GPL-3.0-or-later
  */
@@ -128,9 +128,9 @@ class PageMenu extends Pane {
 			return $site->long ?: $site->short;
 		}
 
-		$tool = $navigation->getCurrentTool();
-		return $tool
-			? $this->getSkin()->msg( 'crosswalk-all-sites-tool' )->plaintextParams( $tool->label )->text()
+		$process = $navigation->getCurrentProcess();
+		return $process
+			? $this->getSkin()->msg( 'crosswalk-all-sites-process' )->plaintextParams( $process->label )->text()
 			: $this->getSkin()->msg( 'crosswalk-all-sites' )->text();
 	}
 

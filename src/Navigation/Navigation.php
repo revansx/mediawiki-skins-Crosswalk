@@ -8,10 +8,10 @@ use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;
 
 /**
- * The sites and tools, which of them the reader is on, and the two menus.
+ * The sites and processes, which of them the reader is on, and the two menus.
  *
- * Two pages supply everything. The menu for a chosen site lists tools, and the menu for a chosen
- * tool lists sites, so each page also fills the drop-down of the other mode.
+ * Two pages supply everything. The menu for a chosen site lists processes, and the menu for a chosen
+ * process lists sites, so each page also fills the drop-down of the other mode.
  *
  * @license GPL-3.0-or-later
  */
@@ -20,11 +20,15 @@ class Navigation {
 	/** Menu page for each mode */
 	public const PAGES = [
 		'site' => 'Sidebar-site-options',
-		'tool' => 'Sidebar-tool-options'
+		'process' => 'Sidebar-process-options'
 	];
 
+	/** Names from before version 0.3.0. They still work. */
+	private const OLD_PAGES = [ 'process' => 'Sidebar-tool-options' ];
+	private const OLD_RELATED = 'RELATED-TOOLS';
+
 	private const OWN = [ 'GROUP-SIDEBAR', 'USER-SIDEBAR', 'CATEGORY-SIDEBAR' ];
-	private const RELATED = 'RELATED-TOOLS';
+	private const RELATED = 'RELATED-PROCESSES';
 	private const IGNORED = [ 'SEARCH', 'TOOLBOX', 'LANGUAGES' ];
 
 	private const WEB_ADDRESS = '#^((https?:)?//|mailto:)#i';
@@ -38,14 +42,14 @@ class Navigation {
 	/** @var Site[] */
 	private array $sites = [];
 
-	/** @var Tool[] */
-	private array $tools = [];
+	/** @var Process[] */
+	private array $processes = [];
 
 	/** @var string[] Categories of the page, empty if the reader may not read it */
 	private array $categories = [];
 
 	private Site $currentSite;
-	private ?Tool $currentTool;
+	private ?Process $currentProcess;
 
 	public function __construct(
 		private readonly IContextSource $context,
@@ -61,12 +65,15 @@ class Navigation {
 
 		foreach ( self::PAGES as $mode => $name ) {
 			$text = $menuPages->getMenu( $name, $context );
+			if ( $text === null && isset( self::OLD_PAGES[$mode] ) ) {
+				$text = $menuPages->getMenu( self::OLD_PAGES[$mode], $context );
+			}
 			$this->pages[$mode] = $text === null ? null : MenuReader::read( $text );
 		}
 
 		$this->findSites();
-		$this->findTools();
-		$this->currentTool = $this->findCurrentTool();
+		$this->findProcesses();
+		$this->currentProcess = $this->findCurrentProcess();
 	}
 
 	/** @return Site[] */
@@ -74,17 +81,17 @@ class Navigation {
 		return $this->sites;
 	}
 
-	/** @return Tool[] */
-	public function getTools(): array {
-		return $this->tools;
+	/** @return Process[] */
+	public function getProcesses(): array {
+		return $this->processes;
 	}
 
 	public function getCurrentSite(): Site {
 		return $this->currentSite;
 	}
 
-	public function getCurrentTool(): ?Tool {
-		return $this->currentTool;
+	public function getCurrentProcess(): ?Process {
+		return $this->currentProcess;
 	}
 
 	public function hasMenuPage( string $mode ): bool {
@@ -92,14 +99,14 @@ class Navigation {
 	}
 
 	/**
-	 * Address of a tool at a site, or of the site's main page.
+	 * Address of a process at a site, or of the site's main page.
 	 */
-	public function getUrl( Site $site, ?Tool $tool ): string {
+	public function getUrl( Site $site, ?Process $process ): string {
 		if ( $site->isThis ) {
-			return ( $tool->page ?? Title::newMainPage() )->getLocalURL();
+			return ( $process->page ?? Title::newMainPage() )->getLocalURL();
 		}
 
-		return Title::makeTitle( NS_MAIN, $tool ? $tool->page->getDBkey() : '', '', $site->id )->getFullURL();
+		return Title::makeTitle( NS_MAIN, $process ? $process->page->getDBkey() : '', '', $site->id )->getFullURL();
 	}
 
 	/**
@@ -114,7 +121,7 @@ class Navigation {
 	/**
 	 * The groups of the menu for a mode.
 	 *
-	 * @param string $mode "site" or "tool"
+	 * @param string $mode "site" or "process"
 	 * @return array[] Each with "name", "key" (the name as on the menu page), "own" (the person's
 	 *  own menus), "open" and "links";
 	 *  each link with "label", "url", "current" and "external"
@@ -129,7 +136,7 @@ class Navigation {
 						$menu[] = $this->makeGroup( $ownGroup, $mode, true );
 					}
 				}
-			} elseif ( $group['name'] === self::RELATED ) {
+			} elseif ( in_array( $group['name'], [ self::RELATED, self::OLD_RELATED ], true ) ) {
 				$menu[] = $this->makeRelated();
 			} elseif ( !in_array( $group['name'], self::IGNORED, true ) ) {
 				$menu[] = $this->makeGroup( $group, $mode, false );
@@ -145,14 +152,14 @@ class Navigation {
 
 		foreach ( $group['lines'] as $line ) {
 			$site = $this->findSiteOfLine( $line );
-			$tool = $own ? null : $this->findToolOfLine( $line );
+			$process = $own ? null : $this->findProcessOfLine( $line );
 
 			if ( $site ) {
 				$link = $this->makeLink( $this->getText( $line['label'] ),
-					$this->getUrl( $site, $this->currentTool ), $site->isThis );
+					$this->getUrl( $site, $this->currentProcess ), $site->isThis );
 				$chosen += $site->isThis ? 10 : 0;
-			} elseif ( $tool ) {
-				$link = $this->makeLink( $tool->label, $tool->page->getLocalURL(), $tool === $this->currentTool );
+			} elseif ( $process ) {
+				$link = $this->makeLink( $process->label, $process->page->getLocalURL(), $process === $this->currentProcess );
 				$chosen++;
 			} else {
 				$link = $this->makePlainLink( $line );
@@ -174,14 +181,15 @@ class Navigation {
 
 	private function makeRelated(): array {
 		$links = [];
-		foreach ( $this->tools as $tool ) {
-			if ( $this->currentTool && $tool !== $this->currentTool && $tool->group === $this->currentTool->group ) {
-				$links[] = $this->makeLink( $tool->label, $tool->page->getLocalURL(), false );
+		foreach ( $this->processes as $process ) {
+			if ( $this->currentProcess && $process !== $this->currentProcess &&
+				$process->group === $this->currentProcess->group ) {
+				$links[] = $this->makeLink( $process->label, $process->page->getLocalURL(), false );
 			}
 		}
 
 		return [
-			'name' => $this->context->msg( 'crosswalk-related-tools' )->text(),
+			'name' => $this->context->msg( 'crosswalk-related-processes' )->text(),
 			'key' => self::RELATED,
 			'own' => false,
 			'open' => true,
@@ -233,7 +241,7 @@ class Navigation {
 		$thisId = (string)$config->get( 'CrosswalkThisSite' ) ?: WikiMap::getCurrentWikiId();
 		$listed = [];
 
-		foreach ( $this->pages['tool'] ?? [] as $group ) {
+		foreach ( $this->pages['process'] ?? [] as $group ) {
 			foreach ( $group['lines'] as $line ) {
 				$id = $this->getSitePrefix( $line['target'] );
 				if ( $id !== null && !isset( $listed[$id] ) ) {
@@ -273,23 +281,24 @@ class Navigation {
 		}
 	}
 
-	private function findTools(): void {
-		$notTools = array_merge(
+	private function findProcesses(): void {
+		$notProcesses = array_merge(
+			(array)$this->context->getConfig()->get( 'CrosswalkNonProcessHeadings' ),
 			(array)$this->context->getConfig()->get( 'CrosswalkNonToolHeadings' ),
 			self::OWN,
 			self::IGNORED,
-			[ self::RELATED ]
+			[ self::RELATED, self::OLD_RELATED ]
 		);
 		$seen = [];
 
 		foreach ( $this->pages['site'] ?? [] as $group ) {
-			if ( in_array( $group['name'], $notTools, true ) ) {
+			if ( in_array( $group['name'], $notProcesses, true ) ) {
 				continue;
 			}
 
 			foreach ( $group['lines'] as $line ) {
 				// Web addresses, pages of other wikis or namespaces, and names of messages such as
-				// "mainpage" are not tools.
+				// "mainpage" are not processes.
 				$isPage = $line['target'] !== '-' && !str_contains( $line['target'], ':' ) &&
 					!str_starts_with( $line['target'], '//' ) &&
 					$this->getText( $line['target'], true ) === $line['target'];
@@ -302,20 +311,20 @@ class Navigation {
 
 				$seen[$title->getDBkey()] = true;
 				$category = Title::makeTitleSafe( NS_CATEGORY, $line['category'] );
-				$this->tools[] = new Tool( $title, $this->getText( $line['label'] ),
+				$this->processes[] = new Process( $title, $this->getText( $line['label'] ),
 					$category ? $category->getText() : '', $this->getText( $group['name'] ) );
 			}
 		}
 	}
 
-	private function findCurrentTool(): ?Tool {
+	private function findCurrentProcess(): ?Process {
 		$title = $this->context->getTitle();
 
-		foreach ( $this->tools as $tool ) {
-			if ( ( $title && $title->equals( $tool->page ) ) ||
-				( $tool->category !== '' && in_array( $tool->category, $this->categories, true ) )
+		foreach ( $this->processes as $process ) {
+			if ( ( $title && $title->equals( $process->page ) ) ||
+				( $process->category !== '' && in_array( $process->category, $this->categories, true ) )
 			) {
-				return $tool;
+				return $process;
 			}
 		}
 
@@ -340,12 +349,12 @@ class Navigation {
 		return null;
 	}
 
-	private function findToolOfLine( array $line ): ?Tool {
+	private function findProcessOfLine( array $line ): ?Process {
 		$title = Title::newFromText( $line['target'] );
 
-		foreach ( $title ? $this->tools : [] as $tool ) {
-			if ( $title->equals( $tool->page ) ) {
-				return $tool;
+		foreach ( $title ? $this->processes : [] as $process ) {
+			if ( $title->equals( $process->page ) ) {
+				return $process;
 			}
 		}
 

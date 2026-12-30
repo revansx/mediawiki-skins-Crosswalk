@@ -20,7 +20,7 @@ $wgCrosswalkSites = [
 	'archive' => [ 'Archive', 'Group Archive' ],
 	'shared' => [ 'Shared', 'Shared Services' ],
 ];
-$wgCrosswalkNonToolHeadings = [ 'Help' ];
+$wgCrosswalkNonProcessHeadings = [ 'Help' ];
 $wgCrosswalkMenuIcons = [
 	'Exhibits & Collections' => 'map',
 	'Work & Planning' => 'calendar',

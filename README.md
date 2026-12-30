@@ -33,7 +33,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkEmployerProperty` | none | The same for the person's employer |
 | `$wgCrosswalkSites` | none | Names of the sites: `[ 'abc' => [ 'ABC', 'Long name' ] ]`, by interwiki prefix. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
-| `$wgCrosswalkNonToolHeadings` | none | Menu headings whose pages are not processes |
+| `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
 | `$wgCrosswalkMenuIcons` | none | Icons in the Page Menu: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
@@ -46,6 +46,10 @@ People who are signed in can set the size of the menu text in the wiki header wi
 
 Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name`, `MediaWiki:Crosswalk-marking` and `MediaWiki:Crosswalk-comments-note` take the place of `$wgCrosswalkName`, `$wgCrosswalkMarking` and `$wgCrosswalkCommentsNote` when they exist; `-` goes back to the setting. `-` in `MediaWiki:Crosswalk-menu-note` removes the note in the Page Menu.
 
+## Upgrading from 0.2.0
+
+"Tool" is now "process". The old names `MediaWiki:Sidebar-tool-options`, `RELATED-TOOLS` and `$wgCrosswalkNonToolHeadings` still work; the new ones are `MediaWiki:Sidebar-process-options`, `RELATED-PROCESSES` and `$wgCrosswalkNonProcessHeadings`. In `$wgCrosswalkMenuIcons`, change "Related tools" to `RELATED-PROCESSES`.
+
 ## Menus
 
 Two pages, written like `MediaWiki:Sidebar`:
@@ -53,7 +57,7 @@ Two pages, written like `MediaWiki:Sidebar`:
 | Page | Fills the Page Menu for | And lists the |
 | --- | --- | --- |
 | `MediaWiki:Sidebar-site-options` | a site | processes |
-| `MediaWiki:Sidebar-tool-options` | a process | sites |
+| `MediaWiki:Sidebar-process-options` | a process | sites |
 
 ```
 * Work
@@ -65,7 +69,7 @@ Two pages, written like `MediaWiki:Sidebar`:
 
 The first line is a process: its page, its label, and the category of its pages, which tells the skin
 which process a page belongs to. The second is a site, by its interwiki prefix. `GROUP-SIDEBAR`,
-`USER-SIDEBAR` and `CATEGORY-SIDEBAR` work as in Extension:DynamicSidebar, and `RELATED-TOOLS` lists
+`USER-SIDEBAR` and `CATEGORY-SIDEBAR` work as in Extension:DynamicSidebar, and `RELATED-PROCESSES` lists
 the other processes under the same heading.
 
 Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. Comments are

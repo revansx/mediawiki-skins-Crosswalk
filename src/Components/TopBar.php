@@ -10,7 +10,7 @@ use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
 /**
- * The bar above the wiki header: logo, name, the choice of site and tool, and the signed-in person.
+ * The bar above the wiki header: logo, name, the choice of site and process, and the signed-in person.
  *
  * @license GPL-3.0-or-later
  */
@@ -31,7 +31,7 @@ class TopBar extends Component {
 				$this->getNameHtml() ) .
 			$this->getToggle() .
 			$this->getSites( $navigation ) .
-			$this->getTools( $navigation ) .
+			$this->getProcesses( $navigation ) .
 			$this->getSelection( $navigation ) .
 			Html::rawElement( 'div', [ 'class' => 'crosswalk-topbar-end' ], $this->getPerson( $tools ) )
 		);
@@ -70,7 +70,7 @@ class TopBar extends Component {
 					'data-choice' => $choice,
 					'aria-current' => $choice === $chosen ? 'true' : null
 				],
-				// Messages: crosswalk-by-site, crosswalk-by-tool
+				// Messages: crosswalk-by-site, crosswalk-by-process
 				$skin->msg( "crosswalk-by-$choice" )->text()
 			);
 		}
@@ -93,7 +93,7 @@ class TopBar extends Component {
 				'a',
 				[
 					'class' => 'dropdown-item',
-					'href' => $navigation->getUrl( $site, $navigation->getCurrentTool() ),
+					'href' => $navigation->getUrl( $site, $navigation->getCurrentProcess() ),
 					'aria-current' => $site === $current ? 'true' : null,
 					'data-site' => $site->id,
 					'data-short' => $site->short,
@@ -106,26 +106,26 @@ class TopBar extends Component {
 		return $this->makeDropdown( 'site', $current->getFullName(), $groups );
 	}
 
-	private function getTools( Navigation $navigation ): string {
-		$current = $navigation->getCurrentTool();
+	private function getProcesses( Navigation $navigation ): string {
+		$current = $navigation->getCurrentProcess();
 		$groups = [];
 
-		foreach ( $navigation->getTools() as $tool ) {
-			$groups[$tool->group][] = Html::element(
+		foreach ( $navigation->getProcesses() as $process ) {
+			$groups[$process->group][] = Html::element(
 				'a',
 				[
 					'class' => 'dropdown-item',
-					'href' => $tool->page->getLocalURL(),
-					'aria-current' => $tool === $current ? 'true' : null,
-					'data-tool' => $tool->page->getPrefixedURL()
+					'href' => $process->page->getLocalURL(),
+					'aria-current' => $process === $current ? 'true' : null,
+					'data-process' => $process->page->getPrefixedURL()
 				],
-				$tool->label
+				$process->label
 			);
 		}
 
 		return $this->makeDropdown(
-			'tool',
-			$current->label ?? $this->getSkin()->msg( 'crosswalk-no-tool' )->text(),
+			'process',
+			$current->label ?? $this->getSkin()->msg( 'crosswalk-no-process' )->text(),
 			$groups
 		);
 	}
@@ -145,7 +145,7 @@ class TopBar extends Component {
 			);
 		}
 
-		// Messages: crosswalk-choose-site, crosswalk-choose-tool
+		// Messages: crosswalk-choose-site, crosswalk-choose-process
 		$label = $this->getSkin()->msg( "crosswalk-choose-$choice" )->plaintextParams( $chosen )->text();
 
 		return Html::rawElement( 'div', [ 'class' => "crosswalk-choose crosswalk-for-$choice dropdown" ],
@@ -168,11 +168,11 @@ class TopBar extends Component {
 	 * Both choices, such as "ABC Schedules".
 	 */
 	private function getSelection( Navigation $navigation ): string {
-		$tool = $navigation->getCurrentTool();
+		$process = $navigation->getCurrentProcess();
 
 		return Html::rawElement( 'span', [ 'class' => 'crosswalk-selection' ],
 			htmlspecialchars( $navigation->getCurrentSite()->short ) .
-			( $tool ? ' ' . Html::element( 'a', [ 'href' => $tool->page->getLocalURL() ], $tool->label ) : '' )
+			( $process ? ' ' . Html::element( 'a', [ 'href' => $process->page->getLocalURL() ], $process->label ) : '' )
 		);
 	}
 

@@ -8,7 +8,7 @@ const LIMIT = 12,
 
 let chosen = 0;
 
-/* ---------- What can be found: sites, tools, and every other link of the two menus ---------- */
+/* ---------- What can be found: sites, processes, and every other link of the two menus ---------- */
 
 const sites = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-site]' ), ( link ) => ( {
 		short: link.dataset.short,
@@ -17,21 +17,21 @@ const sites = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-si
 		words: ( link.textContent + ' ' + link.dataset.site ).toLowerCase().split( /[\s-]+/ )
 			.concat( link.dataset.site.toLowerCase() )
 	} ) ),
-	tools = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-tool]' ), ( link ) => ( {
+	processes = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-process]' ), ( link ) => ( {
 		label: link.textContent,
-		page: link.dataset.tool,
+		page: link.dataset.process,
 		url: link.href,
-		text: ( link.textContent + ' ' + link.dataset.tool.replace( /_/g, ' ' ) + ' ' +
+		text: ( link.textContent + ' ' + link.dataset.process.replace( /_/g, ' ' ) + ' ' +
 			link.parentNode.getAttribute( 'aria-label' ) ).toLowerCase()
 	} ) ),
-	toolUrls = new Set( tools.map( ( tool ) => tool.url ) ),
+	processUrls = new Set( processes.map( ( process ) => process.url ) ),
 	links = Array.from( pane.querySelectorAll( 'details a' ), ( link ) => ( {
 		label: link.firstChild.textContent,
 		url: link.href,
 		isExternal: link.target === '_blank',
 		text: ( link.firstChild.textContent + ' ' +
 			link.closest( 'details' ).querySelector( 'summary' ).textContent ).toLowerCase()
-	} ) ).filter( ( link, index, whole ) => !toolUrls.has( link.url ) &&
+	} ) ).filter( ( link, index, whole ) => !processUrls.has( link.url ) &&
 		whole.findIndex( ( other ) => other.url === link.url && other.label === link.label ) === index );
 
 /** @return {Object[]} The items that have all the words, best first */
@@ -41,11 +41,11 @@ function match( items, words ) {
 		.sort( ( a, b ) => rank( a ) - rank( b ) );
 }
 
-function getToolsAt( site, words ) {
-	return match( tools, words ).map( ( tool ) => ( {
-		label: tool.label,
+function getProcessesAt( site, words ) {
+	return match( processes, words ).map( ( process ) => ( {
+		label: process.label,
 		note: mw.msg( 'crosswalk-find-at', site.short ),
-		url: site.isCurrent ? tool.url : site.pattern.replace( '$1', () => tool.page )
+		url: site.isCurrent ? process.url : site.pattern.replace( '$1', () => process.page )
 	} ) );
 }
 
@@ -66,7 +66,7 @@ function findAtSite( words ) {
 			label: mw.msg( 'crosswalk-find-all', site.short ),
 			note: '',
 			url: site.pattern.replace( '$1', '' )
-		} ] ).concat( getToolsAt( site, rest ) )
+		} ] ).concat( getProcessesAt( site, rest ) )
 	};
 }
 
@@ -77,7 +77,7 @@ function find( text ) {
 		return [];
 	}
 
-	const here = getToolsAt( sites.find( ( site ) => site.isCurrent ), words ),
+	const here = getProcessesAt( sites.find( ( site ) => site.isCurrent ), words ),
 		there = findAtSite( words ),
 		others = match( links, words ).map( ( link ) => ( {
 			label: link.label,
@@ -86,7 +86,7 @@ function find( text ) {
 			isExternal: link.isExternal
 		} ) );
 
-	// A site's short name is meant as the site. Other words more likely belong to a tool or page.
+	// A site's short name is meant as the site. Other words more likely belong to a process or page.
 	return ( there.isNamed ? there.results.concat( here, others ) : here.concat( others, there.results ) )
 		.slice( 0, LIMIT );
 }

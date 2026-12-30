@@ -20,7 +20,7 @@ const open = async ( page, name ) => {
 	await page.evaluate( () => document.activeElement.blur() );
 	await page.waitForTimeout( 400 );
 };
-/** The site's or tool's own menu, with the menus of the group, person and category folded away. */
+/** The site's or process's own menu, with the menus of the group, person and category folded away. */
 const showMenu = async ( page ) => {
 	await open( page, 'menu' );
 	await page.evaluate( () => document.querySelectorAll( '.crosswalk-pane-menu details' ).forEach( ( details ) => {
@@ -63,7 +63,7 @@ const IMAGES = {
 		}
 	},
 	'Page Menu for a site': { act: showMenu },
-	'Page Menu for a tool': { cookie: 'by=tool', act: showMenu },
+	'Page Menu for a tool': { cookie: 'by=process', act: showMenu },
 	'menu pages': {
 		height: 1060,
 		act: async ( page ) => {
@@ -82,7 +82,7 @@ const IMAGES = {
 	},
 	'Page Menu with Make room': { cookie: 'menu=1,1,400' },
 	'site list': { act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
-	'tool list': { cookie: 'by=tool', act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
+	'tool list': { cookie: 'by=process', act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
 	'Find in menu': {
 		act: async ( page ) => {
 			await page.keyboard.press( '/' );

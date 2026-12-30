@@ -34,15 +34,8 @@ class Person {
 		return $this->getValues()['name'] ?: $this->user->getRealName() ?: $this->user->getName();
 	}
 
-	/**
-	 * First letters of the first and last names, such as "AL" for "Ada K. Lovelace".
-	 */
 	public function getInitials(): string {
-		$words = preg_split( '/[\s_]+/u', $this->getName(), -1, PREG_SPLIT_NO_EMPTY );
-		$first = mb_substr( $words[0] ?? '', 0, 1 );
-		$last = count( $words ) > 1 ? mb_substr( end( $words ), 0, 1 ) : '';
-
-		return mb_strtoupper( $first . $last );
+		return Initials::of( $this->getName() );
 	}
 
 	/**

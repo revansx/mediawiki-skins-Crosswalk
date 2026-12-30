@@ -5,11 +5,11 @@ namespace Skins\Crosswalk\Navigation;
 use MediaWiki\Title\Title;
 
 /**
- * One tool: its start page, which every wiki has under the same name, and the category of its pages.
+ * One process: its start page, which every wiki has under the same name, and the category of its pages.
  *
  * @license GPL-3.0-or-later
  */
-class Tool {
+class Process {
 
 	public function __construct(
 		public readonly Title $page,

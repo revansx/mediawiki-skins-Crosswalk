@@ -5,7 +5,7 @@
 	"author": [
 		"Richard Evans"
 	],
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"descriptionmsg": "crosswalk-desc",
 	"license-name": "GPL-3.0-or-later",
 	"requires": {
@@ -79,9 +79,13 @@
 			"value": "",
 			"description": "Interwiki prefix of this wiki. Empty uses the wiki's ID."
 		},
-		"CrosswalkNonToolHeadings": {
+		"CrosswalkNonProcessHeadings": {
 			"value": [],
 			"description": "Headings on MediaWiki:Sidebar-site-options whose pages are not processes."
+		},
+		"CrosswalkNonToolHeadings": {
+			"value": [],
+			"description": "Name of CrosswalkNonProcessHeadings before version 0.3.0. Still works."
 		},
 		"CrosswalkMenuHelpPage": {
 			"value": "",
@@ -141,7 +145,8 @@
 				"settings.js",
 				"panes.js",
 				"menu.js",
-				"comments.js"
+				"comments.js",
+				"initials.js"
 			],
 			"dependencies": [
 				"mediawiki.language"

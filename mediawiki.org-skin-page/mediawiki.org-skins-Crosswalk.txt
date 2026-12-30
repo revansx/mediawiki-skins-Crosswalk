@@ -5,8 +5,8 @@
 |description   = A Chameleon-based skin for moving between sites and processes across a family of wikis
 |image         = Crosswalk skin dark mode.png
 |imagesize     = 300
-|version       = 0.2.0
-|update        = 2026-12-29
+|version       = 0.3.0
+|update        = 2026-12-30
 |mediawiki     = 1.43+
 |php           = 8.1+
 |license       = GPL-3.0-or-later
@@ -18,6 +18,7 @@
 * $wgCrosswalkNameFontFile
 * $wgCrosswalkNameImage
 * $wgCrosswalkHomePage
+* $wgCrosswalkMenuItemMaxWidth
 * $wgCrosswalkMarking
 * $wgCrosswalkDefaultMode
 * $wgCrosswalkFooterLinks
@@ -26,8 +27,9 @@
 * $wgCrosswalkEmployerProperty
 * $wgCrosswalkSites
 * $wgCrosswalkThisSite
-* $wgCrosswalkNonToolHeadings
+* $wgCrosswalkNonProcessHeadings
 * $wgCrosswalkMenuIcons
+* $wgCrosswalkMenuHelpPage
 * $wgCrosswalkPageComments
 * $wgCrosswalkCommentsNote
 * $wgCrosswalkDefaultStreamNamespaces
@@ -100,6 +102,9 @@ File:Crosswalk skin phone with Page Menu.png|The Page Menu on a phone
 Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a process there: <kbd>harbor sch</kbd> finds Schedules on the Harbor wiki.
 
 [[File:Crosswalk skin Find in menu.png|thumb|none|600px|Finding a process at another site]]
+
+=== Menu text size ===
+'''Menu Text Size''' in the user menu makes the text of the menus in the wiki header smaller or larger, from 40 to 200%. The − and + buttons change it, and the percentage between them goes back to 100%. The keys <kbd>-</kbd>, <kbd>+</kbd> and <kbd>0</kbd> do the same while the user menu is open.
 
 === Dark, light and mixed mode ===
 '''UI Mode''' in the user menu, above "Log out", shows the current mode. Each click goes on to the next one:
@@ -178,7 +183,7 @@ You can use the Crosswalk skin without these additional extensions, but the feat
 Install [[Skin:Chameleon|Chameleon]] first. Then:
 
 {{SkinInstall
-|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.2.0.zip Download]
+|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.3.0.zip Download]
 |registration=required
 }}
 
@@ -199,6 +204,21 @@ $wgDefaultSkin = 'crosswalk';
 
 To try the skin without changing the default, add <code>?useskin=crosswalk</code> to the address of any page.
 
+=== Upgrading from version 0.2.0 ===
+Version 0.3.0 says "process" where earlier versions said "tool". The old names still work, but please change them:
+
+{| class="wikitable"
+! Before !! Now
+|-
+| <code>MediaWiki:Sidebar-tool-options</code> || <code>MediaWiki:Sidebar-process-options</code>
+|-
+| <code>RELATED-TOOLS</code> on that page || <code>RELATED-PROCESSES</code>
+|-
+| <code>$wgCrosswalkNonToolHeadings</code> || <code>$wgCrosswalkNonProcessHeadings</code>
+|}
+
+If <code>$wgCrosswalkMenuIcons</code> has an icon for "Related tools", change that heading to <code>RELATED-PROCESSES</code>. Readers have to choose "Process" in the top bar once more.
+
 == Setting up the "Page Menu" (Left Side) menu==
 Menus are wiki pages, written like [[Manual:Interface/Sidebar|MediaWiki:Sidebar]]. This picture shows which page fills which part:
 
@@ -213,11 +233,11 @@ Menus are wiki pages, written like [[Manual:Interface/Sidebar|MediaWiki:Sidebar]
 |-
 | 3 || Menu for pages in a category || <code>MediaWiki:Sidebar/Category:Exhibit</code>, with the name of the category
 |-
-| 4 || Main menu || <code>MediaWiki:Sidebar-site-options</code> for a site, or <code>MediaWiki:Sidebar-tool-options</code> for a process
+| 4 || Main menu || <code>MediaWiki:Sidebar-site-options</code> for a site, or <code>MediaWiki:Sidebar-process-options</code> for a process
 |-
 | 5 || Switch between the two || (none)
 |-
-| 6 || Drop-down || Sites come from <code>MediaWiki:Sidebar-tool-options</code>, processes from <code>MediaWiki:Sidebar-site-options</code>
+| 6 || Drop-down || Sites come from <code>MediaWiki:Sidebar-process-options</code>, processes from <code>MediaWiki:Sidebar-site-options</code>
 |-
 | 7 || Links in the second row || <code>MediaWiki:Sidebar</code>
 |}
@@ -245,11 +265,11 @@ This page lists the processes of a site:
 
 A process has three parts: its page, its label, and the category of its pages. The category tells the skin which process a page belongs to. In the pictures, the page "Tides and Currents" is in <code>Category:Exhibit</code>, so the skin shows Exhibits as the current process.
 
-A link can also lead to a page on one other wiki, or to a web address. List headings such as "Help", whose links are not processes, in <code>$wgCrosswalkNonToolHeadings</code>.
+A link can also lead to a page on one other wiki, or to a web address. List headings such as "Help", whose links are not processes, in <code>$wgCrosswalkNonProcessHeadings</code>.
 
 <code>GROUP-SIDEBAR</code>, <code>USER-SIDEBAR</code> and <code>CATEGORY-SIDEBAR</code> mark the places of parts 1 to 3.
 
-=== MediaWiki:Sidebar-tool-options ===
+=== MediaWiki:Sidebar-process-options ===
 This page lists the sites:
 
 <syntaxhighlight lang="text">
@@ -264,10 +284,10 @@ This page lists the sites:
 * Group wikis
 ** archive:wikiPageName|Archive
 ** shared:wikiPageName|Shared
-* RELATED-TOOLS
+* RELATED-PROCESSES
 </syntaxhighlight>
 
-Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current process there. <code>RELATED-TOOLS</code> lists the other processes under the same heading.
+Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current process there. <code>RELATED-PROCESSES</code> lists the other processes under the same heading.
 
 === Settings for the menus ===
 Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
@@ -281,7 +301,7 @@ $wgCrosswalkSites = [
 	'rail' => [ 'Rail', 'Rail Museum' ],
 	'science' => [ 'Science', 'Science Center' ],
 ];
-$wgCrosswalkNonToolHeadings = [ 'Help' ];
+$wgCrosswalkNonProcessHeadings = [ 'Help' ];
 $wgCrosswalkMenuIcons = [
 	'Exhibits & Collections' => 'map',
 	'Work & Planning' => 'calendar',
@@ -293,7 +313,7 @@ Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces t
 
 == Configuration ==
 === Texts and translations ===
-Every text of the skin is a page in the MediaWiki namespace, so a wiki can change it or translate it without touching the code. Add a language code for one language, for example <code>MediaWiki:Crosswalk-by-tool/fr</code>. [[Special:AllMessages]] on your wiki lists all of them with the prefix "crosswalk". The most useful ones:
+Every text of the skin is a page in the MediaWiki namespace, so a wiki can change it or translate it without touching the code. Add a language code for one language, for example <code>MediaWiki:Crosswalk-by-process/fr</code>. [[Special:AllMessages]] on your wiki lists all of them with the prefix "crosswalk". The most useful ones:
 
 {| class="wikitable"
 ! Page !! Default !! Where it shows
@@ -302,7 +322,7 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 |-
 | <code>MediaWiki:Crosswalk-by-site</code> || Site || First choice of the switch
 |-
-| <code>MediaWiki:Crosswalk-by-tool</code> || Process || Second choice of the switch
+| <code>MediaWiki:Crosswalk-by-process</code> || Process || Second choice of the switch
 |-
 | <code>MediaWiki:Crosswalk-menu-note</code> || What the Page Menu shows || Note at the top of the Page Menu. <code>-</code> removes it.
 |-
@@ -339,6 +359,8 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkHomePage</code> || <code>'Main Page'</code> || Page that the logo and the name link to. It can be on another wiki, with its interwiki prefix.
 |-
+| <code>$wgCrosswalkMenuItemMaxWidth</code> || <code>170</code> || Widest a menu name in the wiki header gets, in pixels. Longer names wrap. <code>0</code> keeps every name on one line.
+|-
 | <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. <code><nowiki>''</nowiki></code> shows no stripe. It is a label, not an access control.
 |-
 | <code>$wgCrosswalkDefaultMode</code> || <code>'dark'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
@@ -349,7 +371,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
 |-
-| <code>$wgCrosswalkNonToolHeadings</code> || none || Menu headings whose pages are not processes
+| <code>$wgCrosswalkNonProcessHeadings</code> || none || Menu headings whose pages are not processes
 |-
 | <code>$wgCrosswalkMenuIcons</code> || none || Icons in the Page Menu, by heading. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
 |-

@@ -24,7 +24,7 @@ class Settings {
 	public const MENU_BOOST_STEP = 5;
 
 	/** What the toggle can be set to */
-	public const CHOICES = [ 'site', 'tool' ];
+	public const CHOICES = [ 'site', 'process' ];
 
 	/** The toggle is a link with this query parameter for people without JavaScript. */
 	public const CHOICE_PARAMETER = 'crosswalk-by';

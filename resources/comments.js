@@ -1,17 +1,12 @@
 /**
  * Small touches to the comments of Extension:CommentStreams that style sheets cannot do.
  */
-const pane = document.querySelector( '.crosswalk-pane-comments' ),
+const getInitials = require( './initials.js' ),
+	pane = document.querySelector( '.crosswalk-pane-comments' ),
 	stream = pane && pane.querySelector( '.cs-comments' );
 
 let fields = 0,
 	hasShownTarget = false;
-
-function getInitials( name ) {
-	const words = name.split( /[\s_]+/ ).filter( Boolean );
-	return ( ( words[ 0 ] || '' ).charAt( 0 ) +
-		( words.length > 1 ? words[ words.length - 1 ].charAt( 0 ) : '' ) ).toUpperCase();
-}
 
 /** Initials for people without a photo, and "2 hours ago" instead of "| Posted: 2 hours ago" */
 function tidyHeader( header ) {
