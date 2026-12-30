@@ -167,6 +167,11 @@
 			}
 		}
 
+		/* A dark button on the light footer */
+		[ data-crosswalk-mode='mixed' ] & .dropdown-toggle:not( :hover ):not( .show ) {
+			background: var( --crosswalk-panel );
+		}
+
 		.dropdown-menu a {
 			color: var( --crosswalk-text );
 			text-decoration: none;
