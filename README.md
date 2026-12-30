@@ -90,7 +90,7 @@ counts for the template's own page. The word itself is never shown.
 
 In every table on a page, with or without a class such as `wikitable`, cells start at the top left, headings
 are at the bottom left, and the caption is below the table. Styles and attributes in the wikitext come first,
-on a cell, a row or the whole table. Apart from that, a table without a class has no styles at all.
+on a cell, a row or the whole table. Apart from that, a table without a class has no styles at all, and no space in or between its cells.
 
 The class `HideMe` hides any element, for example the diagnostics of a template:
 `<span class="HideMe">…</span>`. The text is still in the source of the page, so it is not for secrets.

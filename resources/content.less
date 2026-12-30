@@ -160,6 +160,23 @@
  * why most of this is inherited, and why the selectors are weak: styles of templates and of the
  * wiki, such as ".infobox th", also win.
  */
+
+/*
+ * No space in and around the cells of a table without a class, unless the editor asks for it with
+ * cellpadding or align. Browsers have 1px. ":where" makes this weaker than any other style. It is
+ * in variables because MediaWiki's LESS compiler does not understand it.
+ */
+@crosswalk-plain-cell: ~':where( .mw-parser-output table:not( [ class ], [ cellpadding ] ) > * > tr > * )';
+@crosswalk-plain-table: ~':where( .mw-parser-output table:not( [ class ], [ align ] ) )';
+
+@{crosswalk-plain-cell} {
+	padding: 0;
+}
+
+@{crosswalk-plain-table} {
+	margin: 0;
+}
+
 .mw-parser-output {
 	table {
 		caption-side: bottom;
