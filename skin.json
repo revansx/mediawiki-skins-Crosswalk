@@ -144,6 +144,7 @@
 		},
 		"skins.crosswalk": {
 			"packageFiles": [
+				"ready.js",
 				"init.js",
 				"settings.js",
 				"panes.js",
