@@ -116,7 +116,7 @@ __WIDE__
 The page is then wide for reading and in VisualEditor. The word itself is not shown. In a template, it widens every page that uses the template.
 
 === Tables ===
-In every table on a page, with or without a class such as <code>wikitable</code>, cells start at the top left, headings are at the bottom left, and the caption is below the table. Apart from that, a table without a class has no styles at all: no borders, no backgrounds, and no space in or between its cells.
+In every table on a page, with or without a class such as <code>wikitable</code>, cells start at the top left, headings are at the bottom left, and the caption is below the table. Apart from that, a table without a class has no styles at all: no borders, no backgrounds and no space in or between its cells. Its lines are close together.
 
 What an editor writes comes first, on a cell, a row or the whole table. For example, this table has its caption on top and one centered row:
 <syntaxhighlight lang="wikitext">

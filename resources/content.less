@@ -168,6 +168,7 @@
  */
 @crosswalk-plain-cell: ~':where( .mw-parser-output table:not( [ class ], [ cellpadding ] ) > * > tr > * )';
 @crosswalk-plain-table: ~':where( .mw-parser-output table:not( [ class ], [ align ] ) )';
+@crosswalk-plain-lines: ~':where( .mw-parser-output table:not( [ class ] ) )';
 
 @{crosswalk-plain-cell} {
 	padding: 0;
@@ -175,6 +176,11 @@
 
 @{crosswalk-plain-table} {
 	margin: 0;
+}
+
+/* The lines of the page are far apart for reading, which looks like space between the rows. */
+@{crosswalk-plain-lines} {
+	line-height: normal;
 }
 
 .mw-parser-output {
