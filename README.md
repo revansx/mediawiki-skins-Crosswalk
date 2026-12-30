@@ -3,7 +3,7 @@
 A MediaWiki skin for a family of wikis. It extends the
 [Chameleon](https://www.mediawiki.org/wiki/Skin:Chameleon) skin and adds:
 
-- a top bar with a toggle and a drop-down for moving between sites (wikis) and tools (kinds of pages
+- a top bar with a toggle and a drop-down for moving between sites (wikis) and processes (kinds of pages
   that every wiki has under the same name)
 - a **Page Menu** on the left, with search, menus and notifications
 - **Page Comments** on the right, using Extension:CommentStreams
@@ -33,7 +33,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkEmployerProperty` | none | The same for the person's employer |
 | `$wgCrosswalkSites` | none | Names of the sites: `[ 'abc' => [ 'ABC', 'Long name' ] ]`, by interwiki prefix. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
-| `$wgCrosswalkNonToolHeadings` | none | Menu headings whose pages are not tools |
+| `$wgCrosswalkNonToolHeadings` | none | Menu headings whose pages are not processes |
 | `$wgCrosswalkMenuIcons` | none | Icons in the Page Menu: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
@@ -52,8 +52,8 @@ Two pages, written like `MediaWiki:Sidebar`:
 
 | Page | Fills the Page Menu for | And lists the |
 | --- | --- | --- |
-| `MediaWiki:Sidebar-site-options` | a site | tools |
-| `MediaWiki:Sidebar-tool-options` | a tool | sites |
+| `MediaWiki:Sidebar-site-options` | a site | processes |
+| `MediaWiki:Sidebar-tool-options` | a process | sites |
 
 ```
 * Work
@@ -63,10 +63,10 @@ Two pages, written like `MediaWiki:Sidebar`:
 ** https://example.org|A web address
 ```
 
-The first line is a tool: its page, its label, and the category of its pages, which tells the skin
-which tool a page belongs to. The second is a site, by its interwiki prefix. `GROUP-SIDEBAR`,
+The first line is a process: its page, its label, and the category of its pages, which tells the skin
+which process a page belongs to. The second is a site, by its interwiki prefix. `GROUP-SIDEBAR`,
 `USER-SIDEBAR` and `CATEGORY-SIDEBAR` work as in Extension:DynamicSidebar, and `RELATED-TOOLS` lists
-the other tools under the same heading.
+the other processes under the same heading.
 
 Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. Comments are
 stored in a stream named `skin-comments`.

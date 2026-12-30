@@ -81,7 +81,7 @@
 		},
 		"CrosswalkNonToolHeadings": {
 			"value": [],
-			"description": "Headings on MediaWiki:Sidebar-site-options whose pages are not tools."
+			"description": "Headings on MediaWiki:Sidebar-site-options whose pages are not processes."
 		},
 		"CrosswalkMenuHelpPage": {
 			"value": "",

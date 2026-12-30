@@ -29,7 +29,7 @@ $wgCrosswalkMenuIcons = [
 	'Help' => 'book',
 	'Museums' => 'factory',
 	'Group wikis' => 'globe',
-	'Related tools' => 'link',
+	'Related processes' => 'link',
 ];
 $wgCrosswalkCommentsNote = 'Comments are for quick questions about this page. Put decisions on the page itself.';
 
