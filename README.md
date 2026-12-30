@@ -34,7 +34,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkSites` | none | Names of the sites: `[ 'abc' => [ 'ABC', 'Long name' ] ]`, by interwiki prefix. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
-| `$wgCrosswalkMenuIcons` | none | Icons in the Page Menu: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
+| `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
 | `$wgCrosswalkCommentsNote` | none | Note above the comment box. Each person can collapse it to one line, "Learn about Page Comments..." |

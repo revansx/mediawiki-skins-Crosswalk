@@ -6,6 +6,7 @@ use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use Skins\Chameleon\Components\Component;
 use Skins\Crosswalk\Navigation\Navigation;
+use Skins\Crosswalk\Navigation\Site;
 use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
@@ -89,7 +90,7 @@ class TopBar extends Component {
 		$groups = [];
 
 		foreach ( $navigation->getSites() as $site ) {
-			$groups[$site->group][] = Html::element(
+			$groups[$site->group][] = Html::rawElement(
 				'a',
 				[
 					'class' => 'dropdown-item',
@@ -99,11 +100,26 @@ class TopBar extends Component {
 					'data-short' => $site->short,
 					'data-pattern' => $navigation->getUrlPattern( $site )
 				],
-				$site->getFullName()
+				$this->getSiteLabel( $site )
 			);
 		}
 
 		return $this->makeDropdown( 'site', $current->getFullName(), $groups );
+	}
+
+	/**
+	 * The short and the long name as two columns. The text stays the full name for screen readers,
+	 * for typing in the drop-down and for the search field of the Page Menu.
+	 */
+	private function getSiteLabel( Site $site ): string {
+		$full = $site->getFullName();
+		if ( $full === $site->short ) {
+			return htmlspecialchars( $full );
+		}
+
+		return Html::element( 'b', [], $site->short ) .
+			Html::element( 'span', [ 'class' => 'visually-hidden' ], ' - ' ) .
+			Html::element( 'span', [], $site->long );
 	}
 
 	private function getProcesses( Navigation $navigation ): string {
@@ -136,13 +152,24 @@ class TopBar extends Component {
 	 * @param string[][] $groups HTML of the links under each heading
 	 */
 	private function makeDropdown( string $choice, string $chosen, array $groups ): string {
+		$icons = (array)$this->getSkin()->getConfig()->get( 'CrosswalkMenuIcons' );
 		$items = '';
+		$columns = '';
 		foreach ( $groups as $name => $links ) {
-			$items .= Html::rawElement( 'div', [ 'role' => 'group', 'aria-label' => $name ],
-				( $name === '' ? '' : Html::element( 'div', [ 'class' => 'dropdown-header', 'aria-hidden' => 'true' ],
-					(string)$name ) ) .
+			$name = (string)$name;
+			if ( $name === '' ) {
+				$items .= Html::rawElement( 'div', [ 'role' => 'group' ], implode( '', $links ) );
+				continue;
+			}
+			// The same icon as the heading has in the Page Menu
+			$columns .= Html::rawElement( 'div', [ 'role' => 'group', 'aria-label' => $name ],
+				Html::rawElement( 'div', [ 'class' => 'dropdown-header', 'aria-hidden' => 'true' ],
+					Icon::getHtml( (string)( $icons[$name] ?? Icon::DEFAULT ) ) . htmlspecialchars( $name ) ) .
 				implode( '', $links )
 			);
+		}
+		if ( $columns !== '' ) {
+			$items .= Html::rawElement( 'div', [ 'class' => 'crosswalk-columns' ], $columns );
 		}
 
 		// Messages: crosswalk-choose-site, crosswalk-choose-process
@@ -154,6 +181,10 @@ class TopBar extends Component {
 				[
 					'type' => 'button',
 					'data-bs-toggle' => 'dropdown',
+					// Bootstrap's own distance to the button, and some room at the edge of the screen
+					'data-bs-popper-config' => '{"modifiers":[' .
+						'{"name":"offset","options":{"offset":[0,2]}},' .
+						'{"name":"preventOverflow","options":{"padding":8}}]}',
 					'aria-expanded' => 'false',
 					'aria-label' => $label,
 					'title' => $label

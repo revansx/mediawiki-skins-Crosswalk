@@ -121,25 +121,115 @@
 
 	.dropdown-menu {
 		overflow-y: auto;
+		width: max-content; /* or long names would wrap at the width of the button */
 		max-width: 92vw;
 		max-height: ~'calc( 100vh - var( --crosswalk-marking-height, 0px ) - 80px )';
 		scrollbar-color: var( --crosswalk-scrollbar ) transparent;
 	}
 
+	/* Headings are brighter than the links below them, as in the Page Menu. */
 	.dropdown-header {
-		padding: 10px 12px 4px;
-		color: var( --crosswalk-muted );
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 12px 4px;
+		padding: 8px 0;
+		border-bottom: 1px solid var( --crosswalk-box-line );
+		color: var( --crosswalk-text );
 		font-weight: 600;
-		font-size: 12.5px;
+		font-size: 14px;
+		line-height: 20px;
+		white-space: normal;
+
+		> .crosswalk-icon {
+			flex: none;
+			width: 18px;
+			height: 18px;
+			color: var( --crosswalk-accent );
+		}
 	}
 
-	.dropdown-item[ aria-current ] {
-		background: var( --crosswalk-raised );
-		font-weight: 600;
+	.dropdown-menu .dropdown-item {
+		display: flex;
+		gap: 10px;
+		padding: 6px 12px;
+		line-height: 20px;
+		white-space: normal;
 
-		&:hover,
-		&:focus {
+		&:not( .new, :hover, :focus ) {
+			color: var( --crosswalk-soft );
+		}
+
+		/* Short names of sites, so that the long ones line up */
+		> b {
+			flex: none;
+			min-width: 48px;
+			font-weight: 600;
+		}
+
+		&:not( :hover, :focus, [ aria-current ] ) > b {
+			color: var( --crosswalk-text );
+		}
+
+		/* As when pointed at, and as in the Page Menu */
+		&[ aria-current ] {
 			background: var( --crosswalk-accent );
+			font-weight: 600;
+
+			&,
+			&:not( .new, :hover, :focus ) {
+				color: var( --crosswalk-on-accent );
+			}
+
+			/* A check mark */
+			&::after {
+				flex: none;
+				width: 6px;
+				height: 11px;
+				margin: 2px 4px 0 auto;
+				border: solid currentColor;
+				border-width: 0 2px 2px 0;
+				content: '';
+				transform: rotate( 45deg );
+			}
+		}
+	}
+
+	/* Indented from the text of the heading, which starts at 40px. */
+	.crosswalk-columns .dropdown-item {
+		padding-left: 56px;
+	}
+
+	[ role='group' ] + .crosswalk-columns {
+		margin-top: 8px;
+	}
+
+	/* Groups side by side, so that most menus fit the screen. A group is never split. */
+	.crosswalk-columns {
+		--crosswalk-column: 320px;
+		width: ~'min( var( --crosswalk-column ) * var( --crosswalk-count, 1 ), 92vw - 14px )';
+		columns: var( --crosswalk-column ) var( --crosswalk-count, 1 );
+		column-gap: 0;
+
+		> [ role='group' ] {
+			padding-bottom: 10px;
+			break-inside: avoid;
+		}
+
+		&:has( > :nth-child( 2 ) ) {
+			--crosswalk-count: 2;
+		}
+
+		&:has( > :nth-child( 5 ) ) {
+			--crosswalk-count: 3;
+		}
+	}
+
+	&.crosswalk-for-site .crosswalk-columns {
+		--crosswalk-column: 400px;
+
+		&:has( > :nth-child( 5 ) ) {
+			--crosswalk-count: 2;
 		}
 	}
 }
@@ -281,6 +371,11 @@
 		> button {
 			width: 100%;
 			justify-content: space-between;
+		}
+
+		/* The drop-down is in the second row here. */
+		.dropdown-menu {
+			max-height: ~'calc( 100vh - var( --crosswalk-marking-height, 0px ) - 124px )';
 		}
 	}
 

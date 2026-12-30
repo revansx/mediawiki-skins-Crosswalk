@@ -373,7 +373,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkNonProcessHeadings</code> || none || Menu headings whose pages are not processes
 |-
-| <code>$wgCrosswalkMenuIcons</code> || none || Icons in the Page Menu, by heading. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
+| <code>$wgCrosswalkMenuIcons</code> || none || Icons of the headings in the Page Menu and the Browse By drop-downs. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
 |-
 | <code>$wgCrosswalkMenuHelpPage</code> || none || Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, such as <code>'Help:Page Menu'</code>, a page of another wiki with its interwiki prefix, or a web address
 |-
