@@ -20,23 +20,42 @@
 	}
 }
 
+/* Two links that look like one slider: a track with two equal halves, and a thumb that slides. */
 .crosswalk-topbar .crosswalk-toggle {
-	display: flex;
+	position: relative;
+	z-index: 0;
+	display: grid;
 	flex: none;
-	gap: 2px;
+	grid-template-columns: 1fr 1fr;
 	padding: 3px;
-	border: 1px solid var( --crosswalk-line );
-	border-radius: 10px;
-	background: var( --crosswalk-page );
+	border: 1px solid var( --crosswalk-edge );
+	border-radius: 20px;
+	background: var( --crosswalk-search );
+
+	&::before {
+		position: absolute;
+		z-index: -1;
+		top: 3px;
+		bottom: 3px;
+		left: 3px;
+		width: ~'calc( 50% - 3px )';
+		border-radius: 17px;
+		background: var( --crosswalk-accent );
+		box-shadow: 0 1px 4px var( --crosswalk-shadow );
+		content: '';
+		transition: left 0.2s ease;
+	}
 
 	a {
 		padding: 6px 14px;
-		border-radius: 7px;
+		border-radius: 17px;
 		color: var( --crosswalk-muted );
 		font-weight: 600;
 		font-size: 14px;
 		line-height: 20px;
+		text-align: center;
 		text-decoration: none;
+		transition: color 0.2s ease;
 
 		&:hover {
 			color: var( --crosswalk-text );
@@ -44,10 +63,20 @@
 	}
 }
 
-[ data-crosswalk-by='site' ] .crosswalk-toggle [ data-choice='site' ],
-[ data-crosswalk-by='process' ] .crosswalk-toggle [ data-choice='process' ] {
-	background: var( --crosswalk-accent );
+[ data-crosswalk-by='process' ] .crosswalk-topbar .crosswalk-toggle::before {
+	left: 50%;
+}
+
+[ data-crosswalk-by='site' ] .crosswalk-topbar .crosswalk-toggle [ data-choice='site' ],
+[ data-crosswalk-by='process' ] .crosswalk-topbar .crosswalk-toggle [ data-choice='process' ] {
 	color: var( --crosswalk-on-accent );
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.crosswalk-topbar .crosswalk-toggle::before,
+	.crosswalk-topbar .crosswalk-toggle a {
+		transition: none;
+	}
 }
 
 .skin-crosswalk .crosswalk-choose {
