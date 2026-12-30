@@ -384,7 +384,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. <code><nowiki>''</nowiki></code> shows no stripe. It is a label, not an access control.
 |-
-| <code>$wgCrosswalkDefaultMode</code> || <code>'dark'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
+| <code>$wgCrosswalkDefaultMode</code> || <code>'mixed'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-

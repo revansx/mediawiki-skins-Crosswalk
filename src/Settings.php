@@ -78,7 +78,7 @@ class Settings {
 	public function getDefaultMode(): string {
 		$default = $this->config->get( 'CrosswalkDefaultMode' );
 
-		return in_array( $default, self::MODES, true ) ? $default : 'dark';
+		return in_array( $default, self::MODES, true ) ? $default : 'mixed';
 	}
 
 	/**

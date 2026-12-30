@@ -26,7 +26,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkHomePage` | `'Main Page'` | Page that the logo and the name link to |
 | `$wgCrosswalkMenuItemMaxWidth` | `170` | Widest a menu name in the wiki header gets, in pixels. Longer names wrap and are centered. The same at every menu text size. `0` keeps every name on one line. Does not affect the folded menu of small windows. |
 | `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe at the top of every page, for example `'INTERNAL USE ONLY'`. `''` shows no stripe. A label, not an access control. |
-| `$wgCrosswalkDefaultMode` | `'dark'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
+| `$wgCrosswalkDefaultMode` | `'mixed'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code |
