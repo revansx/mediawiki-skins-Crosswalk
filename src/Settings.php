@@ -18,8 +18,10 @@ class Settings {
 
 	public const MODES = [ 'dark', 'light', 'mixed', 'auto' ];
 
-	/** Percentages added to the size of the menu text in the wiki header */
-	public const MENU_BOOSTS = [ 0, 10, 20, 30, 40, 50 ];
+	/** Percentages added to the size of the menu text in the wiki header: 40 to 200% of the usual size */
+	public const MIN_MENU_BOOST = -60;
+	public const MAX_MENU_BOOST = 100;
+	public const MENU_BOOST_STEP = 5;
 
 	/** What the toggle can be set to */
 	public const CHOICES = [ 'site', 'tool' ];
@@ -74,12 +76,16 @@ class Settings {
 	}
 
 	/**
-	 * @return int One of self::MENU_BOOSTS
+	 * @return int From self::MIN_MENU_BOOST to self::MAX_MENU_BOOST, in steps of self::MENU_BOOST_STEP
 	 */
 	public function getMenuBoost(): int {
 		$chosen = $this->isSignedIn ? $this->values['boost'] ?? '' : '';
 
-		return in_array( $chosen, array_map( 'strval', self::MENU_BOOSTS ), true ) ? (int)$chosen : 0;
+		$isValid = $chosen === (string)(int)$chosen &&
+			$chosen >= self::MIN_MENU_BOOST && $chosen <= self::MAX_MENU_BOOST &&
+			$chosen % self::MENU_BOOST_STEP === 0;
+
+		return $isValid ? (int)$chosen : 0;
 	}
 
 	/**

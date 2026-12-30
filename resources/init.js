@@ -7,7 +7,7 @@ const settings = require( './settings.js' ),
 	marking = document.querySelector( '.crosswalk-marking' ),
 	// In the user menu, so only for people who are signed in
 	modeButton = document.querySelector( '.crosswalk-mode' ),
-	boostField = document.querySelector( '.crosswalk-menu-boost select' ),
+	boostField = document.querySelector( '.crosswalk-menu-boost' ),
 	MODES = [ 'light', 'dark', 'mixed', 'auto' ],
 	toggle = document.querySelectorAll( '.crosswalk-toggle a' );
 
@@ -57,23 +57,50 @@ if ( modeButton ) {
 }
 
 if ( boostField ) {
-	const showBoost = () => {
-		boostField.value = Math.round(
-			( root.style.getPropertyValue( '--crosswalk-menu-scale' ) - 1 ) * 100 );
-	};
-	boostField.addEventListener( 'change', () => {
-		root.style.setProperty( '--crosswalk-menu-scale', 1 + boostField.value / 100 );
-		settings.set( 'boost', boostField.value );
-	} );
-	// Bootstrap uses the arrow keys to go through the items of an open menu. Here they belong to
-	// the field.
-	window.addEventListener( 'keydown', ( event ) => {
-		if ( event.target === boostField && /^Arrow/.test( event.key ) ) {
-			event.stopPropagation();
+	// The same limits as in src/Settings.php and start.js
+	const MIN = 40,
+		MAX = 200,
+		STEP = 5,
+		smaller = boostField.querySelector( '.crosswalk-menu-boost-smaller' ),
+		reset = boostField.querySelector( '.crosswalk-menu-boost-reset' ),
+		larger = boostField.querySelector( '.crosswalk-menu-boost-larger' ),
+		getPercent = () => Math.round( root.style.getPropertyValue( '--crosswalk-menu-scale' ) * 100 ),
+		showPercent = () => {
+			const percent = getPercent();
+			reset.textContent = mw.msg( 'crosswalk-menu-boost-percent', mw.language.convertNumber( percent ) );
+			// Not "disabled", which would take the keyboard focus away at the last step.
+			smaller.setAttribute( 'aria-disabled', percent <= MIN );
+			larger.setAttribute( 'aria-disabled', percent >= MAX );
+		},
+		setPercent = ( wanted ) => {
+			const percent = Math.min( MAX, Math.max( MIN, wanted ) );
+			root.style.setProperty( '--crosswalk-menu-scale', percent / 100 );
+			settings.set( 'boost', percent - 100 );
+			showPercent();
+			boostField.querySelector( '[role=status]' ).textContent = reset.textContent;
+		},
+		makeSmaller = () => setPercent( getPercent() - STEP ),
+		makeLarger = () => setPercent( getPercent() + STEP ),
+		makeUsual = () => setPercent( 100 ),
+		keys = { '-': makeSmaller, '+': makeLarger, '=': makeLarger, 0: makeUsual };
+
+	smaller.addEventListener( 'click', makeSmaller );
+	larger.addEventListener( 'click', makeLarger );
+	reset.addEventListener( 'click', makeUsual );
+	// The keys of a browser's zoom, without Ctrl, while the user menu is open
+	document.addEventListener( 'keydown', ( event ) => {
+		if (
+			Object.prototype.hasOwnProperty.call( keys, event.key ) &&
+			!event.ctrlKey && !event.metaKey && !event.altKey &&
+			boostField.closest( '.dropdown-menu' ).classList.contains( 'show' ) &&
+			!event.target.closest( 'input, textarea, select, [contenteditable]' )
+		) {
+			event.preventDefault();
+			keys[ event.key ]();
 		}
-	}, true );
-	root.addEventListener( 'crosswalk-settings', showBoost );
-	showBoost();
+	} );
+	root.addEventListener( 'crosswalk-settings', showPercent );
+	showPercent();
 }
 
 toggle.forEach( ( link ) => link.addEventListener( 'click', ( event ) => {

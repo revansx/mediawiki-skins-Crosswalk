@@ -240,27 +240,40 @@ class TopBar extends Component {
 	}
 
 	/**
-	 * The size of the menu text in the wiki header.
+	 * The size of the menu text in the wiki header, set like a browser's zoom.
 	 */
 	private function getMenuBoostField(): string {
 		$skin = $this->getSkin();
-		$chosen = $skin->getSettings()->getMenuBoost();
-		$options = '';
+		$percent = 100 + $skin->getSettings()->getMenuBoost();
+		$label = $skin->msg( 'crosswalk-menu-boost' )->text();
+		$buttons = '';
 
-		foreach ( Settings::MENU_BOOSTS as $boost ) {
-			$options .= Html::element(
-				'option',
-				[ 'value' => $boost, 'selected' => $boost === $chosen ],
-				$boost === 0 ?
-					$skin->msg( 'crosswalk-menu-boost-none' )->text() :
-					$skin->msg( 'crosswalk-menu-boost-percent' )->numParams( $boost )->text()
+		foreach ( [
+			'smaller' => "\u{2212}",
+			'reset' => $skin->msg( 'crosswalk-menu-boost-percent' )->numParams( $percent )->text(),
+			'larger' => '+'
+		] as $name => $text ) {
+			// Messages: crosswalk-menu-boost-smaller, crosswalk-menu-boost-reset,
+			// crosswalk-menu-boost-larger
+			$hint = $skin->msg( "crosswalk-menu-boost-$name" )->text();
+			$buttons .= Html::element(
+				'button',
+				[
+					'type' => 'button',
+					'class' => "crosswalk-menu-boost-$name",
+					'title' => $hint,
+					// The percentage is read out as it is.
+					'aria-label' => $name === 'reset' ? null : $hint
+				],
+				$text
 			);
 		}
 
-		return Html::rawElement( 'label', [ 'class' => 'crosswalk-menu-boost' ],
-			Html::element( 'span', [], $skin->msg( 'crosswalk-menu-boost' )->text() ) .
-			// Firefox would otherwise restore an older choice when the page is reloaded.
-			Html::rawElement( 'select', [ 'autocomplete' => 'off' ], $options )
+		return Html::rawElement( 'div',
+			[ 'class' => 'crosswalk-menu-boost', 'role' => 'group', 'aria-label' => $label ],
+			Html::element( 'span', [ 'aria-hidden' => 'true' ], $label ) .
+			Html::rawElement( 'span', [ 'class' => 'crosswalk-stepper' ], $buttons ) .
+			Html::element( 'span', [ 'class' => 'visually-hidden', 'role' => 'status' ] )
 		);
 	}
 

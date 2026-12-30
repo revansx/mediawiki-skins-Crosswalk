@@ -39,7 +39,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkCommentsNote` | none | Note above the comment box |
 | `$wgCrosswalkDefaultStreamNamespaces` | none | Namespaces where the normal stream of CommentStreams also appears |
 
-People who are signed in can enlarge the menu text of the wiki header with "Menu Text Size" in the user menu, by up to 50%. Like "UI Mode", the choice is kept in the browser and applies on all wikis at the same web address.
+People who are signed in can set the size of the menu text in the wiki header with "Menu Text Size" in the user menu, from 40 to 200% in steps of 5. It works like a browser's zoom: the − and + buttons change the size and the percentage between them goes back to 100%. The keys `-`, `+` and `0` do the same while the user menu is open. Like "UI Mode", the choice is kept in the browser and applies on all wikis at the same web address.
 
 ## Menus
 

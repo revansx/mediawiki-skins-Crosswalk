@@ -139,7 +139,11 @@
 				"menu.js",
 				"comments.js"
 			],
+			"dependencies": [
+				"mediawiki.language"
+			],
 			"messages": [
+				"crosswalk-menu-boost-percent",
 				"crosswalk-find-all",
 				"crosswalk-find-at",
 				"crosswalk-find-none",
