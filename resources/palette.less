@@ -236,3 +236,30 @@
 		}
 	}
 }
+
+/*
+ * A background that an editor sets on a table, a row or a cell is nearly always a light one. What is
+ * in it is drawn as in light mode, unless the editor also sets a text color, there or around it. The
+ * background of a table does not reach its caption. The attribute bgcolor has no effect on a
+ * wikitable and its headings, because Chameleon colors those.
+ */
+@crosswalk-own-back: ~':is( [ style*="background" ]:not( [ style*="transparent" ], [ style*="var(" ], [ style*="background:none" ], [ style*="background: none" ], [ style*="background:inherit" ], [ style*="background: inherit" ] ), [ bgcolor ]:not( .wikitable, .wikitable > * > tr > th ) )';
+@crosswalk-own-color: ~'[ color ], [ style^="color" ], [ style*=" color" ], [ style*=";color" ]';
+
+@crosswalk-colored: ~':where( .skin-crosswalk .mw-parser-output :is( table@{crosswalk-own-back} > :not( caption ), :is( tr, td, th )@{crosswalk-own-back} ):not( @{crosswalk-own-color}, :is( @{crosswalk-own-color} ) * ) )';
+
+@{crosswalk-colored} {
+	.crosswalk-light();
+	.crosswalk-codex();
+	.crosswalk-bootstrap();
+	color: var( --crosswalk-text );
+}
+
+/* On small screens MediaWiki makes tables blocks that scroll, and then it does reach the caption. */
+@crosswalk-colored-caption: ~':where( .skin-crosswalk .mw-parser-output table@{crosswalk-own-back} > caption:not( @{crosswalk-own-color}, :is( @{crosswalk-own-color} ) * ) )';
+
+@media ( max-width: 639px ) {
+	@{crosswalk-colored-caption} {
+		.crosswalk-light();
+	}
+}

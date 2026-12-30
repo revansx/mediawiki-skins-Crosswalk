@@ -1,0 +1,160 @@
+/*
+ * The look of the class "wikitable" and of Semantic MediaWiki's tables: no box, quiet headings over
+ * one strong line, thin lines between the rows. Where cells start is in content.less.
+ *
+ * Chameleon's styles for these tables come later than this file, so each selector has one element
+ * more than Chameleon's, and no more than that: styles of templates and of the wiki should win.
+ * ":where" adds nothing. The selectors are in variables because MediaWiki's LESS compiler does not
+ * understand all of them.
+ *
+ * In wikitext nothing marks a row of headings. It is a row without "td".
+ */
+@crosswalk-table: ~'table:is( .wikitable, .smwtable, .smwtable-striped, .smwtable-clean )';
+@crosswalk-heading-row: ~'tr:where( :not( :has( > td ) ) )';
+@crosswalk-no-own-color: ~':where( :not( [ style*="color" ], [ style*="color" ] * ) )';
+@crosswalk-data-row: ~'tr:where( :has( > td ) )';
+@crosswalk-pointed-row: ~':where( @{crosswalk-table} > tbody > @{crosswalk-data-row}:not( [ bgcolor ] ):hover, .dataTable > tbody > tr:hover )';
+
+.crosswalk-table-cell() {
+	border: 0 solid var( --crosswalk-box-line );
+	border-bottom-width: 1px;
+	padding: 0.35em 0.9em 0.35em 0.5em;
+}
+
+.crosswalk-table-line() {
+	border-top: 2px solid var( --crosswalk-edge );
+}
+
+@{crosswalk-table} {
+	border: 0;
+	border-collapse: collapse;
+	background-color: transparent;
+	color: var( --crosswalk-text );
+}
+
+@{crosswalk-table} > caption {
+	padding: 0.5em;
+	color: var( --crosswalk-muted );
+	font-size: 0.875em;
+	font-weight: normal;
+}
+
+@{crosswalk-table} > * > tr > th,
+@{crosswalk-table} > * > tr > td {
+	.crosswalk-table-cell();
+}
+
+/* Chameleon centers and colors these. */
+@{crosswalk-table} > * > tr > th {
+	background-color: transparent;
+	color: inherit;
+	text-align: inherit;
+}
+
+@{crosswalk-table} > * > @{crosswalk-heading-row} > th {
+	font-size: 0.875em;
+}
+
+/* Not where an editor gives the row or the table a color */
+@{crosswalk-table} > * > @{crosswalk-heading-row}@{crosswalk-no-own-color} > th {
+	color: var( --crosswalk-muted );
+}
+
+/* The strong line is on the row below the headings, so that it also goes under a heading that is
+   several rows high. */
+@{crosswalk-table} > * > @{crosswalk-heading-row} + @{crosswalk-data-row} > *,
+@{crosswalk-table} > thead:where( :not( :has( td ) ) ) + tbody > @{crosswalk-data-row}:where( :first-child ) > * {
+	.crosswalk-table-line();
+}
+
+/* Semantic MediaWiki gives the rows of these fixed light colors. */
+table.smwtable-striped.smwtable-striped > tbody > tr,
+table.smwtable-clean.smwtable-clean > tbody > tr {
+	border-top: 0;
+	background-color: transparent;
+}
+
+table.smwtable-clean > * > tr > th,
+table.smwtable-clean > * > tr > td {
+	padding: 0.35em 0.9em 0.35em 0.5em !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* The same tables with a search box and pages, by the library DataTables */
+.skin-crosswalk .dt-container table.dataTable.dataTable.dataTable,
+.skin-crosswalk .dataTables_wrapper table.dataTable.dataTable.dataTable {
+	border: 0;
+	border-collapse: collapse;
+
+	> * > tr > th,
+	> * > tr > td {
+		.crosswalk-table-cell();
+		box-shadow: none;
+		color: var( --crosswalk-text );
+	}
+
+	> thead > tr > th {
+		color: var( --crosswalk-muted );
+		font-size: 0.875em;
+	}
+
+	> thead + tbody > tr:first-child > td {
+		.crosswalk-table-line();
+	}
+
+	> thead > tr > .dt-ordering-asc,
+	> thead > tr > .dt-ordering-desc {
+		color: var( --crosswalk-link );
+	}
+}
+
+@media screen and ( hover: hover ) {
+	@{crosswalk-pointed-row},
+	table.smwtable-striped.smwtable-striped > tbody > tr:hover,
+	table.smwtable-clean.smwtable-clean > tbody > tr:hover {
+		background-color: var( --crosswalk-info-back );
+	}
+}
+
+/* The arrows below then move with a table that scrolls on a small screen. */
+:where( .sortable ) {
+	position: relative;
+}
+
+/*
+ * The arrows of sortable tables. MediaWiki's are pictures in black. The first selector is for the
+ * time before the script has run, and like MediaWiki's.
+ */
+.client-js .skin-crosswalk .sortable:not( .jquery-tablesorter ) > * > tr:first-child > th:not( .unsortable ),
+.client-js .skin-crosswalk .jquery-tablesorter th.headerSort {
+	padding-right: 2em;
+	background-image: none;
+
+	&::after {
+		content: '';
+		position: absolute; /* right after the last word, and never on a line of its own */
+		width: 0.6em;
+		height: 0.8em;
+		margin: 0.35em 0 0 0.5em;
+		background-color: var( --crosswalk-edge );
+		clip-path: polygon( 50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40% );
+	}
+}
+
+.client-js .skin-crosswalk .jquery-tablesorter th.headerSort {
+	&.headerSortUp,
+	&.headerSortDown {
+		color: var( --crosswalk-link );
+
+		&::after {
+			background-color: var( --crosswalk-link );
+		}
+	}
+
+	&.headerSortUp::after {
+		clip-path: polygon( 50% 15%, 100% 80%, 0 80% );
+	}
+
+	&.headerSortDown::after {
+		clip-path: polygon( 50% 85%, 100% 20%, 0 20% );
+	}
+}

@@ -93,6 +93,12 @@ are at the bottom left, and the caption is below the table. Styles and attribute
 on a cell, a row or the whole table. Apart from that, a table without a class has no styles at all. It has
 no space in or between its cells, and its lines are close together.
 
+Tables with the class `wikitable`, and the result tables of Semantic MediaWiki, have quiet headings over one
+strong line, thin lines between the rows, and no box. A row counts as headings if all its cells are written
+with `!`. If an editor gives a table, a row or a cell a background but no text color, its text is dark in every
+mode, because such backgrounds are nearly always light. With a dark background, set a text color too:
+`style="background:#036; color:#fff"`. This works for `style` and `bgcolor`, not for a background from a class.
+
 The class `HideMe` hides any element, for example the diagnostics of a template:
 `<span class="HideMe">…</span>`. The text is still in the source of the page, so it is not for secrets.
 

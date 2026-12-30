@@ -127,6 +127,13 @@ What an editor writes comes first, on a cell, a row or the whole table. For exam
 |}
 </syntaxhighlight>
 
+Tables with the class <code>wikitable</code>, and the result tables of Semantic MediaWiki, have quiet headings over one strong line, thin lines between the rows, and no box. A row counts as headings if all its cells are written with <code>!</code>.
+
+If an editor gives a table, a row or a cell a background but no text color, its text is dark in every mode, because such backgrounds are nearly always light. With a dark background, set a text color too:
+<syntaxhighlight lang="wikitext">
+| style="background:#036; color:#fff" | Text
+</syntaxhighlight>
+
 === Hiding parts of a page ===
 The class <code>HideMe</code> hides any element, for example the diagnostics of a template:
 <syntaxhighlight lang="wikitext">

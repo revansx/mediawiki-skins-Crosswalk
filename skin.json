@@ -138,6 +138,7 @@
 				"panes.less",
 				"comments.less",
 				"content.less",
+				"tables.less",
 				"extensions.less",
 				"print.less"
 			]
