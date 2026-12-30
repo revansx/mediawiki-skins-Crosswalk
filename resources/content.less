@@ -161,16 +161,22 @@
 		caption-side: inherit;
 	}
 
-	/* A table without a class looks as it would without any style sheet: this takes back what
-	   Bootstrap sets. Not with "revert", which also drops attributes such as cellpadding. */
+	/* A table without a class looks as it would without any style sheet, but with no gaps between
+	   the cells: this takes back what Bootstrap sets. Not with "revert", which also drops
+	   attributes such as cellpadding. */
 	table:not( [ class ] ) {
-		border-collapse: separate;
+		border-collapse: collapse;
 
 		> caption {
 			padding: 0;
 			color: inherit;
 			text-align: inherit;
 		}
+	}
+
+	/* Gaps that the editor asks for */
+	table[ cellspacing ]:not( [ class ] ):not( [ cellspacing='0' ] ) {
+		border-collapse: separate;
 	}
 
 	table[ border ]:not( [ class ] ):not( [ border='0' ] ) > * > tr > * {
