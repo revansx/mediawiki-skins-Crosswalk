@@ -7,7 +7,16 @@
  */
 @crosswalk-paper-page: ~'.skin-crosswalk.ns-0.action-view:not( .mw-article-diff ):not( :has( > .flex-fill .ve-init-target-source ) )';
 
+/* Headers of Extension:HeaderFooter, which PageContent.php puts above the title */
+.crosswalk-letterhead {
+	margin-bottom: 16px;
+}
+
 @media screen and ( min-width: 801px ) {
+	.crosswalk-letterhead {
+		padding-top: 24px;
+	}
+
 	@{crosswalk-paper-page} {
 		background: var( --crosswalk-desk );
 

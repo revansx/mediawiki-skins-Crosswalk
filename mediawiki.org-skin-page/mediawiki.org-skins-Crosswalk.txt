@@ -118,6 +118,8 @@ The page is then wide for reading and in VisualEditor. The word itself is not sh
 === Tables ===
 In the main namespace, a page looks like a sheet of paper on a desk, for reading and in VisualEditor. Everything else is flat: other namespaces, special pages, editing wikitext, history, small screens and printouts.
 
+The headers of [[Extension:HeaderFooter]] (<code>MediaWiki:Hf-nsheader-</code> for the whole main namespace, <code>MediaWiki:Hf-header-Page_name</code> for one page) are above the title in the main namespace, like the head of a letter. Elsewhere they stay below the title.
+
 In every table on a page, with or without a class such as <code>wikitable</code>, cells start at the top left, headings are at the bottom left, and the caption is below the table. Apart from that, a table without a class has no styles at all: no borders, no backgrounds and no space in or between its cells. Its lines are close together.
 
 What an editor writes comes first, on a cell, a row or the whole table. For example, this table has its caption on top and one centered row:

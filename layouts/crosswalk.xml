@@ -48,7 +48,7 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 
 		<row>
 			<cell>
-				<component type="MainContent"/>
+				<component type="Skins\Crosswalk\Components\PageContent"/>
 			</cell>
 		</row>
 	</grid>
