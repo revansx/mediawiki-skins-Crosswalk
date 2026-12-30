@@ -75,6 +75,11 @@ the other processes under the same heading.
 Page Comments appear in the namespaces that `$wgCommentStreamsAllowedNamespaces` allows. Comments are
 stored in a stream named `skin-comments`.
 
+If Page Comments is missing on some pages, check that setting. Some setups have `-1`, which allows comments
+only on pages that have `<comment-streams/>` in their text. For all pages of the main namespace, put this after
+the line that sets it to `-1`: `$wgCommentStreamsAllowedNamespaces = [ 0 ];`. Other skins then show comments at the end of
+those pages too.
+
 If a script gets lost on the way, the skin asks for it again.
 If the comments still do not come, the pane says so, names what is missing and offers to try again.
 
