@@ -88,6 +88,10 @@ An editor can give one page in the main namespace the whole width too, by writin
 wikitext. In a template, the word widens every page that uses the template; inside `<noinclude>` it only
 counts for the template's own page. The word itself is never shown.
 
+In every table on a page, with or without a class such as `wikitable`, cells start at the top left, headings
+are at the bottom left, and the caption is below the table. Styles and attributes in the wikitext come first,
+on a cell, a row or the whole table. Apart from that, a table without a class has no styles at all.
+
 View any page with `?useskin=crosswalk`.
 
 For development, `scripts/install-dev.sh` checks the working tree and copies it into a local wiki.

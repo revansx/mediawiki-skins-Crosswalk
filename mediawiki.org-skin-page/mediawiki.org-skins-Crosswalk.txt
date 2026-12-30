@@ -115,6 +115,18 @@ __WIDE__
 </syntaxhighlight>
 The page is then wide for reading and in VisualEditor. The word itself is not shown. In a template, it widens every page that uses the template.
 
+=== Tables ===
+In every table on a page, with or without a class such as <code>wikitable</code>, cells start at the top left, headings are at the bottom left, and the caption is below the table. Apart from that, a table without a class has no styles at all: no borders, backgrounds or padding of the skin's own.
+
+What an editor writes comes first, on a cell, a row or the whole table. For example, this table has its caption on top and one centered row:
+<syntaxhighlight lang="wikitext">
+{| class="wikitable" style="caption-side:top"
+|+ Opening hours
+|- style="text-align:center; vertical-align:middle"
+| Monday || 9 to 5
+|}
+</syntaxhighlight>
+
 === Dark, light and mixed mode ===
 '''UI Mode''' in the user menu, above "Log out", shows the current mode. Each click goes on to the next one:
 

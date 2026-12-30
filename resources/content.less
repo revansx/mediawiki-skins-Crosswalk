@@ -143,3 +143,88 @@
 		.crosswalk-notice( var( --crosswalk-info-back ), var( --crosswalk-accent ) );
 	}
 }
+
+/*
+ * Tables in pages, whatever their class: cells start at the top left, headings at the bottom left,
+ * and the caption is below. What an editor writes on a table, a row or a cell comes first. That is
+ * why most of this is inherited, and why the selectors are weak: styles of templates and of the
+ * wiki, such as ".infobox th", also win.
+ */
+.mw-parser-output {
+	table {
+		caption-side: bottom;
+		text-align: left;
+	}
+
+	/* Chameleon puts it on top. */
+	table > caption:not( [ align='top' ] ) {
+		caption-side: inherit;
+	}
+
+	/* A table without a class looks as it would without any style sheet: this takes back what
+	   Bootstrap sets. Not with "revert", which also drops attributes such as cellpadding. */
+	table:not( [ class ] ) {
+		border-collapse: separate;
+
+		> caption {
+			padding: 0;
+			color: inherit;
+			text-align: inherit;
+		}
+	}
+
+	table[ border ]:not( [ class ] ):not( [ border='0' ] ) > * > tr > * {
+		border: 1px inset;
+	}
+
+	/* Rows and cells inherit this from here. */
+	thead,
+	tbody,
+	tfoot {
+		vertical-align: top;
+	}
+
+	th {
+		text-align: inherit;
+		vertical-align: bottom;
+	}
+
+	/* MediaWiki centers these. */
+	table.wikitable > * > tr > th {
+		text-align: inherit;
+	}
+
+	tr[ valign ] > th,
+	tr[ style*='vertical-align' ] > th {
+		vertical-align: inherit;
+	}
+
+	/* Any style sheet outranks these attributes, so the ones on headings are repeated here. */
+	tr > th[ valign='top' ] {
+		vertical-align: top;
+	}
+
+	tr > th[ valign='middle' ] {
+		vertical-align: middle;
+	}
+
+	tr > th[ valign='bottom' ] {
+		vertical-align: bottom;
+	}
+
+	tr > th[ valign='baseline' ] {
+		vertical-align: baseline;
+	}
+
+	table > * > tr > th[ align='left' ] {
+		text-align: left;
+	}
+
+	table > * > tr > th[ align='center' ] {
+		text-align: center;
+	}
+
+	table > * > tr > th[ align='right' ] {
+		text-align: right;
+	}
+}
