@@ -139,6 +139,7 @@
 				"comments.less",
 				"content.less",
 				"tables.less",
+				"paper.less",
 				"extensions.less",
 				"print.less"
 			]

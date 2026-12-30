@@ -1,0 +1,33 @@
+/*
+ * Pages of the main namespace look like a sheet of paper on a desk, for reading and in VisualEditor:
+ * where content.less limits the width, and pages with the word __WIDE__. Everything else is a tool
+ * and stays flat. So do small screens, where the margins would take too much room, and print.
+ *
+ * The selector is in a variable because MediaWiki's LESS compiler does not understand it.
+ */
+@crosswalk-paper-page: ~'.skin-crosswalk.ns-0.action-view:not( .mw-article-diff ):not( :has( > .flex-fill .ve-init-target-source ) )';
+
+@media screen and ( min-width: 801px ) {
+	@{crosswalk-paper-page} {
+		background: var( --crosswalk-desk );
+
+		> .flex-fill.container {
+			/* The boxes on it, and MediaWiki's and Bootstrap's variables for them */
+			--crosswalk-page: var( --crosswalk-paper );
+			--crosswalk-panel: var( --crosswalk-paper-panel );
+			--background-color-neutral-subtle: var( --crosswalk-panel );
+			--background-color-interactive-subtle: var( --crosswalk-panel );
+			--background-color-disabled-subtle: var( --crosswalk-panel );
+			--background-color-notice-subtle: var( --crosswalk-panel );
+			--bs-body-bg: var( --crosswalk-page );
+			--bs-tertiary-bg: var( --crosswalk-panel );
+			width: ~'calc( 100% - 40px )';
+			/* A short page is still a whole sheet, with its lower edge in the window. */
+			min-height: ~'calc( 100vh - var( --crosswalk-header-height ) - 40px )';
+			margin-top: 20px;
+			border: 1px solid var( --crosswalk-paper-edge );
+			background: var( --crosswalk-paper );
+			box-shadow: var( --crosswalk-paper-shadow );
+		}
+	}
+}
