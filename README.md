@@ -35,6 +35,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
 | `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
+| `$wgCrosswalkPageTalk` | `true` | Show the switch between a page and its talk page in the wiki header |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
 | `$wgCrosswalkCommentsNamespaces` | content namespaces | Namespaces with Page Comments when `$wgCommentStreamsAllowedNamespaces` is `-1`. `[]` leaves them to pages with `<comment-streams/>` |

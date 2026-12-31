@@ -17,6 +17,8 @@ class Icon {
 	private const PATHS = [
 		'menu' => 'M3 6h18M3 12h18M3 18h18',
 		'comments' => 'M4 5h16v11H11l-5 4v-4H4z',
+		// Two speech bubbles, unlike the single one of Page Comments
+		'talk' => 'M3 4h12v8.5H8.5l-3 3v-3H3zM18 8.5h3V17h-2.5v3l-3-3H10v-1.5',
 		'sliders' => 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
 		'sun' => 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8' .
 			'M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',

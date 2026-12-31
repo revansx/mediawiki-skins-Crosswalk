@@ -61,11 +61,15 @@ class Navigation {
 		private readonly InterwikiLookup $interwikiLookup,
 		private readonly NamespaceInfo $namespaceInfo
 	) {
+		// A talk page belongs to the process of its page.
 		$title = $context->getTitle();
+		$titles = $title && $title->isTalkPage() ? [ $title->getSubjectPage(), $title ] : [ $title ];
 
 		// The class of a page must not be shown to someone who cannot read the page.
-		if ( $title && $title->canExist() && $context->getAuthority()->definitelyCan( 'read', $title ) ) {
-			$this->categories = MenuPages::getCategories( $title );
+		foreach ( $titles as $one ) {
+			if ( $one && $one->canExist() && $context->getAuthority()->definitelyCan( 'read', $one ) ) {
+				$this->categories = array_merge( $this->categories, MenuPages::getCategories( $one ) );
+			}
 		}
 
 		foreach ( self::PAGES as $mode => $name ) {
@@ -366,6 +370,7 @@ class Navigation {
 
 	private function findCurrentProcess(): ?Process {
 		$title = $this->context->getTitle();
+		$title = $title && $title->isTalkPage() ? $title->getSubjectPage() : $title;
 
 		foreach ( $this->processes as $process ) {
 			if ( ( $title && $title->equals( $process->page ) ) ||

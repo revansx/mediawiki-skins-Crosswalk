@@ -48,6 +48,50 @@
 			}
 		}
 
+		/* Page and talk page: a small version of the slider in the top bar. It is on the side of the
+		   page that is open. */
+		.crosswalk-page-talk {
+			display: grid;
+			flex: none;
+			grid-template-columns: 1fr 1fr;
+			align-self: center;
+			width: max-content;
+			margin-right: 10px;
+			padding: 2px;
+			border: 1px solid var( --crosswalk-edge );
+			border-radius: 17px;
+			background: var( --crosswalk-search );
+
+			a {
+				display: grid;
+				place-items: center;
+				width: 36px;
+				height: 26px;
+				border-radius: 13px;
+				color: var( --crosswalk-muted );
+
+				&:hover {
+					color: var( --crosswalk-text );
+				}
+			}
+
+			.crosswalk-icon {
+				width: 18px;
+				height: 18px;
+			}
+
+			.crosswalk-new:not( :hover ) {
+				color: var( --crosswalk-edge );
+			}
+
+			[ aria-current ],
+			[ aria-current ]:hover {
+				background: var( --crosswalk-accent );
+				box-shadow: 0 1px 4px var( --crosswalk-shadow );
+				color: var( --crosswalk-on-accent );
+			}
+		}
+
 		.navbar-toggler {
 			border-color: var( --crosswalk-rule );
 			color: var( --crosswalk-muted );
@@ -202,6 +246,13 @@
 	}
 }
 
+/* In the folded menu, between the search field and the page tools */
+@media ( max-width: 1104.98px ) {
+	.skin-crosswalk #mw-navigation .crosswalk-page-talk {
+		margin: 12px auto 6px;
+	}
+}
+
 @media ( max-width: 800px ) {
 	.skin-crosswalk #mw-navigation {
 		position: sticky;
@@ -261,6 +312,24 @@
 			max-width: var( --crosswalk-comments-width );
 			/* Ends in line with the button above it */
 			padding-right: 0;
+		}
+	}
+}
+
+/* Many menus in a window of medium width: the switch and the search box take less room. */
+@media ( min-width: 1105px ) and ( max-width: 1399.98px ) {
+	.skin-crosswalk #mw-navigation {
+		.crosswalk-page-talk {
+			margin-right: 4px;
+
+			a {
+				width: 30px;
+			}
+		}
+
+		.p-search {
+			flex-basis: 92px;
+			min-width: 92px;
 		}
 	}
 }

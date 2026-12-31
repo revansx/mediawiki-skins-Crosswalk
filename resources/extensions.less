@@ -242,6 +242,19 @@
 		}
 	}
 
+	/* Talk pages with StructuredDiscussions: black icons, and gray for a white page */
+	.flow-component {
+		.mw-ui-icon-speechBubbles::before,
+		.mw-ui-icon-close::before {
+			filter: var( --crosswalk-icon-filter );
+		}
+
+		.flow-no-more,
+		.flow-undo {
+			color: var( --crosswalk-muted );
+		}
+	}
+
 	/* Notifications open above the header. */
 	> .mw-echo-ui-overlay {
 		position: absolute !important; /* stylelint-disable-line declaration-no-important */
