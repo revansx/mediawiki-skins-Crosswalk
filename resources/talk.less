@@ -543,3 +543,26 @@
 		font-size: 14px;
 	}
 }
+
+/* Each topic with its replies is a sheet of paper on a desk, like the pages in paper.less. */
+@crosswalk-desk-page: ~'.skin-crosswalk:has( .flow-board .flow-topics, .flow-topic-page .flow-topic )';
+
+@media screen and ( min-width: 801px ) {
+	@{crosswalk-desk-page} {
+		background: var( --crosswalk-desk );
+
+		.flow-ui-navigationWidget-affixed {
+			background: var( --crosswalk-desk );
+		}
+
+		.flow-topic {
+			--crosswalk-page: var( --crosswalk-paper );
+			--crosswalk-panel: var( --crosswalk-paper-panel );
+			margin: 0 0 24px;
+			padding: 24px 28px 28px;
+			border: 1px solid var( --crosswalk-paper-edge );
+			background: var( --crosswalk-paper );
+			box-shadow: var( --crosswalk-paper-shadow );
+		}
+	}
+}
