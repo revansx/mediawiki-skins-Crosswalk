@@ -66,7 +66,22 @@ File:Crosswalk skin mixed mode.png|Mixed mode
 File:Crosswalk skin phone.png|On a phone
 </gallery>
 
-The pictures on this page show an invented group of museums. "Sites" are its wikis: City, Harbor, Rail and Science. "Processes" are the kinds of pages that each of them has: Exhibits, Schedules, Work Orders and so on.
+The pictures and examples on this page show an invented company, the Acme Corporation. It works in two regions, North America and Europe. North America has three offices, and each office has its own wikis:
+
+{| class="wikitable"
+! Office !! Wikis
+|-
+! Sales
+| New Clients, Existing Clients
+|-
+! Research
+| Anvils, Rockets, Electronics
+|-
+! Products
+| Anvils, Rockets, Electronics
+|}
+
+These wikis are the "sites". "Processes" are the kinds of pages that each of them has: Projects, Schedules, Test Reports and so on. Most pictures show the Rockets wiki of the Research office.
 
 == Finding your way ==
 === By site or by process ===
@@ -83,7 +98,7 @@ The '''Browse By''' switch in the top bar, '''Site''' or '''Process''', sets wha
 |}
 
 <gallery mode="packed" heights="260">
-File:Crosswalk skin site list.png|Site: the drop-down lists the sites
+File:Crosswalk skin site list.png|Site: the drop-down lists the sites of the office
 File:Crosswalk skin tool list.png|Process: the drop-down lists the processes
 </gallery>
 
@@ -93,6 +108,8 @@ The small slider in the wiki header, left of the wiki's own menus, switches betw
 The page tools button (three lines, beside the search bar) has everything else that can be done with a page: edit, history, move, watch and so on.
 
 Talk pages with [[Extension:Flow|Flow]] (StructuredDiscussions) look like Page Comments, with larger text and more room: initials, name and date above each comment, and replies indented below it. Each topic with its replies is a sheet of paper of its own, except on small screens. The description of the board is in a pane at the right, ''About This Board'', which works like Page Comments and shares its width and buttons.
+
+[[File:Crosswalk skin talk page.png|thumb|none|600px|A talk page with Flow: each topic is a sheet of paper]]
 
 === The flyout panes ===
 Each pane is a thin bar at the edge of the window until it is needed. The number on a bar is the number of unread notifications, or of comments on the page.
@@ -106,16 +123,16 @@ Each pane is a thin bar at the edge of the window until it is needed. The number
 The icon of a button is blue while it is on. The skin remembers these choices in a cookie. On small screens a pane opens over the page and cannot be pinned.
 
 <gallery mode="packed" heights="260">
-File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site chosen: the processes of the City Museum
-File:Crosswalk skin Page Menu for a tool.png|The Page Menu with Process chosen: Exhibits at every site
+File:Crosswalk skin Page Menu for a site.png|The Page Menu with Site chosen: the processes of Rocket Research
+File:Crosswalk skin Page Menu for a tool.png|The Page Menu with Process chosen: Test Reports at every site of the office
 File:Crosswalk skin Page Menu with Make room.png|Pinned open, with Make room
 File:Crosswalk skin Page Comments.png|Page Comments
-File:Crosswalk skin both panes pinned.png|Both panes pinned open, in light mode
+File:Crosswalk skin both panes pinned.png|Both panes pinned open
 File:Crosswalk skin phone with Page Menu.png|The Page Menu on a phone
 </gallery>
 
 === Find in menu ===
-Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a process there: <kbd>harbor sch</kbd> finds Schedules on the Harbor wiki.
+Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a process there: <kbd>anvils sch</kbd> finds Schedules on the Anvils wiki.
 
 [[File:Crosswalk skin Find in menu.png|thumb|none|600px|Finding a process at another site]]
 
@@ -194,7 +211,7 @@ What it shows depends on the '''Browse By''' switch at the top of the page:
 {| class="wikitable"
 ! You want !! Set Browse By to !! The Page Menu shows
 |-
-| Different things at one site: "What is going on at Harbor?" || '''Site''' || Everything at the site you are on
+| Different things at one site: "What is going on at Rockets?" || '''Site''' || Everything at the site you are on
 |-
 | One kind of thing at different sites: "What do the schedules of all our sites look like?" || '''Process''' || The process you are looking at, at every site
 |}
@@ -202,10 +219,10 @@ What it shows depends on the '''Browse By''' switch at the top of the page:
 Changing the switch never takes you away from the page. It only changes the Page Menu and the drop-down beside the switch.
 
 '''Some examples'''
-* ''Working at one site.'' Choose '''Site'''. Schedules, work orders and everything else at that site are in the Page Menu.
+* ''Working at one site.'' Choose '''Site'''. Schedules, test reports and everything else at that site are in the Page Menu.
 * ''Comparing sites.'' Open the Schedules page of any site and choose '''Process'''. The Page Menu now lists every site, and each link opens the schedules there.
 * ''Moving to another site.'' Choose '''Site''' and pick the other site in the drop-down. You arrive at the same process there, unless the wiki has another landing page for that site.
-* ''You know the name.'' Press <kbd>/</kbd> and type part of it, with a site if you like: <kbd>harbor sch</kbd>.
+* ''You know the name.'' Press <kbd>/</kbd> and type part of it, with a site if you like: <kbd>anvils sch</kbd>.
 
 '''Making it yours'''
 * The pushpin keeps the menu open, and the button beside it moves the page over so that nothing is covered.
@@ -294,7 +311,7 @@ Menus are wiki pages, written like [[Manual:Interface/Sidebar|MediaWiki:Sidebar]
 |-
 | 2 || A user's own menu || <code>User:Sam Rivera/Sidebar</code>, with the name of the user
 |-
-| 3 || Menu for pages in a category || <code>MediaWiki:Sidebar/Category:Exhibit</code>, with the name of the category
+| 3 || Menu for pages in a category || <code>MediaWiki:Sidebar/Category:Test report</code>, with the name of the category
 |-
 | 4 || Main menu || <code>MediaWiki:Sidebar-site-options</code> for a site, or <code>MediaWiki:Sidebar-process-options</code> for a process
 |-
@@ -314,19 +331,23 @@ This page lists the processes of a site:
 * GROUP-SIDEBAR
 * USER-SIDEBAR
 * CATEGORY-SIDEBAR
-* Exhibits & Collections
-** Exhibits|Exhibits|Exhibit
-** Collections|Collections|Collection
-* Work & Planning
+* Plan
+** Projects|Projects|Project
 ** Schedules|Schedules|Schedule
-** Work Orders|Work Orders|Work order
+** Meetings|Meetings|Meeting
+* Work
+** Procedures|Procedures|Procedure
+** Test Reports|Test Reports|Test report
+** Safety|Safety|Safety notice
+* People
+** Contacts|Contacts|Person
+** Training|Training|Training course
 * Help
 ** Help:Contents|Using this wiki
-** shared:Style guide|Style guide
 ** https://www.mediawiki.org/wiki/Help:Editing|Editing help
 </syntaxhighlight>
 
-A process has three parts: its page, its label, and the category of its pages. The category tells the skin which process a page belongs to. In the pictures, the page "Tides and Currents" is in <code>Category:Exhibit</code>, so the skin shows Exhibits as the current process.
+A process has three parts: its page, its label, and the category of its pages. The category tells the skin which process a page belongs to. In the pictures, the page "Static Fire Test 7" is in <code>Category:Test report</code>, so the skin shows Test Reports as the current process.
 
 A link can also lead to a page on one other wiki, or to a web address. List headings such as "Help", whose links are not processes, in <code>$wgCrosswalkNonProcessHeadings</code>.
 
@@ -339,39 +360,51 @@ This page lists the sites:
 * GROUP-SIDEBAR
 * USER-SIDEBAR
 * CATEGORY-SIDEBAR
-* Museums
-** city:wikiPageName|City
-** harbor:wikiPageName|Harbor
-** rail:wikiPageName|Rail
-** science:wikiPageName|Science
-* Group wikis
-** archive:wikiPageName|Archive
-** shared:wikiPageName|Shared
+* Sales
+** sales-new:wikiPageName|New
+** sales-existing:wikiPageName|Existing
+* Research
+** research-anvils:wikiPageName|Anvils
+** research-rockets:wikiPageName|Rockets
+** research-electronics:wikiPageName|Electronics
+* Products
+** products-anvils:wikiPageName|Anvils
+** products-rockets:wikiPageName|Rockets
+** products-electronics:wikiPageName|Electronics
 * RELATED-PROCESSES
 </syntaxhighlight>
 
-Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current process there. <code>RELATED-PROCESSES</code> lists the other processes under the same heading.
+Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current process there. Two sites can have the same label, as Anvils has here, since readers see only the sites of their own [[#Corporation, region and office|office]]. <code>RELATED-PROCESSES</code> lists the other processes under the same heading.
 
 === MediaWiki:Sidebar ===
 This page fills the menus in the second row, as in other skins. A long menu is easier to read in sections, which stand side by side in up to three columns, each below its heading:
 
 <syntaxhighlight lang="text">
-* Library
-** Main Page|Welcome
+* Company
+** https://acme.example/|Acme
+** https://acme.example/news|News
+** https://acme.example/directory|Directory
+** https://na.acme.example/|N. America
+** https://na.acme.example/holidays|Holidays
+** https://na.acme.example/travel|Travel
+** https://na.acme.example/research-anvils/|Research
+** https://na.acme.example/labs|Lab bookings
+** https://na.acme.example/tools|Tool loans
+* Reports
+** Special:NewPages|New pages
 ** Special:RecentChanges|Changes
-*** Special:NewPages|New pages
+*** Special:RecentChangesLinked|To linked pages
 *** Special:Log|All logs
-** Forms
-*** Loan form|Loans
-*** Visit form|Visits
-** https://north.example.org/|North
-** Northern news|News
-** Northern events|Events
+** Upkeep
+*** Special:WantedPages|Wanted pages
+*** Special:LonelyPages|Lonely pages
 </syntaxhighlight>
 
 A section starts in one of two ways:
-* A line with two asterisks is a heading if lines with three follow it. It can be a link, like "Changes", or only a word, like "Forms".
-* A link with the short or long name of a [[#Corporation, region and office|corporation, region or office]] is the heading of the links after it, up to the next section. If no link follows, it stays an ordinary link.
+* A line with two asterisks is a heading if lines with three follow it. It can be a link, like "Changes", or only a word, like "Upkeep".
+* A link with the short or long name of a [[#Corporation, region and office|corporation, region or office]] is the heading of the links after it, up to the next section, like "Acme", "N. America" and "Research". If no link follows, it stays an ordinary link.
+
+[[File:Crosswalk skin menu with sections.png|thumb|none|600px|The "Company" menu of this example]]
 
 Links outside of any section are at the top of the menu, and a menu without sections is a plain list. Headings can have icons, from <code>$wgCrosswalkMenuIcons</code>. Other skins show the same links in one list, without the headings that are only words. Menus that [[Extension:DynamicSidebar]] adds have only the second kind of section.
 
@@ -379,18 +412,24 @@ Links outside of any section are at the top of the menu, and a menu without sect
 Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
 
 <syntaxhighlight lang="php">
-$wgCrosswalkName = 'Example Museums';
-$wgCrosswalkThisSite = 'city';
+$wgCrosswalkName = 'Acme Wikis';
+$wgCrosswalkThisSite = 'research-rockets';
 $wgCrosswalkSites = [
-	'city' => [ 'City', 'City Museum' ],
-	'harbor' => [ 'Harbor', 'Harbor Museum' ],
-	'rail' => [ 'Rail', 'Rail Museum' ],
-	'science' => [ 'Science', 'Science Center' ],
+	// prefix => [ short name, long name, landing page, office, policy ]
+	'sales-new' => [ 'New', 'New Clients', null, 'sales', 'internal' ],
+	'sales-existing' => [ 'Existing', 'Existing Clients', null, 'sales', 'internal' ],
+	'research-anvils' => [ 'Anvils', 'Anvil Research', null, 'research', 'secret' ],
+	'research-rockets' => [ 'Rockets', 'Rocket Research', null, 'research', 'secret' ],
+	'research-electronics' => [ 'Electronics', 'Electronics Research', null, 'research', 'secret' ],
+	'products-anvils' => [ 'Anvils', 'Anvil Products', null, 'products', 'public' ],
+	'products-rockets' => [ 'Rockets', 'Rocket Products', null, 'products', 'public' ],
+	'products-electronics' => [ 'Electronics', 'Electronics Products', null, 'products', 'public' ],
 ];
 $wgCrosswalkNonProcessHeadings = [ 'Help' ];
 $wgCrosswalkMenuIcons = [
-	'Exhibits & Collections' => 'map',
-	'Work & Planning' => 'calendar',
+	'Plan' => 'calendar',
+	'Work' => 'wrench',
+	'People' => 'people',
 ];
 </syntaxhighlight>
 
@@ -398,8 +437,8 @@ $wgCrosswalkMenuIcons = [
 <code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has up to six parts:
 
 <syntaxhighlight lang="php">
-'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page', 'coast', 'internal' ],
-// prefix      short name  long name     landing page  office   policy
+// prefix             short name  long name          landing page  office      policy
+'research-rockets' => [ 'Rockets', 'Rocket Research', null,         'research', 'secret' ],
 </syntaxhighlight>
 
 {| class="wikitable"
@@ -410,7 +449,7 @@ $wgCrosswalkMenuIcons = [
 | A site whose prefix is not in the interwiki table is left out, without a message.
 |-
 ! Short name
-| Shows in the top bar, in bold in the drop-down of sites, and in front of the current process, as in "Harbor : Schedules". It is also the word for the site in Find in menu, as in <kbd>harbor sch</kbd>, so one short word is best.
+| Shows in the top bar, in bold in the drop-down of sites, and in front of the current process, as in "Rockets : Schedules". It is also the word for the site in Find in menu, as in <kbd>anvils sch</kbd>, so one short word is best.
 | The wiki's own name (<code>$wgSitename</code>) for the wiki you are on, the prefix for others
 |-
 ! Long name
@@ -424,7 +463,7 @@ $wgCrosswalkMenuIcons = [
 | The page of the current process there, or the main page if there is no current process. Write <code>null</code> to leave it out before an office.
 |-
 ! Office
-| Says which office the site belongs to, by its ID in <code>$wgCrosswalkOffices</code>. Only the sites of the current office are listed. A site can be in several: <code>[ 'coast', 'inland' ]</code>. On that site itself, the first is the current office. See [[#Corporation, region and office|below]].
+| Says which office the site belongs to, by its ID in <code>$wgCrosswalkOffices</code>. Only the sites of the current office are listed. A site can be in several: <code>[ 'research', 'products' ]</code>. On that site itself, the first is the current office. See [[#Corporation, region and office|below]].
 | The site is listed for every office.
 |-
 ! Policy
@@ -432,7 +471,7 @@ $wgCrosswalkMenuIcons = [
 | The stripe shows <code>$wgCrosswalkMarking</code>.
 |}
 
-An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
+An entry can also be just a long name: <code>'research-rockets' => 'Rocket Research'</code>.
 
 '''Which sites are listed''' depends on <code>MediaWiki:Sidebar-process-options</code>:
 * ''If that page lists sites,'' it decides which sites the drop-down has, their order and their headings. Its labels replace the short names, so <code>$wgCrosswalkSites</code> only adds the long names and the landing pages. A site that is only in <code>$wgCrosswalkSites</code> is not shown.
@@ -440,31 +479,36 @@ An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
 
 The wiki you are on is always in the drop-down, at the top if nothing lists it.
 
-'''Where links lead.''' The landing page belongs to the wiki that readers go to, whichever wiki they come from. Links to a process always open the process: those in the Page Menu when Browse By is set to Process, and results such as <kbd>harbor sch</kbd> in Find in menu.
+'''Where links lead.''' The landing page belongs to the wiki that readers go to, whichever wiki they come from. Links to a process always open the process: those in the Page Menu when Browse By is set to Process, and results such as <kbd>anvils sch</kbd> in Find in menu.
 
-The skin cannot tell whether a page exists on another wiki. With <code><nowiki>''</nowiki></code>, a reader can arrive at a page that is not there. The top bar then still says which process the reader came from, as in "Harbor : Schedules", with a link to it, as long as that wiki has the same process in its menu.
+The skin cannot tell whether a page exists on another wiki. With <code><nowiki>''</nowiki></code>, a reader can arrive at a page that is not there. The top bar then still says which process the reader came from, as in "Rockets : Schedules", with a link to it, as long as that wiki has the same process in its menu.
 
 ==== Corporation, region and office ====
-A large organization can have several families of wikis, also on different servers. Three drop-downs at the start of the wiki header lead from one to another, as in "Museums \ North \ Coast". Each has a setting of its own and shows only if that is set:
+A large organization can have several families of wikis, also on different servers. Three drop-downs at the start of the wiki header lead from one to another, as in "Acme \ N. America \ Research". Each has a setting of its own and shows only if that is set:
 
 <syntaxhighlight lang="php">
-$wgCrosswalkCorporations = [ 'mus' => [ 'Museums', 'Example Museums', 'https://example.org/' ] ];
-$wgCrosswalkThisCorporation = 'mus';
-$wgCrosswalkRegions = [
-	'north' => [ 'North', 'Northern Region', 'https://north.example.org/' ],
-	'south' => [ 'South', 'Southern Region', 'https://south.example.org/' ],
+$wgCrosswalkCorporations = [
+	'acme' => [ 'Acme', 'Acme Corporation', 'https://acme.example/' ],
 ];
-$wgCrosswalkThisRegion = 'north';
+$wgCrosswalkThisCorporation = 'acme';
+$wgCrosswalkRegions = [
+	'na' => [ 'N. America', 'North America', 'https://na.acme.example/' ],
+	'eu' => [ 'Europe', 'Europe', 'https://eu.acme.example/' ],
+];
+$wgCrosswalkThisRegion = 'na';
 $wgCrosswalkOffices = [
-	'coast' => [ 'Coast', 'Coast Office', 'https://north.example.org/harbor/' ],
-	'inland' => [ 'Inland', 'Inland Office', 'https://north.example.org/city/' ],
+	'sales' => [ 'Sales', 'Sales Office', 'https://na.acme.example/sales-new/' ],
+	'research' => [ 'Research', 'Research Office', 'https://na.acme.example/research-anvils/' ],
+	'products' => [ 'Products', 'Products Office', 'https://na.acme.example/products-anvils/' ],
 ];
 </syntaxhighlight>
+
+[[File:Crosswalk skin office list.png|thumb|none|600px|The offices of the region. The current one follows from the site]]
 
 * The three parts are the short name, the long name, and the web address or page that opens. An entry without an address is left out, unless this wiki belongs to it.
 * The current office is the one in this wiki's entry in <code>$wgCrosswalkSites</code>, so it has no setting of its own. A wiki without an office lists the sites of all of them.
 * A level with a single entry is a plain link, since there is nothing to choose.
-* A server needs only its own offices: whoever chooses another region arrives on that region's server, which has its own list.
+* A server needs only its own offices: whoever chooses another region arrives on that region's server, which has its own list. Here, Europe has its own server, so none of its offices are in these settings.
 * If your organization uses other words, such as Agency or Center, change <code>MediaWiki:Crosswalk-corporation</code>, <code>MediaWiki:Crosswalk-region</code> and <code>MediaWiki:Crosswalk-office</code>.
 
 ==== Content use policies ====
@@ -473,10 +517,13 @@ The stripe at the top of every page says how the content of the wiki may be used
 <syntaxhighlight lang="php">
 $wgCrosswalkPolicies = [
 	// ID          text                 text color  background color  link
-	'internal' => [ 'INTERNAL USE ONLY', '#ffffff',  '#7a1f1f',        'https://example.org/content-use' ],
-	'public' =>   [ 'PUBLIC',            '#ffffff',  '#3f7a47' ],
+	'internal' => [ 'INTERNAL USE ONLY', '#ffffff',  '#1f5fa8',        'https://acme.example/policy/internal' ],
+	'secret' =>   [ 'TRADE SECRET',      '#ffffff',  '#8b1e1e',        'https://acme.example/policy/trade-secret' ],
+	'public' =>   [ 'PUBLIC',            '#ffffff',  '#3f7a47',        'https://acme.example/policy/public' ],
 ];
 </syntaxhighlight>
+
+[[File:Crosswalk skin policies.png|thumb|none|600px|A wiki of each office: Sales, Research and Products]]
 
 * The colors are the same in dark, light and mixed mode, and on paper. Choose two that are easy to tell apart. Without them the stripe is white on gray.
 * The link is a web address or a page of the wiki that explains the policy. The text of the stripe leads there. Without it, the stripe is only text.

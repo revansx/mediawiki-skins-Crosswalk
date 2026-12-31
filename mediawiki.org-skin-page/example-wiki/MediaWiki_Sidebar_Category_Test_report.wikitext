@@ -1,0 +1,3 @@
+* This test report
+** :Category:Test report|All test reports
+** Special:RecentChangesLinked/Category:Test report|Recent changes to test reports

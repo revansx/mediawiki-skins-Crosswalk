@@ -1,0 +1,34 @@
+'''Static Fire Test 7''' ran the new R-40 rocket motor at full power for 60 seconds, bolted to the test stand. The motor kept its thrust above the target for the whole test.
+
+{| class="wikitable"
+! Date
+| 14 October 2026
+|-
+! Place
+| Test stand 2, Desert Range
+|-
+! Test lead
+| Priya Nair
+|-
+! Result
+| Passed
+|}
+
+== Thrust ==
+<inpageplot type="line" smooth title="Thrust during the test" ylabel="Thrust" unit="kN">
+Second,Measured,Target
+0,0,0
+10,38,35
+20,42,40
+30,43,40
+40,42,40
+50,41,40
+60,12,0
+</inpageplot>
+
+== Findings ==
+* '''Nozzle.''' No cracks. The wear is half of what it was in test 6.
+* '''Igniter.''' Lit at the first try, after 0.4 seconds.
+* '''Mounting bolts.''' Two of twelve were loose afterwards. See [[Procedures]] for the new torque.
+
+[[Category:Test report]]

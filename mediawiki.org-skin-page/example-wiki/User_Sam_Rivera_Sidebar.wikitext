@@ -1,4 +1,4 @@
 * My links
 ** Special:Watchlist|My watchlist
 ** Special:MyContributions|My contributions
-** Tides and Currents|Tides and Currents
+** Static Fire Test 7|Static Fire Test 7

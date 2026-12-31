@@ -6,7 +6,7 @@ const BASE = process.env.CW_WIKI_URL,
 	OUT = process.argv[ 2 ],
 	ONLY = process.argv.slice( 3 ),
 	HEADERS = JSON.parse( process.env.CW_HEADERS || '{}' ),
-	PAGE = 'Tides_and_Currents';
+	PAGE = 'Static_Fire_Test_7';
 
 if ( !BASE || !OUT ) {
 	console.error( 'Usage: CW_WIKI_URL=https://wiki.example/w node make-images.mjs <folder> [image …]' );
@@ -24,7 +24,7 @@ const open = async ( page, name ) => {
 const showMenu = async ( page ) => {
 	await open( page, 'menu' );
 	await page.evaluate( () => document.querySelectorAll( '.crosswalk-pane-menu details' ).forEach( ( details ) => {
-		if ( /^(Administrators|My links|This exhibit)/.test( details.textContent.trim() ) ) {
+		if ( /^(Administrators|My links|This test report)/.test( details.textContent.trim() ) ) {
 			details.open = false;
 		}
 	} ) );
@@ -52,48 +52,72 @@ const mark = ( page, marks ) => page.evaluate( ( list ) => {
 }, marks );
 
 const IMAGES = {
-	'dark mode': {},
+	'dark mode': { cookie: 'mode=dark' },
 	'light mode': { cookie: 'mode=light' },
-	'mixed mode': { cookie: 'mode=mixed' },
+	'mixed mode': {},
 	'UI Mode': {
-		cookie: 'mode=mixed',
 		act: async ( page ) => {
 			await page.locator( '.crosswalk-person-button' ).click();
 			await page.locator( '.crosswalk-mode' ).hover();
 		}
 	},
-	'Page Menu for a site': { act: showMenu },
-	'Page Menu for a tool': { cookie: 'by=process', act: showMenu },
+	'Page Menu for a site': { height: 1000, act: showMenu },
+	'Page Menu for a tool': { height: 1000, cookie: 'mode=mixed&by=process', act: showMenu },
 	'menu pages': {
 		height: 1060,
 		act: async ( page ) => {
 			await open( page, 'menu' );
-			await expand( page, 'Exhibits' );
-			await mark( page, [
+						await mark( page, [
 				[ `${ pane( 'menu' ) } summary`, 0, 'Administrators' ],
 				[ `${ pane( 'menu' ) } summary`, 0, 'My links' ],
-				[ `${ pane( 'menu' ) } summary`, 0, 'This exhibit' ],
+				[ `${ pane( 'menu' ) } summary`, 0, 'This test report' ],
 				[ '.crosswalk-menu-of', 0, '' ],
 				[ '.crosswalk-toggle', 0, '', 'below' ],
 				[ '.crosswalk-choose', 0, '', 'below' ],
-				[ '#mw-navigation .nav-item', 1, '', 'below' ]
+				[ '.crosswalk-menus > .nav-item', 1, '', 'below' ]
 			] );
 		}
 	},
-	'Page Menu with Make room': { cookie: 'menu=1,1,400' },
+	'Page Menu with Make room': { cookie: 'mode=mixed&menu=1,1,400' },
 	'site list': { act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
-	'tool list': { cookie: 'by=process', act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
+	'tool list': { cookie: 'mode=mixed&by=process', act: ( page ) => page.locator( '.crosswalk-choose:visible button' ).click() },
 	'Find in menu': {
 		act: async ( page ) => {
 			await page.keyboard.press( '/' );
-			await page.keyboard.type( 'harbor sch' );
+			await page.keyboard.type( 'anvils sch' );
 			await page.waitForTimeout( 300 );
 		}
 	},
 	'Page Comments': { act: ( page ) => open( page, 'comments' ) },
-	'both panes pinned': { width: 1600, cookie: 'mode=light&menu=1,1,360&comments=1,1,400' },
+	'both panes pinned': { width: 1600, cookie: 'mode=mixed&menu=1,1,360&comments=1,1,400' },
+	'office list': { height: 420, act: ( page ) => page.locator( '.crosswalk-place-office > .nav-link' ).click() },
+	'menu with sections': {
+		height: 520,
+		act: ( page ) => page.locator( '.crosswalk-menus > .nav-item > .nav-link', { hasText: 'Company' } ).click()
+	},
+	'talk page': { page: 'Talk:Static_Fire_Test_7', height: 1000 },
+	policies: { sites: [ 'sales-existing', 'research-rockets', 'products-rockets' ] },
 	phone: { device: 'iPhone 13' },
 	'phone with Page Menu': { device: 'iPhone 13', act: ( page ) => open( page, 'menu' ) }
+};
+
+/** The top of the page on several wikis, one below the other. */
+const stack = async ( page, sites ) => {
+	const tops = [];
+	for ( const site of sites ) {
+		await page.setExtraHTTPHeaders( { 'X-Site': site } );
+		await load( page );
+		tops.push( ( await page.screenshot( { clip: { x: 0, y: 0, width: 1280, height: 138 } } ) ).toString( 'base64' ) );
+	}
+	await page.setContent( '<body style="margin:0;display:grid;gap:14px;background:#fff">' +
+		tops.map( ( top ) => `<img width="1280" src="data:image/png;base64,${ top }">` ).join( '' ) );
+	await page.setViewportSize( { width: 1280, height: 138 * sites.length + 14 * ( sites.length - 1 ) } );
+};
+
+const load = async ( page, title = PAGE ) => {
+	await page.goto( `${ BASE }/index.php?title=${ title }&useskin=crosswalk`, { waitUntil: 'load' } );
+	await page.waitForFunction( () => window.mw && mw.loader.getState( 'skins.crosswalk' ) === 'ready' );
+	await page.waitForTimeout( 1500 );
 };
 
 const browser = await chromium.launch();
@@ -107,11 +131,13 @@ for ( const [ name, image ] of Object.entries( IMAGES ) ) {
 		} ),
 		extraHTTPHeaders: HEADERS
 	} );
-	await context.addCookies( [ { name: 'crosswalk', value: encodeURIComponent( image.cookie || 'mode=dark' ), url: BASE } ] );
+	await context.addCookies( [ { name: 'crosswalk', value: encodeURIComponent( image.cookie || 'mode=mixed' ), url: BASE } ] );
 	const page = await context.newPage();
-	await page.goto( `${ BASE }/index.php?title=${ PAGE }&useskin=crosswalk`, { waitUntil: 'load' } );
-	await page.waitForFunction( () => window.mw && mw.loader.getState( 'skins.crosswalk' ) === 'ready' );
-	await page.waitForTimeout( 1500 );
+	if ( image.sites ) {
+		await stack( page, image.sites );
+	} else {
+		await load( page, image.page );
+	}
 	if ( image.act ) {
 		await image.act( page );
 	}

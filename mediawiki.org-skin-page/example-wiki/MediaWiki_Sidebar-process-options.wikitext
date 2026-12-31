@@ -1,12 +1,15 @@
 * GROUP-SIDEBAR
 * USER-SIDEBAR
 * CATEGORY-SIDEBAR
-* Museums
-** city:wikiPageName|City
-** harbor:wikiPageName|Harbor
-** rail:wikiPageName|Rail
-** science:wikiPageName|Science
-* Group wikis
-** archive:wikiPageName|Archive
-** shared:wikiPageName|Shared
+* Sales
+** sales-new:wikiPageName|New
+** sales-existing:wikiPageName|Existing
+* Research
+** research-anvils:wikiPageName|Anvils
+** research-rockets:wikiPageName|Rockets
+** research-electronics:wikiPageName|Electronics
+* Products
+** products-anvils:wikiPageName|Anvils
+** products-rockets:wikiPageName|Rockets
+** products-electronics:wikiPageName|Electronics
 * RELATED-PROCESSES

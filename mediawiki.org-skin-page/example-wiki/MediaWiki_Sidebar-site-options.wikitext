@@ -1,23 +1,17 @@
 * GROUP-SIDEBAR
 * USER-SIDEBAR
 * CATEGORY-SIDEBAR
-* Exhibits & Collections
-** Exhibits|Exhibits|Exhibit
-** Collections|Collections|Collection
-** Loans|Loans|Loan
-** Conservation|Conservation|Conservation report
-* Work & Planning
+* Plan
+** Projects|Projects|Project
 ** Schedules|Schedules|Schedule
-** Work Orders|Work Orders|Work order
-** Events|Events|Event
-* Safety & Quality
-** Inspections|Inspections|Inspection
-** Incidents|Incidents|Incident
+** Meetings|Meetings|Meeting
+* Work
 ** Procedures|Procedures|Procedure
+** Test Reports|Test Reports|Test report
+** Safety|Safety|Safety notice
 * People
-** Staff Directory|Staff Directory|Person
+** Contacts|Contacts|Person
 ** Training|Training|Training course
 * Help
 ** Help:Contents|Using this wiki
-** shared:Style guide|Style guide
 ** https://www.mediawiki.org/wiki/Help:Editing|Editing help

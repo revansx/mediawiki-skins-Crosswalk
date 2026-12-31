@@ -2,6 +2,21 @@
 ** mainpage|mainpage-description
 ** recentchanges-url|recentchanges
 ** randompage-url|randompage
+* Company
+** https://acme.example/|Acme
+** https://acme.example/news|News
+** https://acme.example/directory|Directory
+** https://na.acme.example/|N. America
+** https://na.acme.example/holidays|Holidays
+** https://na.acme.example/travel|Travel
+** https://na.acme.example/research-anvils/|Research
+** https://na.acme.example/labs|Lab bookings
+** https://na.acme.example/tools|Tool loans
 * Reports
 ** Special:NewPages|New pages
-** Special:PopularPages|Popular pages
+** Special:RecentChanges|Changes
+*** Special:RecentChangesLinked|To linked pages
+*** Special:Log|All logs
+** Upkeep
+*** Special:WantedPages|Wanted pages
+*** Special:LonelyPages|Lonely pages
