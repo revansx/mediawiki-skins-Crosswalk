@@ -40,10 +40,36 @@
 			color: var( --crosswalk-muted );
 		}
 
-		.navbar-tool > a {
+		/* The switch, the menu of page tools and the search box are one row of boxes. */
+		.navbar-tools.navbar-nav {
+			margin: 0;
+			padding: 0;
+		}
+
+		.navbar-more-tools {
+			display: grid;
+			place-items: center;
+			box-sizing: border-box;
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			border: 1px solid var( --crosswalk-edge );
+			border-radius: 12px;
+			background: var( --crosswalk-search );
 			color: var( --crosswalk-muted );
 
-			&:hover {
+			&::before {
+				content: '';
+				width: 20px;
+				height: 20px;
+				margin: 0;
+				background: currentcolor;
+				mask: url( images/menu.svg ) center / contain no-repeat;
+			}
+
+			&:hover,
+			&.show {
+				border-color: var( --crosswalk-accent );
 				color: var( --crosswalk-text );
 			}
 		}
@@ -55,19 +81,21 @@
 			flex: none;
 			grid-template-columns: 1fr 1fr;
 			align-self: center;
+			box-sizing: border-box;
 			width: max-content;
-			margin-right: 10px;
-			padding: 2px;
+			height: 40px;
+			margin-right: 8px;
+			padding: 3px;
 			border: 1px solid var( --crosswalk-edge );
-			border-radius: 17px;
+			border-radius: 12px;
 			background: var( --crosswalk-search );
 
 			a {
 				display: grid;
 				place-items: center;
-				width: 36px;
-				height: 26px;
-				border-radius: 13px;
+				width: 38px;
+				height: 32px;
+				border-radius: 9px;
 				color: var( --crosswalk-muted );
 
 				&:hover {
@@ -312,6 +340,7 @@
 			max-width: var( --crosswalk-comments-width );
 			/* Ends in line with the button above it */
 			padding-right: 0;
+			padding-left: 8px;
 		}
 	}
 }
@@ -320,8 +349,6 @@
 @media ( min-width: 1105px ) and ( max-width: 1399.98px ) {
 	.skin-crosswalk #mw-navigation {
 		.crosswalk-page-talk {
-			margin-right: 4px;
-
 			a {
 				width: 30px;
 			}
