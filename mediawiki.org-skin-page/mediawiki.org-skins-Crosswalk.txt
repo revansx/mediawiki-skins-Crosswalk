@@ -5,8 +5,8 @@
 |description   = A Chameleon-based skin for moving between sites and processes across a family of wikis
 |image         = Crosswalk skin dark mode.png
 |imagesize     = 300
-|version       = 0.3.1
-|update        = 2026-12-30
+|version       = 0.4.0
+|update        = 2026-12-31
 |mediawiki     = 1.43+
 |php           = 8.1+
 |license       = GPL-3.0-or-later
@@ -240,7 +240,7 @@ You can use the Crosswalk skin without these additional extensions, but the feat
 Install [[Skin:Chameleon|Chameleon]] first. Then:
 
 {{SkinInstall
-|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.3.1.zip Download]
+|download-link=[https://github.com/revansx/mediawiki-skins-Crosswalk/archive/refs/tags/v0.4.0.zip Download]
 |registration=required
 }}
 
@@ -260,6 +260,12 @@ $wgDefaultSkin = 'crosswalk';
 </syntaxhighlight>
 
 To try the skin without changing the default, add <code>?useskin=crosswalk</code> to the address of any page.
+
+=== Upgrading to version 0.4.0 ===
+* '''The stripe at the top''' no longer comes from <code>MediaWiki:Crosswalk-marking</code>. Before you upgrade, put its text in <code>$wgCrosswalkMarking</code>, or describe your [[#Content use policies|content use policies]] and name one in the entry of each site. Until a policy sets the colors, the stripe is gray.
+* '''The default mode''' is mixed: dark bars around a light page. For the dark mode of earlier versions, set <code>$wgCrosswalkDefaultMode = 'dark';</code>.
+* '''Edit''' and the other page tools are in the menu beside the search bar.
+* '''Menus in <code>MediaWiki:Sidebar</code>''' that already have lines with three asterisks now show them in [[#MediaWiki:Sidebar|sections]].
 
 === Upgrading from version 0.2.0 ===
 Version 0.3.0 says "process" where earlier versions said "tool". The old names still work, but please change them:

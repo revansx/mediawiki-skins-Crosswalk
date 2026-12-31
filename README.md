@@ -54,7 +54,11 @@ People who are signed in can set the size of the menu text in the wiki header wi
 
 ## Texts
 
-Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name` takes the place of `$wgCrosswalkName` when they exist; `-` goes back to the setting. The note in Page Comments comes from `MediaWiki:Crosswalk-comments-note`, or else from `$wgCrosswalkCommentsNote`, or else it is a standard text. `-` in `MediaWiki:Crosswalk-comments-note` or `MediaWiki:Crosswalk-menu-note` removes the note from that pane.
+Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name` takes the place of `$wgCrosswalkName` if that page exists; `-` goes back to the setting. The note in Page Comments comes from `MediaWiki:Crosswalk-comments-note`, or else from `$wgCrosswalkCommentsNote`, or else it is a standard text. `-` in `MediaWiki:Crosswalk-comments-note` or `MediaWiki:Crosswalk-menu-note` removes the note from that pane.
+
+## Upgrading to 0.4.0
+
+`MediaWiki:Crosswalk-marking` is no longer used. Before you upgrade, put its text in `$wgCrosswalkMarking`, or set `$wgCrosswalkPolicies` and name a policy in each entry of `$wgCrosswalkSites`. The stripe is gray until a policy sets its colors. The default mode is now `'mixed'`; `$wgCrosswalkDefaultMode = 'dark'` brings back the dark one.
 
 ## Upgrading from 0.2.0
 
