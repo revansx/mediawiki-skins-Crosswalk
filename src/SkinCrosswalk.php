@@ -34,6 +34,8 @@ class SkinCrosswalk extends Chameleon {
 
 	private ?Settings $settings = null;
 
+	private ?string $boardDescription = null;
+
 	/**
 	 * @param array $options Skin options from skin.json
 	 */
@@ -59,6 +61,19 @@ class SkinCrosswalk extends Chameleon {
 	public function getSettings(): Settings {
 		return $this->settings ??= new Settings(
 			$this->getConfig(), $this->getRequest(), $this->getUser()->isRegistered() );
+	}
+
+	/**
+	 * The description of a talk page, which PageContent takes out of the page for the right pane.
+	 *
+	 * @return string|null HTML
+	 */
+	public function getBoardDescription(): ?string {
+		return $this->boardDescription;
+	}
+
+	public function setBoardDescription( string $html ): void {
+		$this->boardDescription = $html;
 	}
 
 	/**

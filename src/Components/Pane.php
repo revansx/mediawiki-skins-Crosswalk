@@ -19,13 +19,16 @@ abstract class Pane extends Component {
 	 * @param string $countLabel What the number on the closed bar counts, for screen readers
 	 * @param int $count
 	 * @param string $content HTML
+	 * @param string|null $title Instead of the pane's own name
+	 * @param string|null $icon Instead of the pane's own icon
 	 */
 	protected function makePane(
-		string $element, string $name, string $countLabel, int $count, string $content
+		string $element, string $name, string $countLabel, int $count, string $content,
+		?string $title = null, ?string $icon = null
 	): string {
 		$skin = $this->getSkin();
 		// Messages: crosswalk-page-menu, crosswalk-page-comments
-		$title = $skin->msg( "crosswalk-page-$name" )->text();
+		$title ??= $skin->msg( "crosswalk-page-$name" )->text();
 
 		$button = Html::rawElement(
 			'button',
@@ -35,7 +38,7 @@ abstract class Pane extends Component {
 				'aria-expanded' => 'false',
 				'aria-controls' => "crosswalk-$name"
 			],
-			Icon::getHtml( $name ) .
+			Icon::getHtml( $icon ?? $name ) .
 			Html::rawElement( 'span', [ 'class' => 'crosswalk-count', 'hidden' => $count === 0 ],
 				Html::element( 'b', [], (string)$count ) .
 				Html::element( 'span', [ 'class' => 'crosswalk-hidden' ], $countLabel )

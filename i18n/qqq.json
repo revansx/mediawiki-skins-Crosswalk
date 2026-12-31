@@ -32,6 +32,7 @@
 	"crosswalk-no-process": "Shown in place of a process's name on pages that belong to no process",
 	"crosswalk-no-process-focus": "Shown in the top bar after the name of the site and a colon, in place of the name of a process",
 	"crosswalk-page-menu": "Name of the left pane",
+	"crosswalk-about-board": "Name of the right pane on talk pages with Extension:Flow. It has the description of the board.",
 	"crosswalk-page-comments": "Name of the right pane",
 	"crosswalk-unread": "For screen readers, after the number of unread notifications",
 	"crosswalk-comment-count": "For screen readers, after the number of comments and replies",

@@ -1,0 +1,545 @@
+/* Talk pages with Extension:Flow (StructuredDiscussions). They look like Page Comments, larger and
+   with more room. The right pane has the description of the board. */
+
+@crosswalk-talk-avatar: 40px;
+@crosswalk-talk-reply-avatar: 32px;
+@crosswalk-talk-gap: 12px;
+
+.crosswalk-talk-field() {
+	border: 1px solid var( --crosswalk-edge );
+	border-radius: 14px;
+	background: var( --crosswalk-field );
+	box-shadow: none;
+	color: var( --crosswalk-text );
+}
+
+.skin-crosswalk .flow-component {
+	& {
+		padding: 0;
+		font: 16px/1.5 var( --crosswalk-font );
+		color: var( --crosswalk-text );
+	}
+
+	.flow-board,
+	.flow-board-navigation {
+		float: none;
+		width: 100%;
+		max-width: none;
+		padding: 0;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+
+	/* Black icons are turned over in dark mode. */
+	.mw-ui-icon::before {
+		filter: var( --crosswalk-icon-filter );
+	}
+
+	/* ---------- Topics ---------- */
+
+	.flow-topic {
+		padding: 24px 0 28px;
+		border-top: 1px solid var( --crosswalk-line );
+	}
+
+	.flow-topic-titlebar {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.flow-topic-titlebar .flow-topic-titlebar-container,
+	.flow-topic-titlebar .flow-edit-title-form {
+		padding: 0 84px 0 0;
+	}
+
+	h2.flow-topic-title {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: var( --crosswalk-text );
+		font: 700 20px/1.35 var( --crosswalk-font );
+	}
+
+	.flow-topic-meta {
+		margin-top: 2px;
+		color: var( --crosswalk-muted );
+		font-size: 14px;
+
+		a.flow-timestamp-anchor.flow-timestamp-anchor,
+		a.expand-collapse-posts-link.expand-collapse-posts-link {
+			color: inherit;
+		}
+	}
+
+	.flow-reply-count {
+		display: none;
+	}
+
+	.flow-topic-summary-container .flow-topic-summary,
+	.flow-topic-summary-container .flow-ui-editTopicSummaryWidget {
+		margin: 12px 0 0;
+		padding: 10px 16px;
+		border: 1px solid var( --crosswalk-box-line );
+		border-radius: 12px;
+		background: var( --crosswalk-info-back );
+
+		.flow-topic-summary-author {
+			color: var( --crosswalk-muted );
+			font-weight: 400;
+			font-size: 13px;
+		}
+	}
+
+	/* ---------- Comments ---------- */
+
+	.flow-post,
+	.flow-replies .flow-post {
+		margin: 18px 0 0;
+		padding: 0;
+		color: var( --crosswalk-text );
+	}
+
+	/* The first column has room for the initials before the script adds them. */
+	.flow-post .flow-post-main {
+		position: relative;
+		display: grid;
+		grid-template-columns: @crosswalk-talk-avatar auto 1fr 32px;
+		align-items: baseline;
+		column-gap: @crosswalk-talk-gap;
+		margin: 0;
+
+		> * {
+			grid-column: ~'2 / -1';
+			min-width: 0;
+		}
+	}
+
+	.flow-post-main > .crosswalk-initials {
+		display: flex;
+		grid-row: 1 / span 2;
+		grid-column: 1;
+		align-items: center;
+		align-self: start;
+		justify-content: center;
+		width: @crosswalk-talk-avatar;
+		height: @crosswalk-talk-avatar;
+		border-radius: 50%;
+		background: var( --crosswalk-avatar );
+		color: var( --crosswalk-on-avatar );
+		font-weight: 600;
+		font-size: 15px;
+	}
+
+	.flow-post-main > .flow-author {
+		position: relative;
+		grid-row: 1;
+		grid-column: 2;
+		font-size: 16px;
+		line-height: 24px;
+
+		/* Also without a user page */
+		a.mw-userlink.mw-userlink {
+			color: var( --crosswalk-good );
+			font-weight: 600;
+		}
+
+		/* Over the date, so that nothing moves */
+		.mw-usertoollinks {
+			position: absolute;
+			z-index: 1;
+			top: 0;
+			left: 100%;
+			visibility: hidden;
+			padding: 0 12px 0 8px;
+			background: var( --crosswalk-page );
+			color: var( --crosswalk-muted );
+			font-size: 14px;
+			white-space: nowrap;
+		}
+
+		&:hover .mw-usertoollinks,
+		&:focus-within .mw-usertoollinks {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	/* Its two parts are placed on their own: the date beside the name, the links below the text. */
+	.flow-post-main > .flow-post-meta {
+		display: contents;
+	}
+
+	.flow-post-timestamp {
+		grid-row: 1;
+		grid-column: 3;
+		color: var( --crosswalk-muted );
+		font-size: 14px;
+		text-align: left;
+
+		a.flow-timestamp-anchor.flow-timestamp-anchor {
+			color: inherit;
+		}
+	}
+
+	.flow-post-main > .flow-post-content {
+		grid-row: 2;
+		margin: 6px 0;
+		padding: 10px 16px;
+		border: 1px solid var( --crosswalk-box-line );
+		border-radius: 12px;
+		background: var( --crosswalk-box );
+
+		> :last-child,
+		> :last-child > p:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.flow-post-meta-actions {
+		grid-row: 3;
+		grid-column: ~'2 / -1';
+		float: none;
+		font-size: 14px;
+		text-align: left;
+
+		a,
+		a:visited {
+			color: var( --crosswalk-accent );
+			font-weight: 600;
+		}
+
+		a::after {
+			color: var( --crosswalk-muted );
+		}
+	}
+
+	.flow-replies .flow-post-main {
+		grid-template-columns: @crosswalk-talk-reply-avatar auto 1fr 32px;
+
+		> .crosswalk-initials {
+			width: @crosswalk-talk-reply-avatar;
+			height: @crosswalk-talk-reply-avatar;
+			font-size: 12px;
+		}
+	}
+
+	.flow-post .flow-replies {
+		margin: 0 0 0 ( @crosswalk-talk-avatar + @crosswalk-talk-gap );
+		padding: 0;
+		border: 0;
+	}
+
+	.flow-replies .flow-replies {
+		margin-left: ( @crosswalk-talk-reply-avatar + @crosswalk-talk-gap );
+	}
+
+	.flow-post.flow-post-max-depth .flow-replies {
+		margin-left: 0;
+	}
+
+	.flow-post-moderated,
+	.flow-moderated-post-content,
+	.flow-moderated-topic-title,
+	.flow-no-more,
+	.flow-undo {
+		color: var( --crosswalk-muted );
+	}
+
+	/* A comment that a link leads to, and the ones that are new since then */
+	.flow-post.flow-post.flow-post-highlighted > .flow-post-main {
+		padding: 0;
+		border: 0;
+
+		> .flow-post-content {
+			border-color: var( --crosswalk-accent );
+			box-shadow: 0 0 0 1px var( --crosswalk-accent );
+		}
+	}
+
+	.flow-post.flow-post.flow-post.flow-post.flow-post-highlight-newer > .flow-post-main > .flow-post-content {
+		margin-left: 0;
+		padding-left: 16px;
+		border: 1px solid var( --crosswalk-accent );
+	}
+
+	/* ---------- The "..." menus and the star ---------- */
+
+	.flow-menu {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: auto;
+
+		.flow-menu-js-drop a {
+			display: grid;
+			place-items: center;
+			box-sizing: border-box;
+			width: 32px;
+			height: 28px;
+			padding: 0;
+			border-radius: 8px;
+		}
+
+		&:hover .flow-menu-js-drop a,
+		&.focus .flow-menu-js-drop a {
+			background: var( --crosswalk-raised );
+		}
+
+		/* On its own, so that the button does not move when it opens */
+		> ul {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			min-width: 200px;
+			margin: 0;
+			padding: 6px;
+			border: 1px solid var( --crosswalk-edge );
+			border-radius: 12px;
+			background: var( --crosswalk-field );
+			box-shadow: 0 12px 40px var( --crosswalk-shadow );
+			font-size: 14px;
+		}
+
+		section:not( :first-of-type ) > li:first-of-type {
+			border-color: var( --crosswalk-box-line );
+		}
+
+		li a.mw-ui-button {
+			max-width: none;
+			min-height: 0;
+			padding: 7px 12px;
+			border: 0;
+			border-radius: 8px;
+			background: none;
+			color: var( --crosswalk-text );
+			font-weight: 400;
+			line-height: 20px;
+
+			&:hover,
+			&:focus {
+				background: var( --crosswalk-raised );
+				color: var( --crosswalk-text );
+			}
+		}
+	}
+
+	/* They show when you point at or tab to a comment. */
+	@media ( hover: hover ) {
+		.flow-post-main > .flow-menu {
+			opacity: 0;
+		}
+
+		.flow-post-main:hover > .flow-menu,
+		.flow-post-main > .flow-menu:focus-within,
+		.flow-post-main > .flow-menu.focus {
+			opacity: 1;
+		}
+	}
+
+	.flow-topic-watchlist {
+		right: 40px;
+
+		a {
+			display: grid;
+			place-items: center;
+			height: 28px;
+			padding: 0 4px;
+			font-size: 14px;
+		}
+	}
+
+	/* ---------- Writing ---------- */
+
+	.flow-newtopic-container {
+		padding: 16px 0 24px;
+	}
+
+	/* One thin line until you use it */
+	.flow-ui-newTopicWidget-title input,
+	.flow-ui-replyWidget-trigger-input input,
+	.flow-ui-topicTitleWidget-titleInput input,
+	.flow-ui-input-replacement-anchor {
+		.crosswalk-talk-field();
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 0;
+		padding: 12px 18px;
+		font: 400 16px/22px var( --crosswalk-font );
+
+		&::placeholder {
+			color: var( --crosswalk-muted );
+			opacity: 1;
+		}
+
+		&:hover {
+			border-color: var( --crosswalk-accent );
+		}
+
+		&:focus {
+			outline: 0;
+			border-color: var( --crosswalk-accent );
+			box-shadow: inset 0 0 0 1px var( --crosswalk-accent );
+		}
+	}
+
+	.flow-ui-newTopicWidget-expanded .flow-ui-newTopicWidget-title input {
+		margin-bottom: 10px;
+		border-radius: 14px;
+		font-weight: 600;
+	}
+
+	.flow-ui-replyWidget,
+	form.flow-post {
+		margin: 18px 0 0;
+	}
+
+	/* ---------- Finding topics ---------- */
+
+	.flow-board-navigation {
+		height: auto;
+		min-height: 40px;
+		margin: 0;
+	}
+
+	.flow-ui-navigationWidget {
+		border-color: var( --crosswalk-line );
+	}
+
+	/* While scrolling it stops below the header. */
+	.flow-ui-navigationWidget-affixed {
+		top: var( --crosswalk-header-height );
+		background: var( --crosswalk-page );
+	}
+
+	.flow-bottom-spacer {
+		height: 40px;
+	}
+
+	/* Small screens keep the width for the text. */
+	@media ( max-width: 800px ) {
+		.flow-post .flow-post-main,
+		.flow-replies .flow-post-main {
+			grid-template-columns: 28px minmax( 0, 1fr ) 0 24px;
+			column-gap: 8px;
+
+			> .crosswalk-initials {
+				width: 28px;
+				height: 28px;
+				font-size: 11px;
+			}
+		}
+
+		.flow-post .flow-replies,
+		.flow-replies .flow-replies {
+			margin-left: 16px;
+		}
+
+		.flow-post-main > .flow-author .mw-usertoollinks {
+			display: none;
+		}
+
+		/* The date is below the name. */
+		.flow-post-main > .flow-post-meta > .flow-post-timestamp {
+			grid-row: 2;
+			grid-column: 2;
+			font-size: 13px;
+		}
+
+		.flow-post-main > .flow-post-content {
+			grid-row: 3;
+			padding: 8px 12px;
+		}
+
+		.flow-post-main > .flow-post-meta > .flow-post-meta-actions {
+			grid-row: 4;
+		}
+	}
+}
+
+.skin-crosswalk .flow-ui-editorWidget.flow-ui-editorWidget .flow-ui-editorWidget-editor.flow-ui-editorWidget-editor {
+	.crosswalk-talk-field();
+	overflow: clip;
+	border-radius: 14px;
+}
+
+.skin-crosswalk .flow-ui-editorWidget-focused.flow-ui-editorWidget-focused .flow-ui-editorWidget-editor.flow-ui-editorWidget-editor {
+	border-color: var( --crosswalk-accent );
+	box-shadow: inset 0 0 0 1px var( --crosswalk-accent );
+}
+
+.skin-crosswalk .flow-ui-editorWidget-editor {
+	.ve-ce-documentNode,
+	.ve-ui-surface-placeholder {
+		padding: 12px 16px 30px;
+	}
+}
+
+.skin-crosswalk .flow-ui-editorWidget-wikitextHelpLabel.flow-ui-editorWidget-wikitextHelpLabel,
+.skin-crosswalk .flow-ui-editorWidget-wikitextHelpLabel span,
+.skin-crosswalk .flow-terms-of-use,
+.skin-crosswalk .flow-ui-editorControlsWidget-termsLabel,
+.skin-crosswalk .flow-ui-topicTitleWidget-termsLabel {
+	height: auto;
+	color: var( --crosswalk-muted );
+	font-size: 12px;
+}
+
+/* Flow takes the right margin away for another skin. */
+.skin-crosswalk.ns-1 .mw-body,
+.skin-crosswalk.ns-3 .mw-body {
+	padding-right: 32px;
+
+	@media ( max-width: 800px ) {
+		padding-right: 0;
+	}
+}
+
+/* ---------- About This Board ---------- */
+
+.skin-crosswalk .crosswalk-about-board {
+	font: 15px/1.5 var( --crosswalk-font );
+	color: var( --crosswalk-text );
+
+	a:not( .oo-ui-buttonElement-button, .new ) {
+		color: var( --crosswalk-link );
+	}
+
+	a.new {
+		color: var( --crosswalk-link-new );
+	}
+
+	.flow-board-header {
+		max-width: none;
+		padding: 0;
+	}
+
+	/* The pane has the name and the buttons for it. */
+	.flow-board-header-title,
+	.side-rail-toggle-button {
+		display: none;
+	}
+
+	.flow-board-header-restricted,
+	.flow-board-header-footer {
+		color: var( --crosswalk-muted );
+		font-weight: 400;
+		font-size: 13px;
+		opacity: 1;
+	}
+
+	.flow-board-header-footer {
+		margin-top: 24px;
+
+		hr {
+			background: var( --crosswalk-line );
+		}
+	}
+
+	.catlinks {
+		margin-top: 20px;
+		border-color: var( --crosswalk-box-line );
+		background: none;
+		font-size: 14px;
+	}
+}

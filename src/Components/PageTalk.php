@@ -5,6 +5,7 @@ namespace Skins\Crosswalk\Components;
 use MediaWiki\Html\Html;
 use MediaWiki\Title\Title;
 use Skins\Chameleon\Components\Component;
+use Skins\Crosswalk\TalkBoard;
 
 /**
  * The switch between a page and its talk page: two links that look like one slider.
@@ -22,6 +23,9 @@ class PageTalk extends Component {
 			return '';
 		}
 
+		// A topic of Extension:Flow on its own page is part of a talk page.
+		$board = TalkBoard::getBoardOfTopic( $title );
+		$title = $board && $board->isTalkPage() ? $board : $title;
 		$page = $title->isTalkPage() ? $title->getSubjectPage() : $title;
 		$talk = $title->isTalkPage() ? $title : $title->getTalkPageIfDefined();
 

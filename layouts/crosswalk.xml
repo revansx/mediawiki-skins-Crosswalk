@@ -55,6 +55,7 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 	</grid>
 
 	<component type="Skins\Crosswalk\Components\PageComments"/>
+	<component type="Skins\Crosswalk\Components\AboutBoard"/>
 
 	<grid class="mb-2 mt-4" mode="fluid">
 		<row>

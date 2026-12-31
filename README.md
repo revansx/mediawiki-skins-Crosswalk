@@ -7,6 +7,7 @@ A MediaWiki skin for a family of wikis. It extends the
   that every wiki has under the same name)
 - a **Page Menu** on the left, with search, menus and notifications
 - **Page Comments** on the right, using Extension:CommentStreams
+- Talk pages with Extension:Flow (StructuredDiscussions) in the style of Page Comments
 - an optional information marking, and dark, light and mixed mode
 
 Requires MediaWiki 1.43 or later and Chameleon 6. Tested on 1.43 and 1.47.

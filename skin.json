@@ -149,6 +149,7 @@
 				"topbar.less",
 				"panes.less",
 				"comments.less",
+				"talk.less",
 				"content.less",
 				"tables.less",
 				"paper.less",
@@ -164,6 +165,7 @@
 				"panes.js",
 				"menu.js",
 				"comments.js",
+				"talk.js",
 				"initials.js"
 			],
 			"dependencies": [

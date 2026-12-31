@@ -5,6 +5,7 @@ namespace Skins\Crosswalk\Components;
 use MediaWiki\Html\Html;
 use Skins\Chameleon\Components\MainContent;
 use Skins\Crosswalk\Letterhead;
+use Skins\Crosswalk\TalkBoard;
 
 /**
  * The title and the text of the page. Where the page looks like a sheet of paper, the headers of
@@ -18,6 +19,12 @@ class PageContent extends MainContent {
 	public function getHtml() {
 		$html = parent::getHtml();
 		$skin = $this->getSkin();
+
+		$parts = $skin->getActionName() === 'view' ? TalkBoard::split( $html ) : null;
+		if ( $parts !== null ) {
+			$skin->setBoardDescription( $parts[0] );
+			return $parts[1];
+		}
 
 		// The same pages as in paper.less
 		if ( !$skin->getTitle()?->inNamespace( NS_MAIN ) || $skin->getActionName() !== 'view' ||

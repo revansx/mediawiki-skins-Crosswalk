@@ -86,6 +86,8 @@ The small slider left of the page tools button (three lines) switches between a 
 
 The page tools button has everything else that can be done with a page: edit, history, move, watch and so on.
 
+Talk pages with [[Extension:Flow|Flow]] (StructuredDiscussions) look like Page Comments, with larger text and more room: initials, name and date above each comment, and replies indented below it. The description of the board is in a pane at the right, ''About This Board'', which works like Page Comments and shares its width and buttons.
+
 === The flyout panes ===
 Each pane is a thin bar at the edge of the window until it is needed. The number on a bar is the number of unread notifications, or of comments on the page.
 
@@ -216,6 +218,8 @@ Crosswalk incorporates the use of the following extensions into it's interface:
 ! Extension !! Adds
 |-
 | [[Extension:CommentStreams|CommentStreams]] || Page Comments (right collapsible flyout menu)
+|-
+| [[Extension:Flow|Flow]] (StructuredDiscussions) || Talk pages in the style of Page Comments, with ''About This Board'' as the right flyout menu
 |-
 | [[Extension:DynamicSidebar|DynamicSidebar]] || Menus for user groups, for single users and for categories  (left collapsible flyout menu)
 |-

@@ -34,6 +34,7 @@ class PageComments extends Pane {
 		$skin = $this->getSkin();
 
 		if ( !$skin->getConfig()->get( 'CrosswalkPageComments' ) ||
+			$skin->getBoardDescription() !== null ||
 			!ExtensionRegistry::getInstance()->isLoaded( 'CommentStreams' )
 		) {
 			return '';

@@ -7,6 +7,7 @@
 $( () => [
 	() => require( './panes.js' ),
 	() => require( './comments.js' ),
+	() => require( './talk.js' ),
 	() => require( './init.js' ),
 	() => require( './menu.js' )
 ].forEach( ( start ) => {
