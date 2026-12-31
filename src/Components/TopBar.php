@@ -2,7 +2,6 @@
 
 namespace Skins\Crosswalk\Components;
 
-use HtmlArmor;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\Linker;
 use MediaWiki\MediaWikiServices;
@@ -19,7 +18,11 @@ use Skins\Crosswalk\Settings;
  * @license GPL-3.0-or-later
  */
 class TopBar extends Component {
+
 	use PersonalTools;
+
+	/** Stands for the text of a link until it is made */
+	private const LABEL = 'crosswalk-label';
 
 	/** @inheritDoc */
 	public function getHtml(): string {
@@ -308,10 +311,17 @@ class TopBar extends Component {
 		$title = Title::makeTitleSafe( NS_MAIN, $page );
 		$label = Icon::getHtml( $icon ) . Html::element( 'span', [], $text );
 
-		return $title ?
-			MediaWikiServices::getInstance()->getLinkRenderer()
-				->makeLink( $title, new HtmlArmor( $label ), [ 'class' => 'dropdown-item' ] ) :
-			Html::rawElement( 'div', [ 'class' => 'dropdown-item-text' ], $label );
+		if ( !$title ) {
+			return Html::rawElement( 'div', [ 'class' => 'dropdown-item-text' ], $label );
+		}
+
+		// Extension:DisplayTitle changes a text that is the name of the page, also to the name of the
+		// page that it redirects to. The menu always shows the person's own values, so the text comes
+		// after the extensions have had their turn.
+		$link = MediaWikiServices::getInstance()->getLinkRenderer()
+			->makeLink( $title, self::LABEL, [ 'class' => 'dropdown-item' ] );
+
+		return str_replace( '>' . self::LABEL . '<', ">$label<", $link );
 	}
 
 	/**
