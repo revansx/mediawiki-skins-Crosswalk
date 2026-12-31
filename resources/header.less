@@ -101,6 +101,85 @@
 			.dropdown-menu {
 				translate: 0 4px;
 			}
+
+			/* A menu with sections: as many beside each other as fit, up to three. None is split. */
+			.dropdown-menu:has( > .crosswalk-columns ) {
+				overflow-y: auto;
+				max-width: 92vw;
+				max-height: ~'calc( 100vh - var( --crosswalk-header-height ) - 16px )';
+				scrollbar-color: var( --crosswalk-scrollbar ) transparent;
+			}
+
+			.crosswalk-columns {
+				--crosswalk-column: ~'calc( 250px * max( 1, var( --crosswalk-menu-scale, 1 ) ) )';
+				width: ~'min( var( --crosswalk-column ) * var( --crosswalk-count, 1 ), 92vw - 14px )';
+				columns: var( --crosswalk-column ) var( --crosswalk-count, 1 );
+				column-gap: 0;
+
+				> [ role='group' ] {
+					padding-bottom: 10px;
+					break-inside: avoid;
+				}
+
+				&:has( > :nth-child( 2 ) ) {
+					--crosswalk-count: 2;
+				}
+
+				&:has( > :nth-child( 3 ) ) {
+					--crosswalk-count: 3;
+				}
+
+				/* Below the heading: indented, and not as bright */
+				.nav-link {
+					padding-left: 28px;
+					white-space: normal;
+
+					&:not( .new, :hover, :focus ) {
+						color: var( --crosswalk-soft );
+					}
+				}
+			}
+
+			[ role='group' ] + .crosswalk-columns {
+				margin-top: 8px;
+			}
+
+			.dropdown-header {
+				margin: 0 12px 4px;
+				padding: 8px 0;
+				border-bottom: 1px solid var( --crosswalk-box-line );
+				color: var( --crosswalk-text );
+				font-weight: 600;
+				font-size: ~'calc( 14px * var( --crosswalk-menu-scale, 1 ) )';
+				line-height: 1.4;
+				white-space: normal;
+
+				&,
+				a {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+				}
+
+				a {
+					flex: auto;
+					padding: 0;
+					color: inherit;
+					text-decoration: none;
+
+					&:hover {
+						color: var( --crosswalk-link );
+						text-decoration: underline;
+					}
+				}
+
+				.crosswalk-icon {
+					flex: none;
+					width: 18px;
+					height: 18px;
+					color: var( --crosswalk-accent );
+				}
+			}
 		}
 
 		.crosswalk-part-of {
@@ -367,6 +446,15 @@
 		flex-direction: column;
 		width: 80%;
 		margin: 6px auto;
+
+		/* Not at the very edge of the screen */
+		.dropdown-menu:has( > .crosswalk-columns ) {
+			translate: -8px 4px;
+		}
+
+		.crosswalk-columns {
+			max-width: 80vw;
+		}
 	}
 
 }

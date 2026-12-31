@@ -346,6 +346,29 @@ This page lists the sites:
 
 Each site is an [[Manual:Interwiki|interwiki prefix]] and a label. Write <code>wikiPageName</code> as it is: the skin puts the page of the current process there. <code>RELATED-PROCESSES</code> lists the other processes under the same heading.
 
+=== MediaWiki:Sidebar ===
+This page fills the menus in the second row, as in other skins. A long menu is easier to read in sections, which stand side by side in up to three columns, each below its heading:
+
+<syntaxhighlight lang="text">
+* Library
+** Main Page|Welcome
+** Special:RecentChanges|Changes
+*** Special:NewPages|New pages
+*** Special:Log|All logs
+** Forms
+*** Loan form|Loans
+*** Visit form|Visits
+** https://north.example.org/|North
+** Northern news|News
+** Northern events|Events
+</syntaxhighlight>
+
+A section starts in one of two ways:
+* A line with two asterisks is a heading if lines with three follow it. It can be a link, like "Changes", or only a word, like "Forms".
+* A link with the short or long name of a [[#Corporation, region and office|corporation, region or office]] is the heading of the links after it, up to the next section. If no link follows, it stays an ordinary link.
+
+Links outside of any section are at the top of the menu, and a menu without sections is a plain list. Headings can have icons, from <code>$wgCrosswalkMenuIcons</code>. Other skins show the same links in one list, without the headings that are only words. Menus that [[Extension:DynamicSidebar]] adds have only the second kind of section.
+
 === Settings for the menus ===
 Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
 
@@ -538,7 +561,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkNonProcessHeadings</code> || none || Menu headings whose pages are not processes
 |-
-| <code>$wgCrosswalkMenuIcons</code> || none || Icons of the headings in the Page Menu and the Browse By drop-downs. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
+| <code>$wgCrosswalkMenuIcons</code> || none || Icons of the headings in the Page Menu, the Browse By drop-downs and the menus of <code>MediaWiki:Sidebar</code>. The names are in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/src/Components/Icon.php Icon.php].
 |-
 | <code>$wgCrosswalkMenuHelpPage</code> || none || Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, such as <code>'Help:Page Menu'</code>, a page of another wiki with its interwiki prefix, or a web address
 |-

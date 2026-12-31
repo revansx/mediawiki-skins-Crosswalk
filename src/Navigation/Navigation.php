@@ -134,6 +134,20 @@ class Navigation {
 		return $places;
 	}
 
+	/**
+	 * @return string[] Short and long names of everything in the three lists, in lower case
+	 */
+	public function getPlaceNames(): array {
+		$names = [];
+		foreach ( self::LEVELS as $setting ) {
+			foreach ( (array)$this->context->getConfig()->get( $setting ) as $entry ) {
+				array_push( $names, ...array_slice( array_values( (array)$entry ), 0, 2 ) );
+			}
+		}
+
+		return array_filter( array_map( static fn ( $name ) => mb_strtolower( trim( (string)$name ) ), $names ) );
+	}
+
 	public function getCurrentSite(): Site {
 		return $this->currentSite;
 	}

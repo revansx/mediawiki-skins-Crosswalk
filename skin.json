@@ -124,7 +124,7 @@
 		},
 		"CrosswalkMenuIcons": {
 			"value": {},
-			"description": "Icons of the headings in the Page Menu and the Browse By drop-downs, as heading => name of an icon in src/Components/Icon.php."
+			"description": "Icons of the headings in the Page Menu, the Browse By drop-downs and the menus of MediaWiki:Sidebar, as heading => name of an icon in src/Components/Icon.php."
 		},
 		"CrosswalkPageTalk": {
 			"value": true,

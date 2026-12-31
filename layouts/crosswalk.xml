@@ -33,7 +33,7 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 			<component type="Skins\Crosswalk\Components\PlaceMenus"/>
 			<component type="Skins\Crosswalk\Components\PageTalk"/>
 			<component type="Skins\Crosswalk\Components\WikiMenus">
-				<component type="NavbarHorizontal\NavMenu" flatten="navigation"/>
+				<component type="Skins\Crosswalk\Components\SidebarMenus" flatten="navigation"/>
 				<component type="NavbarHorizontal\Menu" message="secondary-menu"/>
 			</component>
 			<component type="PageTools" buttons="" class="flex-row" position="right" hideSelectedNameSpace="yes" hideDiscussionLink="yes"/>

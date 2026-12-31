@@ -42,7 +42,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkThisRegion` | none | ID of the region of this wiki |
 | `$wgCrosswalkOffices` | none | Third drop-down, in the same form. The office of this wiki is the one in its entry in `$wgCrosswalkSites`. |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
-| `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
+| `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu, the Browse By drop-downs and the menus of `MediaWiki:Sidebar`: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageTalk` | `true` | Show the switch between a page and its talk page in the wiki header |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
@@ -89,6 +89,8 @@ A page with `<no-comment-streams/>` has none. Comments are stored in a stream na
 
 If a script gets lost on the way, the skin asks for it again.
 If the comments still do not come, the pane says so, names what is missing and offers to try again.
+
+The menus of `MediaWiki:Sidebar` itself can have sections, side by side in columns. A `**` line with `***` lines below it is a heading, as a link or only a word. So is a link named like a corporation, region or office, for the links after it.
 
 ## Look
 
