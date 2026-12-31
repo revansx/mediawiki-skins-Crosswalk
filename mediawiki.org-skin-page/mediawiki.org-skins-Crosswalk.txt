@@ -18,6 +18,7 @@
 * $wgCrosswalkNameFontFile
 * $wgCrosswalkNameImage
 * $wgCrosswalkHomePage
+* $wgCrosswalkSiteLogoLink
 * $wgCrosswalkMenuItemMaxWidth
 * $wgCrosswalkMarking
 * $wgCrosswalkDefaultMode
@@ -449,6 +450,8 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkHomePage</code> || <code>'Main Page'</code> || Page that the logo and the name link to. It can be on another wiki, with its interwiki prefix.
 |-
+| <code>$wgCrosswalkSiteLogoLink</code> || none || Where only the logo links to, in place of <code>$wgCrosswalkHomePage</code>: a full web address, such as <code>'<nowiki>https://example.org/</nowiki>'</code>, or a page
+|-
 | <code>$wgCrosswalkMenuItemMaxWidth</code> || <code>170</code> || Widest a menu name in the wiki header gets, in pixels. Longer names wrap. <code>0</code> keeps every name on one line.
 |-
 | <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. <code><nowiki>''</nowiki></code> shows no stripe. It is a label, not an access control.
@@ -484,7 +487,12 @@ All settings are optional.
 | <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer
 |}
 ===Logo Configuration ===
-The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>.
+The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>. The logo and the name beside it link to the page in <code>$wgCrosswalkHomePage</code>. If the logo has to lead somewhere else, for example to the website of the organization it belongs to, set <code>$wgCrosswalkSiteLogoLink</code>. The name stays as it is:
+
+<syntaxhighlight lang="php">
+$wgCrosswalkHomePage = 'Main Page';                  // the name
+$wgCrosswalkSiteLogoLink = 'https://example.org/';   // the logo
+</syntaxhighlight>
 
 ===Customizing the colors===
 Colors are CSS variables named <code>--crosswalk-…</code>, listed in [https://github.com/revansx/mediawiki-skins-Crosswalk/blob/main/resources/palette.less palette.less]. A wiki can change them in <code>MediaWiki:Common.css</code>.

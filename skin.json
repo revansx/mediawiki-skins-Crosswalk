@@ -46,6 +46,10 @@
 			"value": "Main Page",
 			"description": "Page that the logo and the name in the top bar link to. Can be on another wiki, with its interwiki prefix."
 		},
+		"CrosswalkSiteLogoLink": {
+			"value": "",
+			"description": "Web address or page that the logo links to, in place of CrosswalkHomePage. The name keeps CrosswalkHomePage."
+		},
 		"CrosswalkMenuItemMaxWidth": {
 			"value": 170,
 			"description": "Widest a menu name in the wiki header gets, in pixels. Longer names wrap and are centered. 0 keeps every name on one line. Does not affect the folded menu of small windows."

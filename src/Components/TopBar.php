@@ -3,6 +3,7 @@
 namespace Skins\Crosswalk\Components;
 
 use MediaWiki\Html\Html;
+use MediaWiki\Linker\Linker;
 use MediaWiki\MediaWikiServices;
 use Skins\Chameleon\Components\Component;
 use Skins\Crosswalk\Navigation\Navigation;
@@ -28,13 +29,24 @@ class TopBar extends Component {
 			'div',
 			[ 'class' => 'crosswalk-topbar' ],
 			$logo->getHtml() .
-			Html::rawElement( 'a', [ 'class' => 'crosswalk-name', 'href' => $this->getSkin()->getHomeUrl() ],
-				$this->getNameHtml() ) .
+			$this->getNameLink() .
 			$this->getToggle() .
 			$this->getSites( $navigation ) .
 			$this->getProcesses( $navigation ) .
 			$this->getSelection( $navigation ) .
 			Html::rawElement( 'div', [ 'class' => 'crosswalk-topbar-end' ], $this->getPerson( $tools ) )
+		);
+	}
+
+	/**
+	 * If the logo leads elsewhere, its usual tooltip, about the main page, is on the name.
+	 */
+	private function getNameLink(): string {
+		return Html::rawElement(
+			'a',
+			[ 'class' => 'crosswalk-name', 'href' => $this->getSkin()->getHomeUrl() ] +
+				( $this->getSkin()->getLogoUrl() === null ? [] : Linker::tooltipAndAccesskeyAttribs( 'p-logo' ) ),
+			$this->getNameHtml()
 		);
 	}
 

@@ -70,6 +70,16 @@ class SkinCrosswalk extends Chameleon {
 		return ( $title ?? Title::newMainPage() )->getLinkURL();
 	}
 
+	/**
+	 * Address in $wgCrosswalkSiteLogoLink, a web address or a page. Null if the logo links to the
+	 * home page like the name.
+	 */
+	public function getLogoUrl(): ?string {
+		$link = trim( (string)$this->getConfig()->get( 'CrosswalkSiteLogoLink' ) );
+
+		return preg_match( '#^(https?:)?//#i', $link ) ? $link : Title::newFromText( $link )?->getLinkURL();
+	}
+
 	public function getNavigation(): Navigation {
 		$services = MediaWikiServices::getInstance();
 
