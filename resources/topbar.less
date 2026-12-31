@@ -238,6 +238,38 @@
  * The item of the user menu that goes through the modes names the current one. The names lie on top
  * of each other, so the menu keeps its width.
  */
+/* The person's employer and organization, at the top of the user menu */
+.skin-crosswalk .crosswalk-affiliation {
+	margin-bottom: 6px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var( --crosswalk-box-line );
+
+	.dropdown-item,
+	.dropdown-item-text {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 7px 12px;
+		color: var( --crosswalk-text );
+		font-size: 14px;
+	}
+
+	.dropdown-item.new:not( :hover ):not( :focus ) {
+		color: var( --crosswalk-link-new );
+	}
+
+	.dropdown-item:hover,
+	.dropdown-item:focus {
+		color: var( --crosswalk-on-accent );
+	}
+
+	.crosswalk-icon {
+		flex: none;
+		width: 16px;
+		height: 16px;
+	}
+}
+
 .skin-crosswalk .crosswalk-mode {
 	display: grid;
 	padding: 7px 12px;

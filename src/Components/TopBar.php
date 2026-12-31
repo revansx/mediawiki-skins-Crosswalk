@@ -2,9 +2,11 @@
 
 namespace Skins\Crosswalk\Components;
 
+use HtmlArmor;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\Linker;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Title\Title;
 use Skins\Chameleon\Components\Component;
 use Skins\Crosswalk\Navigation\Navigation;
 use Skins\Crosswalk\Navigation\Site;
@@ -280,8 +282,36 @@ class TopBar extends Component {
 			$button .
 			Html::rawElement( 'div', [ 'class' => 'dropdown-menu dropdown-menu-end p-personal-tools' ],
 				// Some ways of signing in leave out "Log out".
-				$items . $display )
+				$this->getAffiliationLinks( $person ) . $items . $display )
 		);
+	}
+
+	/**
+	 * The person's employer and organization, at the top of the user menu. Each has a page here: "NAME"
+	 * for the employer and its subpage "NAME/CODE" for the organization.
+	 */
+	private function getAffiliationLinks( Person $person ): string {
+		$employer = $person->getEmployer();
+		$org = $person->getOrg();
+
+		$items = $this->makeAffiliationLink( 'briefcase', $employer, $employer ) .
+			$this->makeAffiliationLink( 'people', $org, $employer === '' ? '' : "$employer/$org" );
+
+		return $items === '' ? '' : Html::rawElement( 'div', [ 'class' => 'crosswalk-affiliation' ], $items );
+	}
+
+	private function makeAffiliationLink( string $icon, string $text, string $page ): string {
+		if ( $text === '' ) {
+			return '';
+		}
+
+		$title = Title::makeTitleSafe( NS_MAIN, $page );
+		$label = Icon::getHtml( $icon ) . Html::element( 'span', [], $text );
+
+		return $title ?
+			MediaWikiServices::getInstance()->getLinkRenderer()
+				->makeLink( $title, new HtmlArmor( $label ), [ 'class' => 'dropdown-item' ] ) :
+			Html::rawElement( 'div', [ 'class' => 'dropdown-item-text' ], $label );
 	}
 
 	/**

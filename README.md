@@ -30,8 +30,8 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkDefaultMode` | `'mixed'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
-| `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code |
-| `$wgCrosswalkEmployerProperty` | none | The same for the person's employer |
+| `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code. The user menu links to the page `Employer/Code`. |
+| `$wgCrosswalkEmployerProperty` | none | The same for the person's employer. The user menu links to the page `Employer`. |
 | `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it, it is the current process. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |

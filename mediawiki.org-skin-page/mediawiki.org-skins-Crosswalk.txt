@@ -484,10 +484,18 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkNameProperty</code> || none || Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows.
 |-
-| <code>$wgCrosswalkOrgProperty</code> || none || The same for the person's organization code
+| <code>$wgCrosswalkOrgProperty</code> || none || The same for the person's organization code. The user menu links it to a subpage of the employer's page.
 |-
-| <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer
+| <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer. The user menu links it to the page with that name.
 |}
+=== Pages for employers and organizations ===
+With <code>$wgCrosswalkEmployerProperty</code> and <code>$wgCrosswalkOrgProperty</code> set, the user menu starts with two links to pages of the same wiki. For someone at "Example Company" with the organization code "AB-12" they are:
+
+* <code>Example Company</code>
+* <code>Example Company/AB-12</code>
+
+If a page does not exist, its link offers to create it, like any other link. An organization code without an employer is shown as plain text.
+
 ===Logo Configuration ===
 The logo is the wiki's own, from <code>[[Manual:$wgLogos|$wgLogos]]</code>. The logo and the name beside it link to the page in <code>$wgCrosswalkHomePage</code>. If the logo has to lead somewhere else, for example to the website of the organization it belongs to, set <code>$wgCrosswalkSiteLogoLink</code>. The name stays as it is:
 

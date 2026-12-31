@@ -47,6 +47,14 @@ class Person {
 		return trim( ( $org === '' ? '' : "($org) " ) . $employer );
 	}
 
+	public function getOrg(): string {
+		return $this->getValues()['org'];
+	}
+
+	public function getEmployer(): string {
+		return $this->getValues()['employer'];
+	}
+
 	/**
 	 * @return string[] With "name", "org" and "employer", each empty if not known
 	 */
