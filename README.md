@@ -27,13 +27,14 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkHomePage` | `'Main Page'` | Page that the logo and the name link to |
 | `$wgCrosswalkSiteLogoLink` | none | Web address or page that only the logo links to, for example `'https://example.org/'`. The name keeps `$wgCrosswalkHomePage`. |
 | `$wgCrosswalkMenuItemMaxWidth` | `170` | Widest a menu name in the wiki header gets, in pixels. Longer names wrap and are centered. The same at every menu text size. `0` keeps every name on one line. Does not affect the folded menu of small windows. |
-| `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe at the top of every page, for example `'INTERNAL USE ONLY'`. `''` shows no stripe. A label, not an access control. |
+| `$wgCrosswalkPolicies` | none | Content use policies for the stripe at the top of every page: `[ 'internal' => [ 'INTERNAL USE ONLY', '#ffffff', '#7a1f1f', 'Project:Content use' ] ]`, that is text, text color, background color, and the web address or page that explains the policy, which the text links to. An empty text shows no stripe. Without colors it is white on gray. A site names its policy in `$wgCrosswalkSites`. A label, not an access control. |
+| `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe if the wiki has no policy in `$wgCrosswalkSites`, or one that is not in `$wgCrosswalkPolicies`. `''` shows no stripe. |
 | `$wgCrosswalkDefaultMode` | `'mixed'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code. The user menu links to the page `Employer/Code`. |
 | `$wgCrosswalkEmployerProperty` | none | The same for the person's employer. The user menu links to the page `Employer`. |
-| `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it (or `null`), it is the current process. The fourth is the site's office, an ID in `$wgCrosswalkOffices` or a list of them: only the sites of the current office and those without one are listed. Also the list of sites if the menu page has none. |
+| `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it (or `null`), it is the current process. The fourth is the site's office, an ID in `$wgCrosswalkOffices` or a list of them: only the sites of the current office and those without one are listed. The fifth is the site's policy, an ID in `$wgCrosswalkPolicies`. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
 | `$wgCrosswalkCorporations` | none | First of three drop-downs at the start of the wiki header, for the levels above the sites: `[ 'id' => [ 'Short', 'Long name', 'https://example.org/' ] ]`. The third value is the web address or page that choosing it opens. One entry alone is a plain link. |
 | `$wgCrosswalkThisCorporation` | none | ID of the corporation of this wiki |
@@ -53,7 +54,7 @@ People who are signed in can set the size of the menu text in the wiki header wi
 
 ## Texts
 
-Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name` and `MediaWiki:Crosswalk-marking` take the place of `$wgCrosswalkName` and `$wgCrosswalkMarking` when they exist; `-` goes back to the setting. The note in Page Comments comes from `MediaWiki:Crosswalk-comments-note`, or else from `$wgCrosswalkCommentsNote`, or else it is a standard text. `-` in `MediaWiki:Crosswalk-comments-note` or `MediaWiki:Crosswalk-menu-note` removes the note from that pane.
+Every text is a page in the MediaWiki namespace, such as `MediaWiki:Crosswalk-by-site`, so a wiki can change or translate it. `Special:AllMessages` lists them with the prefix "crosswalk". `MediaWiki:Crosswalk-name` takes the place of `$wgCrosswalkName` when they exist; `-` goes back to the setting. The note in Page Comments comes from `MediaWiki:Crosswalk-comments-note`, or else from `$wgCrosswalkCommentsNote`, or else it is a standard text. `-` in `MediaWiki:Crosswalk-comments-note` or `MediaWiki:Crosswalk-menu-note` removes the note from that pane.
 
 ## Upgrading from 0.2.0
 

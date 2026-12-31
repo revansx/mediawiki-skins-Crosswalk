@@ -18,15 +18,14 @@ use Skins\Crosswalk\Navigation\Place;
  */
 class SkinCrosswalk extends Chameleon {
 
-	/** Texts that a wiki page can set, and the setting that is used without one */
-	private const SITE_TEXTS = [ 'name' => 'CrosswalkName', 'marking' => 'CrosswalkMarking' ];
-
 	/** Heights in pixels of the parts of the header, as the style sheets draw them */
 	private const MARKING_HEIGHT = 18;
 	private const BARS_HEIGHT = 120;
 
 	/** @inheritDoc */
 	public $skinname = 'crosswalk';
+
+	private ?Policy $policy = null;
 
 	/** @inheritDoc */
 	public $stylename = 'Crosswalk';
@@ -164,7 +163,7 @@ class SkinCrosswalk extends Chameleon {
 			$out->addHeadItem( 'crosswalk-name', Html::inlineStyle( $nameStyle ) );
 		}
 
-		$marking = $this->getSiteText( 'marking' );
+		$marking = $this->getPolicy()->text;
 		if ( $marking !== '' ) {
 			// In the top margin of every printed sheet after the first, which has the banner itself.
 			$out->addHeadItem( 'crosswalk-print', Html::inlineStyle(
@@ -212,21 +211,21 @@ class SkinCrosswalk extends Chameleon {
 	}
 
 	/**
-	 * A text of the wiki's own: from its message page, such as MediaWiki:Crosswalk-marking, or from
-	 * the setting if there is no such page, or if it is empty or "-".
-	 *
-	 * @param string $name One of the keys of self::SITE_TEXTS
+	 * The name in the top bar: from MediaWiki:Crosswalk-name, or from the setting if there is no such
+	 * page, or if it is empty or "-".
 	 */
-	public function getSiteText( string $name ): string {
-		// Messages: crosswalk-name, crosswalk-marking
-		$message = $this->msg( "crosswalk-$name" );
+	public function getFamilyName(): string {
+		$message = $this->msg( 'crosswalk-name' );
 
-		return $message->isDisabled() ?
-			(string)$this->getConfig()->get( self::SITE_TEXTS[$name] ) : $message->text();
+		return $message->isDisabled() ? (string)$this->getConfig()->get( 'CrosswalkName' ) : $message->text();
+	}
+
+	public function getPolicy(): Policy {
+		return $this->policy ??= Policy::newFromConfig( $this->getConfig() );
 	}
 
 	private function getMarkingHeight(): int {
-		return $this->getSiteText( 'marking' ) === '' ? 0 : self::MARKING_HEIGHT;
+		return $this->getPolicy()->text === '' ? 0 : self::MARKING_HEIGHT;
 	}
 
 	/**

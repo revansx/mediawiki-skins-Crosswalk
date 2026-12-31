@@ -20,6 +20,7 @@
 * $wgCrosswalkHomePage
 * $wgCrosswalkSiteLogoLink
 * $wgCrosswalkMenuItemMaxWidth
+* $wgCrosswalkPolicies
 * $wgCrosswalkMarking
 * $wgCrosswalkDefaultMode
 * $wgCrosswalkFooterLinks
@@ -365,11 +366,11 @@ $wgCrosswalkMenuIcons = [
 </syntaxhighlight>
 
 ==== The list of sites ====
-<code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has up to five parts:
+<code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has up to six parts:
 
 <syntaxhighlight lang="php">
-'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page', 'coast' ],
-// prefix      short name  long name     landing page  office
+'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page', 'coast', 'internal' ],
+// prefix      short name  long name     landing page  office   policy
 </syntaxhighlight>
 
 {| class="wikitable"
@@ -396,6 +397,10 @@ $wgCrosswalkMenuIcons = [
 ! Office
 | Says which office the site belongs to, by its ID in <code>$wgCrosswalkOffices</code>. Only the sites of the current office are listed. A site can be in several: <code>[ 'coast', 'inland' ]</code>. On that site itself, the first is the current office. See [[#Corporation, region and office|below]].
 | The site is listed for every office.
+|-
+! Policy
+| Says which content use policy the wiki has, by its ID in <code>$wgCrosswalkPolicies</code>. It sets the text and the colors of the stripe at the top of that wiki's pages. See [[#Content use policies|below]].
+| The stripe shows <code>$wgCrosswalkMarking</code>.
 |}
 
 An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
@@ -433,6 +438,23 @@ $wgCrosswalkOffices = [
 * A server needs only its own offices: whoever chooses another region arrives on that region's server, which has its own list.
 * If your organization uses other words, such as Agency or Center, change <code>MediaWiki:Crosswalk-corporation</code>, <code>MediaWiki:Crosswalk-region</code> and <code>MediaWiki:Crosswalk-office</code>.
 
+==== Content use policies ====
+The stripe at the top of every page says how the content of the wiki may be used. Describe each policy once, and name it in the entry of every site that has it:
+
+<syntaxhighlight lang="php">
+$wgCrosswalkPolicies = [
+	// ID          text                 text color  background color  link
+	'internal' => [ 'INTERNAL USE ONLY', '#ffffff',  '#7a1f1f',        'https://example.org/content-use' ],
+	'public' =>   [ 'PUBLIC',            '#ffffff',  '#3f7a47' ],
+];
+</syntaxhighlight>
+
+* The colors are the same in dark, light and mixed mode, and on paper. Choose two that are easy to tell apart. Without them the stripe is white on gray.
+* The link is a web address or a page of the wiki that explains the policy. The text of the stripe leads there. Without it, the stripe is only text.
+* An empty text shows no stripe.
+* If a wiki has no policy, or its ID is misspelled, the stripe shows <code>$wgCrosswalkMarking</code>, so a mistake does not remove it. Set that to your strictest policy.
+* The stripe is a label. It does not control who can read the wiki.
+
 == Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows. If that is <code>-1</code> (comments only on pages with <code><nowiki><comment-streams/></nowiki></code>), they appear in the content namespaces, or in those of <code>$wgCrosswalkCommentsNamespaces</code>. Other skins keep to <code>-1</code>, so they get no comments at the end of every page. A page with <code><nowiki><no-comment-streams/></nowiki></code> has none. The comments are kept in a stream of their own, named <code>skin-comments</code>.
 
@@ -468,11 +490,9 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 | <code>MediaWiki:Crosswalk-comments-note-closed</code> || Learn about Page Comments... || In place of the note when it is collapsed
 |-
 | <code>MediaWiki:Crosswalk-name</code> || <code>$wgCrosswalkName</code> || Name in the top bar
-|-
-| <code>MediaWiki:Crosswalk-marking</code> || <code>$wgCrosswalkMarking</code> || Stripe at the top of every page
 |}
 
-The pages that have a setting as their default take its place when they exist. For the name and the marking, <code>-</code> goes back to the setting. Headings and labels on the menu pages, names in <code>$wgCrosswalkSites</code> and labels in <code>$wgCrosswalkFooterLinks</code> can also be the name of a message in lower case, as in <code>MediaWiki:Sidebar</code>.
+The pages that have a setting as their default take its place when they exist. For the name, <code>-</code> goes back to the setting. Headings and labels on the menu pages, names in <code>$wgCrosswalkSites</code> and labels in <code>$wgCrosswalkFooterLinks</code> can also be the name of a message in lower case, as in <code>MediaWiki:Sidebar</code>.
 
 === Settings ===
 All settings are optional.
@@ -494,13 +514,15 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkMenuItemMaxWidth</code> || <code>170</code> || Widest a menu name in the wiki header gets, in pixels. Longer names wrap. <code>0</code> keeps every name on one line.
 |-
-| <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe at the top of every page, for example <code>'INTERNAL USE ONLY'</code>. <code><nowiki>''</nowiki></code> shows no stripe. It is a label, not an access control.
+| <code>$wgCrosswalkPolicies</code> || none || Texts and colors of the stripe at the top of every page. See [[#Content use policies|Content use policies]].
+|-
+| <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe of a wiki without a policy. <code><nowiki>''</nowiki></code> shows no stripe.
 |-
 | <code>$wgCrosswalkDefaultMode</code> || <code>'mixed'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-
-| <code>$wgCrosswalkSites</code> || none || Short names, long names, landing pages and offices of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
+| <code>$wgCrosswalkSites</code> || none || Short names, long names, landing pages, offices and policies of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
 |-
 | <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
 |-

@@ -67,7 +67,7 @@ class TopBar extends Component {
 	}
 
 	private function getName(): string {
-		return $this->getSkin()->getSiteText( 'name' ) ?: $this->getSkin()->getConfig()->get( 'Sitename' );
+		return $this->getSkin()->getFamilyName() ?: $this->getSkin()->getConfig()->get( 'Sitename' );
 	}
 
 	/**

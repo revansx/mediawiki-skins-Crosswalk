@@ -6,7 +6,7 @@ use MediaWiki\Html\Html;
 use Skins\Chameleon\Components\Component;
 
 /**
- * The information marking at the very top of the page.
+ * The information marking at the very top of the page, in the colors of the wiki's policy.
  *
  * @license GPL-3.0-or-later
  */
@@ -14,20 +14,26 @@ class Marking extends Component {
 
 	/** @inheritDoc */
 	public function getHtml(): string {
-		$marking = $this->getSkin()->getSiteText( 'marking' );
+		$policy = $this->getSkin()->getPolicy();
 
-		if ( $marking === '' ) {
+		if ( $policy->text === '' ) {
 			return '';
 		}
 
-		return $this->indent() . Html::element(
+		$url = $policy->getUrl();
+
+		return $this->indent() . Html::rawElement(
 			'div',
 			[
 				'class' => 'crosswalk-marking',
+				'style' => $policy->getStyle() ?: null,
 				'role' => 'note',
 				'aria-label' => $this->getSkin()->msg( 'crosswalk-marking-label' )->text()
 			],
-			$marking
+			$url === null ? htmlspecialchars( $policy->text ) : Html::element( 'a', [
+				'href' => $url,
+				'title' => $this->getSkin()->msg( 'crosswalk-marking-link' )->text()
+			], $policy->text )
 		);
 	}
 }
