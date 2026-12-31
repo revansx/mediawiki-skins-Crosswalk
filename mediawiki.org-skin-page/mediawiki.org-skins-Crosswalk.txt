@@ -28,6 +28,11 @@
 * $wgCrosswalkEmployerProperty
 * $wgCrosswalkSites
 * $wgCrosswalkThisSite
+* $wgCrosswalkCorporations
+* $wgCrosswalkThisCorporation
+* $wgCrosswalkRegions
+* $wgCrosswalkThisRegion
+* $wgCrosswalkOffices
 * $wgCrosswalkNonProcessHeadings
 * $wgCrosswalkMenuIcons
 * $wgCrosswalkMenuHelpPage
@@ -82,9 +87,9 @@ File:Crosswalk skin tool list.png|Process: the drop-down lists the processes
 </gallery>
 
 === Page and talk page ===
-The small slider left of the page tools button (three lines) switches between a page and its [[Help:Talk pages|talk page]]. It shows which of the two is open. The talk icon is dim when nobody has started the talk page yet; choosing it then starts one. A talk page belongs to the same process as its page, so the top bar and the Page Menu stay the same. There is no slider where a page cannot have a talk page, as on special pages. <code>$wgCrosswalkPageTalk = false;</code> removes it.
+The small slider in the wiki header, left of the wiki's own menus, switches between a page and its [[Help:Talk pages|talk page]]. It shows which of the two is open. The talk icon is dim when nobody has started the talk page yet; choosing it then starts one. A talk page belongs to the same process as its page, so the top bar and the Page Menu stay the same. There is no slider where a page cannot have a talk page, as on special pages. <code>$wgCrosswalkPageTalk = false;</code> removes it.
 
-The page tools button has everything else that can be done with a page: edit, history, move, watch and so on.
+The page tools button (three lines, beside the search bar) has everything else that can be done with a page: edit, history, move, watch and so on.
 
 Talk pages with [[Extension:Flow|Flow]] (StructuredDiscussions) look like Page Comments, with larger text and more room: initials, name and date above each comment, and replies indented below it. Each topic with its replies is a sheet of paper of its own, except on small screens. The description of the board is in a pane at the right, ''About This Board'', which works like Page Comments and shares its width and buttons.
 
@@ -360,11 +365,11 @@ $wgCrosswalkMenuIcons = [
 </syntaxhighlight>
 
 ==== The list of sites ====
-<code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has four parts:
+<code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has up to five parts:
 
 <syntaxhighlight lang="php">
-'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page' ],
-// prefix      short name  long name     landing page
+'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page', 'coast' ],
+// prefix      short name  long name     landing page  office
 </syntaxhighlight>
 
 {| class="wikitable"
@@ -386,7 +391,11 @@ $wgCrosswalkMenuIcons = [
 | The page that opens when a reader chooses this site in the drop-down or in Find in menu:
 * a page name, such as <code>'Main Page'</code>: always that page
 * <code><nowiki>''</nowiki></code>: the page the reader is on, so from "Foo" to "Foo" on the other wiki. From a main page it is the other wiki's main page.
-| The page of the current process there, or the main page if there is no current process
+| The page of the current process there, or the main page if there is no current process. Write <code>null</code> to leave it out before an office.
+|-
+! Office
+| Says which office the site belongs to, by its ID in <code>$wgCrosswalkOffices</code>. Only the sites of the current office are listed. A site can be in several: <code>[ 'coast', 'inland' ]</code>. On that site itself, the first is the current office. See [[#Corporation, region and office|below]].
+| The site is listed for every office.
 |}
 
 An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
@@ -400,6 +409,29 @@ The wiki you are on is always in the drop-down, at the top if nothing lists it.
 '''Where links lead.''' The landing page belongs to the wiki that readers go to, whichever wiki they come from. Links to a process always open the process: those in the Page Menu when Browse By is set to Process, and results such as <kbd>harbor sch</kbd> in Find in menu.
 
 The skin cannot tell whether a page exists on another wiki. With <code><nowiki>''</nowiki></code>, a reader can arrive at a page that is not there. The top bar then still says which process the reader came from, as in "Harbor : Schedules", with a link to it, as long as that wiki has the same process in its menu.
+
+==== Corporation, region and office ====
+A large organization can have several families of wikis, also on different servers. Three drop-downs at the start of the wiki header lead from one to another, as in "Museums \ North \ Coast". Each has a setting of its own and shows only if that is set:
+
+<syntaxhighlight lang="php">
+$wgCrosswalkCorporations = [ 'mus' => [ 'Museums', 'Example Museums', 'https://example.org/' ] ];
+$wgCrosswalkThisCorporation = 'mus';
+$wgCrosswalkRegions = [
+	'north' => [ 'North', 'Northern Region', 'https://north.example.org/' ],
+	'south' => [ 'South', 'Southern Region', 'https://south.example.org/' ],
+];
+$wgCrosswalkThisRegion = 'north';
+$wgCrosswalkOffices = [
+	'coast' => [ 'Coast', 'Coast Office', 'https://north.example.org/harbor/' ],
+	'inland' => [ 'Inland', 'Inland Office', 'https://north.example.org/city/' ],
+];
+</syntaxhighlight>
+
+* The three parts are the short name, the long name, and the web address or page that opens. An entry without an address is left out, unless this wiki belongs to it.
+* The current office is the one in this wiki's entry in <code>$wgCrosswalkSites</code>, so it has no setting of its own. A wiki without an office lists the sites of all of them.
+* A level with a single entry is a plain link, since there is nothing to choose.
+* A server needs only its own offices: whoever chooses another region arrives on that region's server, which has its own list.
+* If your organization uses other words, such as Agency or Center, change <code>MediaWiki:Crosswalk-corporation</code>, <code>MediaWiki:Crosswalk-region</code> and <code>MediaWiki:Crosswalk-office</code>.
 
 == Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows. If that is <code>-1</code> (comments only on pages with <code><nowiki><comment-streams/></nowiki></code>), they appear in the content namespaces, or in those of <code>$wgCrosswalkCommentsNamespaces</code>. Other skins keep to <code>-1</code>, so they get no comments at the end of every page. A page with <code><nowiki><no-comment-streams/></nowiki></code> has none. The comments are kept in a stream of their own, named <code>skin-comments</code>.
@@ -418,6 +450,8 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 | <code>MediaWiki:Crosswalk-by-site</code> || Site || First choice of the switch
 |-
 | <code>MediaWiki:Crosswalk-by-process</code> || Process || Second choice of the switch
+|-
+| <code>MediaWiki:Crosswalk-corporation</code>, <code>-region</code>, <code>-office</code> || Corporation, Region, Office || Names of the first three drop-downs in the wiki header, shown when pointing at them
 |-
 | <code>MediaWiki:Crosswalk-no-process-focus</code> || (No Process Focus) || In the top bar after the site, on pages that belong to no process
 |-
@@ -466,9 +500,19 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-
-| <code>$wgCrosswalkSites</code> || none || Short names, long names and landing pages of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
+| <code>$wgCrosswalkSites</code> || none || Short names, long names, landing pages and offices of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
 |-
 | <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
+|-
+| <code>$wgCrosswalkCorporations</code> || none || First drop-down in the wiki header. See [[#Corporation, region and office|Corporation, region and office]].
+|-
+| <code>$wgCrosswalkThisCorporation</code> || none || ID of the corporation of this wiki
+|-
+| <code>$wgCrosswalkRegions</code> || none || Second drop-down in the wiki header
+|-
+| <code>$wgCrosswalkThisRegion</code> || none || ID of the region of this wiki
+|-
+| <code>$wgCrosswalkOffices</code> || none || Third drop-down in the wiki header
 |-
 | <code>$wgCrosswalkNonProcessHeadings</code> || none || Menu headings whose pages are not processes
 |-

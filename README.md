@@ -33,8 +33,13 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code. The user menu links to the page `Employer/Code`. |
 | `$wgCrosswalkEmployerProperty` | none | The same for the person's employer. The user menu links to the page `Employer`. |
-| `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it, it is the current process. Also the list of sites if the menu page has none. |
+| `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it (or `null`), it is the current process. The fourth is the site's office, an ID in `$wgCrosswalkOffices` or a list of them: only the sites of the current office and those without one are listed. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
+| `$wgCrosswalkCorporations` | none | First of three drop-downs at the start of the wiki header, for the levels above the sites: `[ 'id' => [ 'Short', 'Long name', 'https://example.org/' ] ]`. The third value is the web address or page that choosing it opens. One entry alone is a plain link. |
+| `$wgCrosswalkThisCorporation` | none | ID of the corporation of this wiki |
+| `$wgCrosswalkRegions` | none | Second drop-down, in the same form |
+| `$wgCrosswalkThisRegion` | none | ID of the region of this wiki |
+| `$wgCrosswalkOffices` | none | Third drop-down, in the same form. The office of this wiki is the one in its entry in `$wgCrosswalkSites`. |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
 | `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |
 | `$wgCrosswalkPageTalk` | `true` | Show the switch between a page and its talk page in the wiki header |

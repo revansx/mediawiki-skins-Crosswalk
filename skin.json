@@ -80,7 +80,27 @@
 		},
 		"CrosswalkSites": {
 			"value": {},
-			"description": "The sites, as interwiki prefix => long name, or prefix => [ short name, long name, landing page ]. An empty landing page is the page the reader is on; without one it is the page of the current process. Also the list of sites if the menu page has none."
+			"description": "The sites, as interwiki prefix => long name, or prefix => [ short name, long name, landing page, office ]. The office is an ID in CrosswalkOffices, or a list of them; the sites of other offices are not listed. An empty landing page is the page the reader is on; without one, or with null, it is the page of the current process. Also the list of sites if the menu page has none."
+		},
+		"CrosswalkCorporations": {
+			"value": {},
+			"description": "First drop-down in the wiki header, as ID => [ short name, long name, web address or page ]. Not shown if empty."
+		},
+		"CrosswalkThisCorporation": {
+			"value": "",
+			"description": "ID of the corporation that this wiki belongs to."
+		},
+		"CrosswalkRegions": {
+			"value": {},
+			"description": "Second drop-down, like CrosswalkCorporations."
+		},
+		"CrosswalkThisRegion": {
+			"value": "",
+			"description": "ID of the region that this wiki belongs to."
+		},
+		"CrosswalkOffices": {
+			"value": {},
+			"description": "Third drop-down, like CrosswalkCorporations. The office of a wiki is in its entry in CrosswalkSites."
 		},
 		"CrosswalkThisSite": {
 			"value": "",

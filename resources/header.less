@@ -13,13 +13,12 @@
 		color: var( --crosswalk-text );
 
 		.navbar-nav:not( .right ) {
-			gap: 2px;
 			margin-left: -12px;
 		}
 
-		.navbar-nav:not( .right ) > div > .nav-link {
-			padding: 7px 12px;
-			border-radius: 8px;
+		.crosswalk-menus > div > .nav-link {
+			padding: 6px 12px;
+			border-radius: 9px;
 			color: var( --crosswalk-muted );
 			font-weight: 500;
 			font-size: ~'calc( 14.5px * var( --crosswalk-menu-scale, 1 ) )';
@@ -74,6 +73,77 @@
 			}
 		}
 
+		/* Corporation, region and office, and the wiki's own menus: boxes like the switch between them */
+		.crosswalk-places,
+		.crosswalk-menus {
+			display: flex;
+			align-items: center;
+			align-self: center;
+			box-sizing: border-box;
+			min-height: 40px;
+			padding: 3px;
+			border: 1px solid var( --crosswalk-edge );
+			border-radius: 12px;
+			background: var( --crosswalk-search );
+		}
+
+		.crosswalk-places {
+			flex: none;
+			width: max-content;
+			margin-left: 12px; /* in line with the logo */
+		}
+
+		.crosswalk-menus {
+			flex: 1 1 auto;
+			gap: 2px;
+
+			/* Just below the box, not the button in it */
+			.dropdown-menu {
+				translate: 0 4px;
+			}
+		}
+
+		.crosswalk-part-of {
+			color: var( --crosswalk-muted );
+			font-size: ~'calc( 14.5px * var( --crosswalk-menu-scale, 1 ) )';
+			line-height: 1.3;
+			user-select: none;
+		}
+
+		.crosswalk-place > .nav-link {
+			display: flex;
+			align-items: center;
+			min-height: 32px;
+			padding: 0 6px;
+			border-radius: 9px;
+			color: var( --crosswalk-muted );
+			font-weight: 600;
+			font-size: ~'calc( 14.5px * var( --crosswalk-menu-scale, 1 ) )';
+			line-height: 1.3;
+			white-space: nowrap;
+
+			&:hover,
+			&.show {
+				background: var( --crosswalk-raised );
+				color: var( --crosswalk-text );
+			}
+		}
+
+		.crosswalk-place .dropdown-item {
+			display: flex;
+			gap: 12px;
+
+			b {
+				flex: none;
+				min-width: 3.5em;
+			}
+
+			&[ aria-current ] {
+				background: var( --crosswalk-accent );
+				color: var( --crosswalk-on-accent );
+			}
+		}
+
 		/* Page and talk page: a small version of the slider in the top bar. It is on the side of the
 		   page that is open. */
 		.crosswalk-page-talk {
@@ -84,7 +154,7 @@
 			box-sizing: border-box;
 			width: max-content;
 			height: 40px;
-			margin-right: 8px;
+			margin: 0 8px;
 			padding: 3px;
 			border: 1px solid var( --crosswalk-edge );
 			border-radius: 12px;
@@ -101,6 +171,11 @@
 				&:hover {
 					color: var( --crosswalk-text );
 				}
+			}
+
+			/* In line with the logo if nothing is before it */
+			&:first-child {
+				margin-left: 12px;
 			}
 
 			.crosswalk-icon {
@@ -279,6 +354,21 @@
 	.skin-crosswalk #mw-navigation .crosswalk-page-talk {
 		margin: 12px auto 6px;
 	}
+
+	.skin-crosswalk #mw-navigation .navbar-more-tools {
+		margin: 12px auto 6px;
+	}
+
+	.skin-crosswalk #mw-navigation .crosswalk-places {
+		margin: 6px auto;
+	}
+
+	.skin-crosswalk #mw-navigation .crosswalk-menus {
+		flex-direction: column;
+		width: 80%;
+		margin: 6px auto;
+	}
+
 }
 
 @media ( max-width: 800px ) {
@@ -290,8 +380,8 @@
 }
 
 /* The search box is as wide as Page Comments when open, also while someone resizes the pane.
-   Where the menus leave less room, the box gives way first, then the menu names wrap more. On
-   smaller screens both are in the folded menu; 1105px is where Chameleon folds it. */
+   Where the menus leave less room, the search box gives way first, then the menus take a second
+   row. On smaller screens both are in the folded menu; 1105px is where Chameleon folds it. */
 @media ( min-width: 1105px ) {
 	.skin-crosswalk #mw-navigation {
 		.navbar-collapse {
@@ -300,16 +390,12 @@
 
 		/* $wgCrosswalkMenuItemMaxWidth, the same at every text size: smaller text must never wrap
 		   where larger text does not. A single long word may be wider. */
-		.navbar-collapse > .navbar-nav:not( .right ) {
-			align-items: center;
-		}
-
-		.navbar-collapse > .navbar-nav:not( .right ) > div {
+		.crosswalk-menus > div {
 			min-width: min-content;
 			max-width: var( --crosswalk-menu-item-width, 170px );
 		}
 
-		.navbar-collapse > .navbar-nav:not( .right ) > div > .nav-link {
+		.crosswalk-menus > div > .nav-link {
 			line-height: 1.3;
 			text-align: center;
 			white-space: var( --crosswalk-menu-item-wrap, normal );
@@ -317,7 +403,7 @@
 
 		/* The arrow follows the last word but is not part of the line, so it never wraps by itself.
 		   The padding has its room. */
-		.navbar-collapse > .navbar-nav:not( .right ) > div > .dropdown-toggle {
+		.crosswalk-menus > div > .dropdown-toggle {
 			padding-right: ~'calc( 12px + 0.855em )';
 
 			&::after {
@@ -326,18 +412,30 @@
 			}
 		}
 
-		/* As wide as its parts need, plus all the room that the menus leave */
+		/* The box of menus grows; the search box shrinks, long before the menus do. */
+		.navbar-collapse > .navbar-nav:not( .right ) {
+			flex: 1 1 auto;
+			align-items: center;
+			min-width: 0;
+		}
+
+		/* A second row if there are more menus than fit */
+		.crosswalk-menus {
+			flex-wrap: wrap;
+			min-width: 0;
+		}
+
 		.navbar-nav.right {
-			flex: 1 0 auto;
-			justify-content: flex-end;
-			width: min-content;
+			flex: 0 1000000 auto;
+			min-width: 168px;
+			margin-left: 8px !important; /* stylelint-disable-line declaration-no-important */
 		}
 
 		.p-search {
-			flex: 1 1 120px;
+			flex: 0 1 auto;
 			box-sizing: content-box;
+			width: var( --crosswalk-comments-width );
 			min-width: 120px;
-			max-width: var( --crosswalk-comments-width );
 			/* Ends in line with the button above it */
 			padding-right: 0;
 			padding-left: 8px;
@@ -354,8 +452,11 @@
 			}
 		}
 
+		.navbar-nav.right {
+			min-width: 140px;
+		}
+
 		.p-search {
-			flex-basis: 92px;
 			min-width: 92px;
 		}
 	}

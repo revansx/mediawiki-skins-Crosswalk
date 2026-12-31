@@ -28,6 +28,16 @@ class Navigation {
 	private const OLD_PAGES = [ 'process' => 'Sidebar-tool-options' ];
 	private const OLD_RELATED = 'RELATED-TOOLS';
 
+	/** The levels above the sites, each with its setting */
+	public const LEVELS = [
+		'corporation' => 'CrosswalkCorporations',
+		'region' => 'CrosswalkRegions',
+		'office' => 'CrosswalkOffices'
+	];
+
+	/** What this wiki belongs to. Its office is part of its entry in the list of sites. */
+	private const THIS = [ 'corporation' => 'CrosswalkThisCorporation', 'region' => 'CrosswalkThisRegion' ];
+
 	private const OWN = [ 'GROUP-SIDEBAR', 'USER-SIDEBAR', 'CATEGORY-SIDEBAR' ];
 	private const RELATED = 'RELATED-PROCESSES';
 	private const IGNORED = [ 'SEARCH', 'TOOLBOX', 'LANGUAGES' ];
@@ -51,6 +61,9 @@ class Navigation {
 
 	/** @var string[] Categories of the page, empty if the reader may not read it */
 	private array $categories = [];
+
+	/** The first office of this wiki that is in the settings */
+	private ?string $currentOffice = null;
 
 	private Site $currentSite;
 	private ?Process $currentProcess;
@@ -93,6 +106,32 @@ class Navigation {
 	/** @return Process[] */
 	public function getProcesses(): array {
 		return $this->processes;
+	}
+
+	/**
+	 * What the settings list for a level.
+	 *
+	 * @param string $level One of the keys of self::LEVELS
+	 * @return Place[]
+	 */
+	public function getPlaces( string $level ): array {
+		$config = $this->context->getConfig();
+		$currentId = isset( self::THIS[$level] ) ?
+			(string)$config->get( self::THIS[$level] ) : (string)$this->currentOffice;
+		$places = [];
+
+		foreach ( (array)$config->get( self::LEVELS[$level] ) as $id => $entry ) {
+			[ $short, $long, $link ] = is_array( $entry ) ?
+				array_pad( array_map( 'strval', array_values( $entry ) ), 3, '' ) : [ '', (string)$entry, '' ];
+			$place = new Place( $short ?: (string)$id, $long, Place::getAddress( $link ), (string)$id === $currentId );
+
+			// Choosing it would lead nowhere.
+			if ( $place->url !== null || $place->isCurrent ) {
+				$places[] = $place;
+			}
+		}
+
+		return $places;
 	}
 
 	public function getCurrentSite(): Site {
@@ -201,6 +240,7 @@ class Navigation {
 		foreach ( $group['lines'] as $line ) {
 			$site = $this->findSiteOfLine( $line );
 			$process = $own ? null : $this->findProcessOfLine( $line );
+			$link = null;
 
 			if ( $site ) {
 				$link = $this->makeLink( $this->getText( $line['label'] ),
@@ -211,9 +251,10 @@ class Navigation {
 			} elseif ( $process ) {
 				$link = $this->makeLink( $process->label, $process->page->getLocalURL(), $process === $this->currentProcess );
 				$chosen++;
-			} else {
+			} elseif ( $this->getSitePrefix( $line['target'] ) === null ) {
 				$link = $this->makePlainLink( $line );
 			}
+			// What is left is a site of another office, or one that the wiki does not know.
 
 			if ( $link ) {
 				$links[] = $link;
@@ -310,9 +351,21 @@ class Navigation {
 			$listed = [ $thisId => [ '', '' ] ] + $listed;
 		}
 
+		$known = array_map( 'strval', array_keys( (array)$config->get( 'CrosswalkOffices' ) ) );
+		$this->currentOffice = array_values( array_intersect( $this->getOffices( $names[$thisId] ?? '' ), $known ) )[0]
+			?? null;
+
 		foreach ( $listed as $id => [ $label, $group ] ) {
 			$id = (string)$id;
 			$isThis = $id === $thisId;
+			$offices = $this->getOffices( $names[$id] ?? '' );
+
+			// Only the sites of the current office, and those that belong to none
+			if ( !$isThis && $this->currentOffice !== null && $offices !== [] &&
+				!in_array( $this->currentOffice, $offices, true )
+			) {
+				continue;
+			}
 
 			if ( !$isThis && !$this->interwikiLookup->isValidInterwiki( $id ) ) {
 				continue;
@@ -330,6 +383,14 @@ class Navigation {
 				$this->currentSite = $site;
 			}
 		}
+	}
+
+	/**
+	 * @param array|string $entry Of the setting CrosswalkSites
+	 * @return string[]
+	 */
+	private function getOffices( $entry ): array {
+		return is_array( $entry ) ? array_map( 'strval', (array)( array_values( $entry )[3] ?? [] ) ) : [];
 	}
 
 	private function findProcesses(): void {

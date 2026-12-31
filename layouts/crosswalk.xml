@@ -30,9 +30,12 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 		<component type="Skins\Crosswalk\Components\TopBar"/>
 
 		<component type="NavbarHorizontal">
-			<component type="NavMenu" flatten="navigation"/>
-			<component type="Menu" message="secondary-menu"/>
-			<component type="Skins\Crosswalk\Components\PageTalk" position="right"/>
+			<component type="Skins\Crosswalk\Components\PlaceMenus"/>
+			<component type="Skins\Crosswalk\Components\PageTalk"/>
+			<component type="Skins\Crosswalk\Components\WikiMenus">
+				<component type="NavbarHorizontal\NavMenu" flatten="navigation"/>
+				<component type="NavbarHorizontal\Menu" message="secondary-menu"/>
+			</component>
 			<component type="PageTools" buttons="" class="flex-row" position="right" hideSelectedNameSpace="yes" hideDiscussionLink="yes"/>
 			<component type="SearchBar" class="order-first order-cmln-0" position="right" buttons="go"/>
 		</component>

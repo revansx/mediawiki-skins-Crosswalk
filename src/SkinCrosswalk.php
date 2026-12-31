@@ -9,6 +9,7 @@ use MediaWiki\Title\Title;
 use Skins\Chameleon\Chameleon;
 use Skins\Crosswalk\Navigation\MenuPages;
 use Skins\Crosswalk\Navigation\Navigation;
+use Skins\Crosswalk\Navigation\Place;
 
 /**
  * Chameleon with Crosswalk's own page layout and page parts.
@@ -90,9 +91,7 @@ class SkinCrosswalk extends Chameleon {
 	 * home page like the name.
 	 */
 	public function getLogoUrl(): ?string {
-		$link = trim( (string)$this->getConfig()->get( 'CrosswalkSiteLogoLink' ) );
-
-		return preg_match( '#^(https?:)?//#i', $link ) ? $link : Title::newFromText( $link )?->getLinkURL();
+		return Place::getAddress( (string)$this->getConfig()->get( 'CrosswalkSiteLogoLink' ) );
 	}
 
 	public function getNavigation(): Navigation {
