@@ -13,7 +13,7 @@
 @crosswalk-heading-row: ~'tr:where( :not( :has( > td ) ) )';
 @crosswalk-no-own-color: ~':where( :not( [ style*="color" ], [ style*="color" ] * ) )';
 @crosswalk-data-row: ~'tr:where( :has( > td ) )';
-@crosswalk-pointed-row: ~':where( @{crosswalk-table} > tbody > @{crosswalk-data-row}:not( [ bgcolor ] ):hover, .dataTable > tbody > tr:hover )';
+@crosswalk-pointed-row: ~':where( @{crosswalk-table} > tbody > @{crosswalk-data-row}:not( [ bgcolor ] ):hover )';
 
 .crosswalk-table-cell() {
 	border: 0 solid var( --crosswalk-box-line );
@@ -95,6 +95,12 @@ table.smwtable-clean > * > tr > td {
 		color: var( --crosswalk-text );
 	}
 
+	/* Semantic Result Formats gives cells fixed light colors. */
+	> tbody > tr > th,
+	> tbody > tr > td {
+		background-color: transparent;
+	}
+
 	> thead > tr > th {
 		color: var( --crosswalk-muted );
 		font-size: 0.875em;
@@ -113,7 +119,8 @@ table.smwtable-clean > * > tr > td {
 @media screen and ( hover: hover ) {
 	@{crosswalk-pointed-row},
 	table.smwtable-striped.smwtable-striped > tbody > tr:hover,
-	table.smwtable-clean.smwtable-clean > tbody > tr:hover {
+	table.smwtable-clean.smwtable-clean > tbody > tr:hover,
+	table.dataTable.dataTable > tbody > tr:hover {
 		background-color: var( --crosswalk-info-back );
 	}
 }

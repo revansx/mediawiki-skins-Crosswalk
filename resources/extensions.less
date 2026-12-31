@@ -170,8 +170,75 @@
 			color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
 		}
 
+		.dt-button,
+		.dt-paging-button {
+			background-image: none !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		.dt-button:hover,
+		.dt-paging-button:hover,
 		.dt-paging-button.current {
 			background-color: var( --crosswalk-raised ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		/* DataTables makes it white, with an important rule. */
+		.dt-paging .dt-paging-button:hover {
+			color: var( --crosswalk-text ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+
+		/* No box, so that it does not look like one to click. DataTables' own color is important
+		   too, and its selector is long. */
+		.dt-paging .dt-paging-button.disabled.disabled.disabled {
+			border-color: transparent !important; /* stylelint-disable-line declaration-no-important */
+			background-color: transparent !important; /* stylelint-disable-line declaration-no-important */
+			color: var( --crosswalk-muted ) !important; /* stylelint-disable-line declaration-no-important */
+		}
+	}
+
+	/* The button "Export" of these tables and its menu. The class is there twice because Semantic
+	   MediaWiki has rules that are as strong, and may come later. */
+	.smw-dropdown.smw-dropdown {
+		> a,
+		> button {
+			border-color: var( --crosswalk-edge );
+			background-color: var( --crosswalk-field );
+			color: var( --crosswalk-text );
+
+			&::before {
+				border-top-color: currentcolor;
+			}
+		}
+
+		&:hover > a,
+		&:hover > button {
+			background-color: var( --crosswalk-raised );
+		}
+
+		.smw-dropdown-menu {
+			border-color: var( --crosswalk-edge );
+			background-color: var( --crosswalk-field );
+			box-shadow: 0 3px 6px var( --crosswalk-shadow );
+
+			&::before {
+				border-bottom-color: var( --crosswalk-edge );
+			}
+
+			&::after {
+				border-bottom-color: var( --crosswalk-field );
+			}
+
+			li:hover {
+				background-color: var( --crosswalk-raised );
+			}
+
+			li a {
+				color: var( --crosswalk-text );
+			}
+
+			.divider,
+			.divider:hover {
+				background-color: var( --crosswalk-box-line );
+			}
 		}
 	}
 
