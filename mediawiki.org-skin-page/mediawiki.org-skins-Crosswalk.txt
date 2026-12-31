@@ -82,7 +82,9 @@ File:Crosswalk skin tool list.png|Process: the drop-down lists the processes
 </gallery>
 
 === Page and talk page ===
-The small slider beside the edit button switches between a page and its [[Help:Talk pages|talk page]]. It shows which of the two is open. The talk icon is dim when nobody has started the talk page yet; choosing it then starts one. A talk page belongs to the same process as its page, so the top bar and the Page Menu stay the same. There is no slider where a page cannot have a talk page, as on special pages. <code>$wgCrosswalkPageTalk = false;</code> removes it.
+The small slider left of the <code>...</code> menu switches between a page and its [[Help:Talk pages|talk page]]. It shows which of the two is open. The talk icon is dim when nobody has started the talk page yet; choosing it then starts one. A talk page belongs to the same process as its page, so the top bar and the Page Menu stay the same. There is no slider where a page cannot have a talk page, as on special pages. <code>$wgCrosswalkPageTalk = false;</code> removes it.
+
+The <code>...</code> menu has everything else that can be done with a page: edit, history, move, watch and so on.
 
 === The flyout panes ===
 Each pane is a thin bar at the edge of the window until it is needed. The number on a bar is the number of unread notifications, or of comments on the page.
