@@ -348,6 +348,38 @@ $wgCrosswalkMenuIcons = [
 ];
 </syntaxhighlight>
 
+==== The list of sites ====
+<code>$wgCrosswalkSites</code> gives each wiki of the family its names. Every entry has three parts:
+
+<syntaxhighlight lang="php">
+'harbor' => [ 'Harbor', 'Harbor Museum' ],
+// prefix      short name  long name
+</syntaxhighlight>
+
+{| class="wikitable"
+! Part !! What it does !! If it is missing
+|-
+! Prefix
+| Says which wiki this is. It is the wiki's [[Manual:Interwiki|interwiki prefix]], in lower case, and the skin takes the wiki's address from the interwiki table. The prefix of the wiki you are on is the one in <code>$wgCrosswalkThisSite</code>, and needs no interwiki entry.
+| A site whose prefix is not in the interwiki table is left out, without a message.
+|-
+! Short name
+| Shows in the top bar, in bold in the drop-down of sites, and in front of the current process, as in "Harbor Schedules". It is also the word for the site in Find in menu, as in <kbd>harbor sch</kbd>, so one short word is best.
+| The wiki's own name (<code>$wgSitename</code>) for the wiki you are on, the prefix for others
+|-
+! Long name
+| Shows after the short name in the top bar and in the drop-down, and as the heading of the Page Menu when Browse By is set to Site.
+| Only the short name shows.
+|}
+
+An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
+
+'''Which sites are listed''' depends on <code>MediaWiki:Sidebar-process-options</code>:
+* ''If that page lists sites,'' it decides which sites the drop-down has, their order and their headings. Its labels replace the short names, so <code>$wgCrosswalkSites</code> only adds the long names. A site that is only in <code>$wgCrosswalkSites</code> is not shown.
+* ''If it lists none,'' the drop-down has the sites of <code>$wgCrosswalkSites</code>, in that order and without headings. The Page Menu still needs the page to show a process at every site.
+
+The wiki you are on is always in the drop-down, at the top if nothing lists it. Choosing another site opens the page of the current process there, or that wiki's main page if there is no current process.
+
 == Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows. If that is <code>-1</code> (comments only on pages with <code><nowiki><comment-streams/></nowiki></code>), they appear in the content namespaces, or in those of <code>$wgCrosswalkCommentsNamespaces</code>. Other skins keep to <code>-1</code>, so they get no comments at the end of every page. A page with <code><nowiki><no-comment-streams/></nowiki></code> has none. The comments are kept in a stream of their own, named <code>skin-comments</code>.
 
@@ -409,7 +441,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-
-| <code>$wgCrosswalkSites</code> || none || Names of the sites, by interwiki prefix. Also the list of sites if the menu page has none.
+| <code>$wgCrosswalkSites</code> || none || Short and long names of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
 |-
 | <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
 |-
