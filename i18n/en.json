@@ -25,6 +25,7 @@
 	"crosswalk-choose-site": "Go to site: $1",
 	"crosswalk-choose-process": "Go to process: $1",
 	"crosswalk-no-process": "Non-Process Related Page",
+	"crosswalk-no-process-focus": "(No Process Focus)",
 	"crosswalk-page-menu": "Page Menu",
 	"crosswalk-page-comments": "Page Comments",
 	"crosswalk-unread": "unread notifications",

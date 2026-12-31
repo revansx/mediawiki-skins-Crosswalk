@@ -76,7 +76,7 @@
 		},
 		"CrosswalkSites": {
 			"value": {},
-			"description": "Long names of the sites, as interwiki prefix => name, or prefix => [ short name, long name ]. Also the list of sites if the menu page has none."
+			"description": "The sites, as interwiki prefix => long name, or prefix => [ short name, long name, landing page ]. An empty landing page is the page the reader is on; without one it is the page of the current process. Also the list of sites if the menu page has none."
 		},
 		"CrosswalkThisSite": {
 			"value": "",

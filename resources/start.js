@@ -39,6 +39,20 @@ function ( defaultMode, isSignedIn ) {
 		root.dispatchEvent( new Event( 'crosswalk-settings' ) );
 	}
 
+	// The process that the reader comes from, sent along by another wiki. menu.js shows it. The history
+	// keeps it when the page is loaded again.
+	( function () {
+		var sent = location.hash.match( /^#crosswalk-process=(.+)/ ),
+			from = sent ? sent[ 1 ] : ( history.state || {} ).crosswalkFrom;
+
+		if ( sent ) {
+			history.replaceState( { crosswalkFrom: from }, '', location.pathname + location.search );
+		}
+		if ( from ) {
+			root.dataset.crosswalkFrom = from;
+		}
+	}() );
+
 	apply( true );
 	// A choice made on another page or wiki shows on return to this one, also with the Back button.
 	document.addEventListener( 'visibilitychange', function () {

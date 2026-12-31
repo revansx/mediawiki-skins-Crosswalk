@@ -81,7 +81,8 @@ class SkinCrosswalk extends Chameleon {
 				$services->getUserGroupManager(),
 				$services->getHookContainer()
 			),
-			$services->getInterwikiLookup()
+			$services->getInterwikiLookup(),
+			$services->getNamespaceInfo()
 		);
 	}
 

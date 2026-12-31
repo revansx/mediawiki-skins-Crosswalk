@@ -8,11 +8,32 @@ const LIMIT = 12,
 
 let chosen = 0;
 
+/* ---------- The process that the reader comes from ---------- */
+
+// Another wiki of the family sent the reader to the same page here. If this page has no process of its
+// own, mostly because it does not exist, the way back to the process stays in the top bar.
+const from = document.documentElement.dataset.crosswalkFrom,
+	selection = document.querySelector( '.crosswalk-selection' ),
+	origin = from && selection && !selection.querySelector( 'a' ) &&
+		Array.from( document.querySelectorAll( '.crosswalk-topbar [data-process]' ) )
+			.find( ( link ) => link.dataset.process === from );
+
+if ( origin ) {
+	const link = document.createElement( 'a' );
+	link.href = origin.href;
+	link.textContent = origin.textContent;
+	selection.querySelector( 'span' ).replaceWith( link );
+	document.querySelectorAll( '.crosswalk-topbar [data-landing="same"]:not( [aria-current] )' ).forEach( ( site ) => {
+		site.hash = '#crosswalk-process=' + from;
+	} );
+}
+
 /* ---------- What can be found: sites, processes, and every other link of the two menus ---------- */
 
 const sites = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-site]' ), ( link ) => ( {
 		short: link.dataset.short,
 		pattern: link.dataset.pattern,
+		landing: link.dataset.landing ? link.href : '',
 		isCurrent: link.hasAttribute( 'aria-current' ),
 		words: ( link.textContent + ' ' + link.dataset.site ).toLowerCase().split( /[\s-]+/ )
 			.concat( link.dataset.site.toLowerCase() )
@@ -65,7 +86,7 @@ function findAtSite( words ) {
 		results: ( rest.length ? [] : [ {
 			label: mw.msg( 'crosswalk-find-all', site.short ),
 			note: '',
-			url: site.pattern.replace( '$1', '' )
+			url: site.landing || site.pattern.replace( '$1', '' )
 		} ] ).concat( getProcessesAt( site, rest ) )
 	};
 }

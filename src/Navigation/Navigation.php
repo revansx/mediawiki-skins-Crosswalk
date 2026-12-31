@@ -4,6 +4,7 @@ namespace Skins\Crosswalk\Navigation;
 
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Interwiki\InterwikiLookup;
+use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;
 
@@ -36,6 +37,9 @@ class Navigation {
 	/** What follows a site's prefix on a line that stands for the site itself */
 	private const SITE_PAGE = 'wikiPageName';
 
+	/** Carries the current process to another wiki, at the end of an address */
+	public const PROCESS_FRAGMENT = '#crosswalk-process=';
+
 	/** @var array<string,array[]|null> Groups of each menu page, null if the page does not exist */
 	private array $pages = [];
 
@@ -54,7 +58,8 @@ class Navigation {
 	public function __construct(
 		private readonly IContextSource $context,
 		private readonly MenuPages $menuPages,
-		private readonly InterwikiLookup $interwikiLookup
+		private readonly InterwikiLookup $interwikiLookup,
+		private readonly NamespaceInfo $namespaceInfo
 	) {
 		$title = $context->getTitle();
 
@@ -110,6 +115,45 @@ class Navigation {
 	}
 
 	/**
+	 * Address that choosing a site leads to.
+	 */
+	public function getLandingUrl( Site $site ): string {
+		$title = $this->context->getTitle();
+
+		if ( $site->landing === null ) {
+			return $this->getUrl( $site, $this->currentProcess );
+		}
+
+		if ( $site->landing !== '' ) {
+			$page = Title::newFromText( $site->landing );
+			if ( $site->isThis ) {
+				return ( $page ?? Title::newMainPage() )->getLocalURL();
+			}
+			[ $name, $fragment ] = array_pad( explode( '#', $site->landing, 2 ), 2, '' );
+			return Title::makeTitle( NS_MAIN, $name, $fragment, $site->id )->getFullURL();
+		}
+
+		// Main pages have a different name on each wiki.
+		if ( !$title || $title->isMainPage() || $title->isSpecial( 'Badtitle' ) ) {
+			return $this->getUrl( $site, null );
+		}
+
+		if ( $site->isThis ) {
+			return $title->getLocalURL();
+		}
+
+		// "Project" and other namespaces can have a different name there. The names in English always work.
+		$namespace = $this->namespaceInfo->getCanonicalName( $title->getNamespace() ) ?: $title->getNsText();
+		$name = ( $namespace === '' ? '' : "$namespace:" ) . $title->getDBkey();
+		$url = Title::makeTitle( NS_MAIN, $name, '', $site->id )->getFullURL();
+
+		// If the page does not exist there, nothing on it tells its process. See resources/start.js.
+		return $this->currentProcess && !$title->equals( $this->currentProcess->page )
+			? $url . self::PROCESS_FRAGMENT . $this->currentProcess->page->getPrefixedURL()
+			: $url;
+	}
+
+	/**
 	 * Address of any page at a site, with $1 for the page name.
 	 */
 	public function getUrlPattern( Site $site ): string {
@@ -156,7 +200,9 @@ class Navigation {
 
 			if ( $site ) {
 				$link = $this->makeLink( $this->getText( $line['label'] ),
-					$this->getUrl( $site, $this->currentProcess ), $site->isThis );
+					// The menu of a process always leads to the process.
+					$this->currentProcess ? $this->getUrl( $site, $this->currentProcess ) : $this->getLandingUrl( $site ),
+					$site->isThis );
 				$chosen += $site->isThis ? 10 : 0;
 			} elseif ( $process ) {
 				$link = $this->makeLink( $process->label, $process->page->getLocalURL(), $process === $this->currentProcess );
@@ -272,7 +318,8 @@ class Navigation {
 			[ $short, $long ] = is_array( $name ) ? array_pad( array_values( $name ), 2, '' ) : [ '', $name ];
 			[ $short, $long ] = [ $this->getText( (string)$short ), $this->getText( (string)$long ) ];
 			$short = $label ?: $short ?: ( $isThis ? $config->get( 'Sitename' ) : $id );
-			$site = new Site( $id, $short, $long, $group, $isThis );
+			$landing = is_array( $name ) ? array_values( $name )[2] ?? null : null;
+			$site = new Site( $id, $short, $long, $group, $isThis, $landing === null ? null : trim( $landing ) );
 			$this->sites[] = $site;
 
 			if ( $isThis ) {

@@ -94,11 +94,13 @@ class TopBar extends Component {
 				'a',
 				[
 					'class' => 'dropdown-item',
-					'href' => $navigation->getUrl( $site, $navigation->getCurrentProcess() ),
+					'href' => $navigation->getLandingUrl( $site ),
 					'aria-current' => $site === $current ? 'true' : null,
 					'data-site' => $site->id,
 					'data-short' => $site->short,
-					'data-pattern' => $navigation->getUrlPattern( $site )
+					'data-pattern' => $navigation->getUrlPattern( $site ),
+					// Which page choosing it opens: a certain one, or the one the reader is on
+					'data-landing' => $site->landing === null ? null : ( $site->landing === '' ? 'same' : 'page' )
 				],
 				$this->getSiteLabel( $site )
 			);
@@ -196,14 +198,16 @@ class TopBar extends Component {
 	}
 
 	/**
-	 * Both choices, such as "ABC Schedules".
+	 * The site and the process of the page, such as "ABC : Schedules". Both are always there.
 	 */
 	private function getSelection( Navigation $navigation ): string {
 		$process = $navigation->getCurrentProcess();
 
 		return Html::rawElement( 'span', [ 'class' => 'crosswalk-selection' ],
-			htmlspecialchars( $navigation->getCurrentSite()->short ) .
-			( $process ? ' ' . Html::element( 'a', [ 'href' => $process->page->getLocalURL() ], $process->label ) : '' )
+			htmlspecialchars( $navigation->getCurrentSite()->short ) . ' : ' .
+			( $process ?
+				Html::element( 'a', [ 'href' => $process->page->getLocalURL() ], $process->label ) :
+				Html::element( 'span', [], $this->getSkin()->msg( 'crosswalk-no-process-focus' )->text() ) )
 		);
 	}
 

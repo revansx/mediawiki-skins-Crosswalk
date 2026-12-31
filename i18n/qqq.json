@@ -25,6 +25,7 @@
 	"crosswalk-choose-site": "Tooltip of the drop-down that lists the sites, and its label for screen readers.\n\nParameters:\n* $1 - the current site",
 	"crosswalk-choose-process": "Tooltip of the drop-down that lists the processes, and its label for screen readers.\n\nParameters:\n* $1 - the current process",
 	"crosswalk-no-process": "Shown in place of a process's name on pages that belong to no process",
+	"crosswalk-no-process-focus": "Shown in the top bar after the name of the site and a colon, in place of the name of a process",
 	"crosswalk-page-menu": "Name of the left pane",
 	"crosswalk-page-comments": "Name of the right pane",
 	"crosswalk-unread": "For screen readers, after the number of unread notifications",

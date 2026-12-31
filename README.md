@@ -31,7 +31,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code |
 | `$wgCrosswalkEmployerProperty` | none | The same for the person's employer |
-| `$wgCrosswalkSites` | none | Names of the sites: `[ 'abc' => [ 'ABC', 'Long name' ] ]`, by interwiki prefix. Also the list of sites if the menu page has none. |
+| `$wgCrosswalkSites` | none | The sites, by interwiki prefix: `[ 'abc' => [ 'ABC', 'Long name', 'Main Page' ] ]`. The third value is the page that choosing the site opens: `''` is the page the reader is on, and without it, it is the current process. Also the list of sites if the menu page has none. |
 | `$wgCrosswalkThisSite` | the wiki's ID | Interwiki prefix of this wiki |
 | `$wgCrosswalkNonProcessHeadings` | none | Menu headings whose pages are not processes |
 | `$wgCrosswalkMenuIcons` | none | Icons of the headings in the Page Menu and the Browse By drop-downs: `[ 'Heading' => 'calendar' ]`. Names are in `src/Components/Icon.php`. |

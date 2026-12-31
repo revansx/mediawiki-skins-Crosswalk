@@ -189,7 +189,7 @@ Changing the switch never takes you away from the page. It only changes the Page
 '''Some examples'''
 * ''Working at one site.'' Choose '''Site'''. Schedules, work orders and everything else at that site are in the Page Menu.
 * ''Comparing sites.'' Open the Schedules page of any site and choose '''Process'''. The Page Menu now lists every site, and each link opens the schedules there.
-* ''Moving to another site.'' Choose '''Site''' and pick the other site in the drop-down. You arrive at the same process there.
+* ''Moving to another site.'' Choose '''Site''' and pick the other site in the drop-down. You arrive at the same process there, unless the wiki has another landing page for that site.
 * ''You know the name.'' Press <kbd>/</kbd> and type part of it, with a site if you like: <kbd>harbor sch</kbd>.
 
 '''Making it yours'''
@@ -349,11 +349,11 @@ $wgCrosswalkMenuIcons = [
 </syntaxhighlight>
 
 ==== The list of sites ====
-<code>$wgCrosswalkSites</code> gives each wiki of the family its names. Every entry has three parts:
+<code>$wgCrosswalkSites</code> gives each wiki of the family its names, and says which page readers arrive at. Every entry has four parts:
 
 <syntaxhighlight lang="php">
-'harbor' => [ 'Harbor', 'Harbor Museum' ],
-// prefix      short name  long name
+'harbor' => [ 'Harbor', 'Harbor Museum', 'Main Page' ],
+// prefix      short name  long name     landing page
 </syntaxhighlight>
 
 {| class="wikitable"
@@ -364,21 +364,31 @@ $wgCrosswalkMenuIcons = [
 | A site whose prefix is not in the interwiki table is left out, without a message.
 |-
 ! Short name
-| Shows in the top bar, in bold in the drop-down of sites, and in front of the current process, as in "Harbor Schedules". It is also the word for the site in Find in menu, as in <kbd>harbor sch</kbd>, so one short word is best.
+| Shows in the top bar, in bold in the drop-down of sites, and in front of the current process, as in "Harbor : Schedules". It is also the word for the site in Find in menu, as in <kbd>harbor sch</kbd>, so one short word is best.
 | The wiki's own name (<code>$wgSitename</code>) for the wiki you are on, the prefix for others
 |-
 ! Long name
 | Shows after the short name in the top bar and in the drop-down, and as the heading of the Page Menu when Browse By is set to Site.
 | Only the short name shows.
+|-
+! Landing page
+| The page that opens when a reader chooses this site in the drop-down or in Find in menu:
+* a page name, such as <code>'Main Page'</code>: always that page
+* <code><nowiki>''</nowiki></code>: the page the reader is on, so from "Foo" to "Foo" on the other wiki. From a main page it is the other wiki's main page.
+| The page of the current process there, or the main page if there is no current process
 |}
 
 An entry can also be just a long name: <code>'harbor' => 'Harbor Museum'</code>.
 
 '''Which sites are listed''' depends on <code>MediaWiki:Sidebar-process-options</code>:
-* ''If that page lists sites,'' it decides which sites the drop-down has, their order and their headings. Its labels replace the short names, so <code>$wgCrosswalkSites</code> only adds the long names. A site that is only in <code>$wgCrosswalkSites</code> is not shown.
+* ''If that page lists sites,'' it decides which sites the drop-down has, their order and their headings. Its labels replace the short names, so <code>$wgCrosswalkSites</code> only adds the long names and the landing pages. A site that is only in <code>$wgCrosswalkSites</code> is not shown.
 * ''If it lists none,'' the drop-down has the sites of <code>$wgCrosswalkSites</code>, in that order and without headings. The Page Menu still needs the page to show a process at every site.
 
-The wiki you are on is always in the drop-down, at the top if nothing lists it. Choosing another site opens the page of the current process there, or that wiki's main page if there is no current process.
+The wiki you are on is always in the drop-down, at the top if nothing lists it.
+
+'''Where links lead.''' The landing page belongs to the wiki that readers go to, whichever wiki they come from. Links to a process always open the process: those in the Page Menu when Browse By is set to Process, and results such as <kbd>harbor sch</kbd> in Find in menu.
+
+The skin cannot tell whether a page exists on another wiki. With <code><nowiki>''</nowiki></code>, a reader can arrive at a page that is not there. The top bar then still says which process the reader came from, as in "Harbor : Schedules", with a link to it, as long as that wiki has the same process in its menu.
 
 == Setting-up the "Page Comments" (Right Side) menu ==
 Page Comments need [[Extension:CommentStreams]]. They appear in the namespaces that <code>$wgCommentStreamsAllowedNamespaces</code> allows. If that is <code>-1</code> (comments only on pages with <code><nowiki><comment-streams/></nowiki></code>), they appear in the content namespaces, or in those of <code>$wgCrosswalkCommentsNamespaces</code>. Other skins keep to <code>-1</code>, so they get no comments at the end of every page. A page with <code><nowiki><no-comment-streams/></nowiki></code> has none. The comments are kept in a stream of their own, named <code>skin-comments</code>.
@@ -397,6 +407,8 @@ Every text of the skin is a page in the MediaWiki namespace, so a wiki can chang
 | <code>MediaWiki:Crosswalk-by-site</code> || Site || First choice of the switch
 |-
 | <code>MediaWiki:Crosswalk-by-process</code> || Process || Second choice of the switch
+|-
+| <code>MediaWiki:Crosswalk-no-process-focus</code> || (No Process Focus) || In the top bar after the site, on pages that belong to no process
 |-
 | <code>MediaWiki:Crosswalk-menu-note</code> || What the Page Menu shows || Note at the top of the Page Menu. <code>-</code> removes it.
 |-
@@ -441,7 +453,7 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-
-| <code>$wgCrosswalkSites</code> || none || Short and long names of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
+| <code>$wgCrosswalkSites</code> || none || Short names, long names and landing pages of the sites, by interwiki prefix. Also the list of sites if the menu page has none. See [[#The list of sites|The list of sites]].
 |-
 | <code>$wgCrosswalkThisSite</code> || the wiki's ID || Interwiki prefix of this wiki
 |-
