@@ -163,6 +163,12 @@ class SkinCrosswalk extends Chameleon {
 			$out->addHeadItem( 'crosswalk-name', Html::inlineStyle( $nameStyle ) );
 		}
 
+		if ( $this->getUser()->isRegistered() &&
+			trim( (string)$this->getConfig()->get( 'CrosswalkSystemNotice' ) ) !== ''
+		) {
+			$out->addJsConfigVars( 'wgCrosswalkKeepActive', true );
+		}
+
 		$marking = $this->getPolicy()->text;
 		if ( $marking !== '' ) {
 			// In the top margin of every printed sheet after the first, which has the banner itself.

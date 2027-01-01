@@ -42,9 +42,16 @@
 * $wgCrosswalkCommentsNamespaces
 * $wgCrosswalkCommentsNote
 * $wgCrosswalkDefaultStreamNamespaces
+* $wgCrosswalkSystemNotice
+* $wgCrosswalkSystemNoticeHeading
+* $wgCrosswalkSystemNoticeHours
+* $wgCrosswalkSystemNoticeExemptPages
+* $wgCrosswalkSystemNoticeLoginClaims
 |hook1         = SkinAddFooterLinks
 |hook2         = GetCacheVaryCookies
 |hook3         = MediaWikiServices
+|hook4         = BeforeInitialize
+|hook5         = UserLogoutComplete
 }}
 
 '''Crosswalk''' is a skin for a family of wikis: several wikis, one for each site or team, that keep the same kinds of pages under the same names. It gives readers two ways across the family. From any page they can go to another process on the same wiki, or to the same process on another wiki.
@@ -56,6 +63,7 @@ It extends the [[Skin:Chameleon|Chameleon]] skin and adds:
 * '''Page Comments''' that fly out from the right edge, using [[Extension:CommentStreams]]
 * dark, light and mixed mode
 * a stripe at the top of every page for an information marking, which can be turned off
+* an optional System Use Notification that people acknowledge once for all wikis
 
 It also works on a single wiki, where the top bar and the Page Menu lead to the wiki's own processes.
 
@@ -632,12 +640,47 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkDefaultStreamNamespaces</code> || none || Namespaces where the normal stream of CommentStreams also appears
 |-
+| <code>$wgCrosswalkSystemNotice</code> || none || Text of a System Use Notification, which people must acknowledge once per login before they can read a page. See [[#System Use Notification|System Use Notification]].
+|-
+| <code>$wgCrosswalkSystemNoticeHeading</code> || "System Use Notification" || Its heading
+|-
+| <code>$wgCrosswalkSystemNoticeHours</code> || <code>19</code> || Hours without loading a page on any of the wikis after which it shows again
+|-
+| <code>$wgCrosswalkSystemNoticeExemptPages</code> || none || Pages that can be read without acknowledging it, such as the policy it is based on
+|-
+| <code>$wgCrosswalkSystemNoticeLoginClaims</code> || <code>'sid,auth_time'</code> || With Extension:OpenIDConnect, the claims in the ID token that identify a login at the single sign-on. The first one that the token has counts. <code><nowiki>''</nowiki></code> does not look at the login.
+|-
 | <code>$wgCrosswalkNameProperty</code> || none || Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows.
 |-
 | <code>$wgCrosswalkOrgProperty</code> || none || The same for the person's organization code. The user menu links it to a subpage of the employer's page.
 |-
 | <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer. The user menu links it to the page with that name.
 |}
+=== System Use Notification ===
+Some organizations must tell people the rules for using a system, and have them agree, before they use it. Put the text in <code>$wgCrosswalkSystemNotice</code>, in a settings file that all wikis read:
+
+<syntaxhighlight lang="php">
+$wgCrosswalkSystemNotice = <<<'NOTICE'
+This system is for authorized use only. By using it you agree that:
+
+# your use may be monitored
+# misuse may have consequences
+NOTICE;
+</syntaxhighlight>
+
+People who are signed in see it in place of the first page they open, in every skin. '''Acknowledge''' takes them on to that page. If the text is longer than the window, the button works once they have scrolled to its end, which needs JavaScript. Wikis with the same web address and the same session store (<code>$wgSessionCacheType</code>) share one acknowledgement.
+
+The text is plain text. Empty lines separate paragraphs. As in wikitext, lines that start with <code>*</code> or <code>#</code> are a list, and lines that start with a space are shown as they are.
+
+It shows again after:
+
+* signing out of any of the wikis, or closing the browser
+* a new login at the single sign-on, with [[Extension:OpenIDConnect|OpenIDConnect]], if the single sign-on says which login it is
+* 19 hours without loading a page on any of the wikis; typing counts as activity in this skin
+* a change of the text
+
+It never stops anything that is being sent to the wiki, so a page that someone is editing can always be previewed and saved. It also does not stop the API or files opened by their own address, and signed-out readers do not see it. It is a notice, not an access control.
+
 === Pages for employers and organizations ===
 With <code>$wgCrosswalkEmployerProperty</code> and <code>$wgCrosswalkOrgProperty</code> set, the user menu starts with two links to pages of the same wiki. For someone at "Example Company" with the organization code "AB-12" they are:
 

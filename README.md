@@ -10,6 +10,7 @@ A MediaWiki skin for a family of wikis. It extends the
 - Talk pages with Extension:Flow (StructuredDiscussions) in the style of Page Comments, with their topics in
   the Page Menu
 - an optional information marking, and dark, light and mixed mode
+- an optional System Use Notification that people acknowledge once for all wikis
 
 Requires MediaWiki 1.43 or later and Chameleon 6. Tested on 1.43 and 1.47.
 
@@ -50,6 +51,11 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkCommentsNamespaces` | content namespaces | Namespaces with Page Comments when `$wgCommentStreamsAllowedNamespaces` is `-1`. `[]` leaves them to pages with `<comment-streams/>` |
 | `$wgCrosswalkCommentsNote` | a standard text | Note at the top of Page Comments. Each person can collapse it to one line, "Learn about Page Comments..." |
 | `$wgCrosswalkDefaultStreamNamespaces` | none | Namespaces where the normal stream of CommentStreams also appears |
+| `$wgCrosswalkSystemNotice` | none | Text of a System Use Notification, which people must acknowledge once per login before they can read a page. See [below](#system-use-notification). |
+| `$wgCrosswalkSystemNoticeHeading` | "System Use Notification" | Its heading |
+| `$wgCrosswalkSystemNoticeHours` | `19` | Hours without loading a page on any of the wikis after which it shows again |
+| `$wgCrosswalkSystemNoticeExemptPages` | none | Pages that can be read without acknowledging it, such as the policy it is based on |
+| `$wgCrosswalkSystemNoticeLoginClaims` | `'sid,auth_time'` | With Extension:OpenIDConnect, the claims in the ID token that identify a login at the single sign-on. The first one that the token has counts. `''` does not look at the login. |
 
 People who are signed in can set the size of the menu text in the wiki header with "Menu Text Size" in the user menu, from 40 to 200% in steps of 5. It works like a browser's zoom: the − and + buttons change the size and the percentage between them goes back to 100%. The keys `-`, `+` and `0` do the same while the user menu is open. Like "UI Mode", the choice is kept in the browser and applies on all wikis at the same web address.
 
@@ -96,6 +102,32 @@ If a script gets lost on the way, the skin asks for it again.
 If the comments still do not come, the pane says so, names what is missing and offers to try again.
 
 The menus of `MediaWiki:Sidebar` itself can have sections, side by side in columns. A `**` line with `***` lines below it is a heading, as a link or only a word. So is a link named like a corporation, region or office, for the links after it.
+
+## System Use Notification
+
+```php
+$wgCrosswalkSystemNotice = <<<'NOTICE'
+This system is for authorized use only. By using it you agree that:
+
+# your use may be monitored
+# misuse may have consequences
+NOTICE;
+```
+
+People who are signed in see this text in place of the first page they open, in every skin. "Acknowledge" takes them
+on to that page. If the text is longer than the window, the button works once they have scrolled to its end (this part
+needs JavaScript). Put the setting where all wikis read it: wikis with the same web address and the same session store
+(`$wgSessionCacheType`) share one acknowledgement.
+
+The text is plain text. Empty lines separate paragraphs. As in wikitext, lines that start with `*` or `#` are a list,
+and lines that start with a space are shown as they are.
+
+It shows again after signing out of any of the wikis, closing the browser, a new login at the single sign-on, a
+number of hours without loading a page, or a change of the text. Typing counts as activity in this skin.
+
+It never stops anything that is being sent to the wiki, so a page that someone is editing can always be previewed and
+saved. It also does not stop the API or files opened by their own address, and signed-out readers do not see it. It
+is a notice, not an access control.
 
 ## Look
 

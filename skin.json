@@ -142,6 +142,26 @@
 			"value": "",
 			"description": "Note at the top of Page Comments, as plain text. The page MediaWiki:Crosswalk-comments-note comes before it, and can also remove the note. Empty shows a standard text."
 		},
+		"CrosswalkSystemNotice": {
+			"value": "",
+			"description": "System Use Notification that people must acknowledge after they sign in, before they can read any page. Plain text: empty lines separate paragraphs, lines that start with * or # are a list, and lines that start with a space are shown as they are. Empty shows none."
+		},
+		"CrosswalkSystemNoticeHeading": {
+			"value": "",
+			"description": "Heading of the System Use Notification. Empty shows a standard one."
+		},
+		"CrosswalkSystemNoticeHours": {
+			"value": 19,
+			"description": "Hours without loading a page on any of the wikis after which the System Use Notification shows again."
+		},
+		"CrosswalkSystemNoticeExemptPages": {
+			"value": [],
+			"description": "Pages that can be read without acknowledging the System Use Notification, such as its policy."
+		},
+		"CrosswalkSystemNoticeLoginClaims": {
+			"value": "sid,auth_time",
+			"description": "With Extension:OpenIDConnect, what identifies a login at the single sign-on: names of claims in its ID token, separated by commas. The first one that it has counts. With a new login the System Use Notification shows again. Empty does not look at the login."
+		},
 		"CrosswalkDefaultStreamNamespaces": {
 			"value": [],
 			"description": "Namespaces where the normal stream of Extension:CommentStreams also appears."
@@ -168,6 +188,7 @@
 		"skins.crosswalk.styles": {
 			"styles": [
 				"palette.less",
+				"fonts.less",
 				"frame.less",
 				"header.less",
 				"topbar.less",
@@ -181,6 +202,13 @@
 				"print.less"
 			]
 		},
+		"skins.crosswalk.notice": {
+			"styles": [
+				"palette.less",
+				"fonts.less",
+				"notice.less"
+			]
+		},
 		"skins.crosswalk": {
 			"packageFiles": [
 				"ready.js",
@@ -191,9 +219,11 @@
 				"comments.js",
 				"talk.js",
 				"topics.js",
-				"initials.js"
+				"initials.js",
+				"active.js"
 			],
 			"dependencies": [
+				"mediawiki.util",
 				"mediawiki.language"
 			],
 			"messages": [
@@ -231,11 +261,16 @@
 		"GetCacheVaryCookies": "main",
 		"GetDoubleUnderscoreIDs": "main",
 		"OutputPageParserOutput": "main",
+		"BeforeInitialize": "notice",
+		"UserLogoutComplete": "notice",
 		"MediaWikiServices": "Skins\\Crosswalk\\Hooks\\Services::onMediaWikiServices"
 	},
 	"HookHandlers": {
 		"main": {
 			"class": "Skins\\Crosswalk\\Hooks\\Main"
+		},
+		"notice": {
+			"class": "Skins\\Crosswalk\\Hooks\\Notice"
 		}
 	},
 	"manifest_version": 2
