@@ -198,23 +198,29 @@ class PageMenu extends Pane {
 	}
 
 	private function makeGroup( array $group ): string {
-		$links = '';
-		foreach ( $group['links'] as $link ) {
-			$links .= Html::rawElement( 'li', [], Html::rawElement(
-				'a',
-				[ 'href' => $link['url'] ] +
-				( $link['current'] ? [ 'aria-current' => 'true' ] : [] ) +
-				( $link['external'] ? [ 'target' => '_blank', 'rel' => 'noopener' ] : [] ),
-				Html::element( 'span', [], $link['label'] ) .
-				( $link['external']
-					? Html::element( 'span', [ 'aria-hidden' => 'true' ], '↗' ) .
-						Html::element( 'span', [ 'class' => 'crosswalk-hidden' ],
-							$this->getSkin()->msg( 'crosswalk-new-tab' )->text() )
-					: '' )
-			) );
-		}
-
 		$icons = (array)$this->getSkin()->getConfig()->get( 'CrosswalkMenuIcons' );
+		$html = '';
+
+		foreach ( $group['sections'] as $section ) {
+			$name = $section['name'];
+			$links = $section['items'] === [] ? '' : Html::rawElement( 'ul', [], implode( '', array_map(
+				fn ( $link ) => Html::rawElement( 'li', [], $this->makeLink( $link ) ), $section['items'] ) ) );
+
+			if ( $name === null ) {
+				$html .= $links;
+				continue;
+			}
+
+			$icon = isset( $icons[$name] ) ? Icon::getHtml( (string)$icons[$name] ) : '';
+			$html .= Html::rawElement( 'div', [ 'role' => 'group', 'aria-label' => $name ],
+				Html::rawElement(
+					'div',
+					[ 'class' => 'crosswalk-section', 'aria-hidden' => $section['link'] ? null : 'true' ],
+					$section['link'] ? $this->makeLink( $section['link'], $icon ) :
+						Html::rawElement( 'div', [], Html::rawElement( 'span', [], $icon . htmlspecialchars( $name ) ) )
+				) . $links
+			);
+		}
 
 		return Html::rawElement(
 			'details',
@@ -222,8 +228,22 @@ class PageMenu extends Pane {
 			Html::rawElement( 'summary', [],
 				Icon::getHtml( (string)( $icons[$group['name']] ?? $icons[$group['key']] ?? Icon::DEFAULT ) ) .
 				Html::element( 'span', [], $group['name'] )
-			) .
-			Html::rawElement( 'ul', [], $links )
+			) . $html
+		);
+	}
+
+	private function makeLink( array $link, string $icon = '' ): string {
+		return Html::rawElement(
+			'a',
+			[ 'href' => $link['url'] ] +
+			( $link['current'] ? [ 'aria-current' => 'true' ] : [] ) +
+			( $link['external'] ? [ 'target' => '_blank', 'rel' => 'noopener' ] : [] ),
+			Html::rawElement( 'span', [], $icon . htmlspecialchars( $link['label'] ) ) .
+			( $link['external']
+				? Html::element( 'span', [ 'aria-hidden' => 'true' ], '↗' ) .
+					Html::element( 'span', [ 'class' => 'crosswalk-hidden' ],
+						$this->getSkin()->msg( 'crosswalk-new-tab' )->text() )
+				: '' )
 		);
 	}
 

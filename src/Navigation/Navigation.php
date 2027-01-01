@@ -145,6 +145,22 @@ class Navigation {
 			}
 		}
 
+		return self::normalize( $names );
+	}
+
+	/**
+	 * Names in the settings that are headings in every menu, in lower case.
+	 *
+	 * @return string[]
+	 */
+	public function getExtraHeadings(): array {
+		return self::normalize( (array)$this->context->getConfig()->get( 'CrosswalkExtraMenuSections' ) );
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private static function normalize( array $names ): array {
 		return array_filter( array_map( static fn ( $name ) => mb_strtolower( trim( (string)$name ) ), $names ) );
 	}
 
@@ -224,8 +240,9 @@ class Navigation {
 	 *
 	 * @param string $mode "site" or "process"
 	 * @return array[] Each with "name", "key" (the name as on the menu page), "own" (the person's
-	 *  own menus), "open" and "links";
-	 *  each link with "label", "url", "current" and "external"
+	 *  own menus), "open" and "sections";
+	 *  each section with "name" (null for the links before the first heading), "link" (of the heading,
+	 *  or null) and "items"; each link with "label", "url", "current" and "external"
 	 */
 	public function getMenu( string $mode ): array {
 		$menu = [];
@@ -244,11 +261,11 @@ class Navigation {
 			}
 		}
 
-		return array_values( array_filter( $menu, static fn ( $group ) => $group['links'] !== [] ) );
+		return array_values( array_filter( $menu, static fn ( $group ) => $group['sections'] !== [] ) );
 	}
 
 	private function makeGroup( array $group, string $mode, bool $own ): array {
-		$links = [];
+		$entries = [];
 		$chosen = 0;
 
 		foreach ( $group['lines'] as $line ) {
@@ -265,13 +282,14 @@ class Navigation {
 			} elseif ( $process ) {
 				$link = $this->makeLink( $process->label, $process->page->getLocalURL(), $process === $this->currentProcess );
 				$chosen++;
-			} elseif ( $this->getSitePrefix( $line['target'] ) === null ) {
+			} elseif ( $line['target'] !== '' && $this->getSitePrefix( $line['target'] ) === null ) {
 				$link = $this->makePlainLink( $line );
 			}
 			// What is left is a site of another office, or one that the wiki does not know.
 
-			if ( $link ) {
-				$links[] = $link;
+			// As a heading, it still says what the lines below it are about.
+			if ( $link || $line['level'] === 2 ) {
+				$entries[] = [ $line['level'], $link['label'] ?? $this->getText( $line['label'] ), $link ];
 			}
 		}
 
@@ -280,7 +298,9 @@ class Navigation {
 			'key' => $group['name'],
 			'own' => $own,
 			'open' => $own || $chosen > 2,
-			'links' => $links
+			// On the menu pages of the skin, a site can have the name of an office.
+			'sections' => SidebarSections::split( $entries,
+				array_merge( $this->getExtraHeadings(), $own ? $this->getPlaceNames() : [] ) )
 		];
 	}
 
@@ -298,7 +318,7 @@ class Navigation {
 			'key' => self::RELATED,
 			'own' => false,
 			'open' => true,
-			'links' => $links
+			'sections' => $links === [] ? [] : [ [ 'name' => null, 'link' => null, 'items' => $links ] ]
 		];
 	}
 

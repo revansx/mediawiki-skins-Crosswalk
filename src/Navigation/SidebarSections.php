@@ -12,7 +12,7 @@ use MessageCache;
  * and takes "***" for "**", so the levels are read from the page again.
  *
  * A section starts with a "**" line that has "***" lines below it, or with one that is the name of a
- * corporation, region or office and has other "**" lines after it.
+ * corporation, region or office, or in $wgCrosswalkExtraMenuSections, and has other "**" lines after it.
  *
  * @license GPL-3.0-or-later
  */
@@ -24,12 +24,12 @@ class SidebarSections {
 	/**
 	 * @param IContextSource $context
 	 * @param MessageCache $messageCache
-	 * @param string[] $placeNames
+	 * @param string[] $headingNames
 	 */
 	public function __construct(
 		private readonly IContextSource $context,
 		private readonly MessageCache $messageCache,
-		private readonly array $placeNames
+		private readonly array $headingNames
 	) {
 	}
 
@@ -40,24 +40,33 @@ class SidebarSections {
 	 *  or null if the name is only a word) and 'items'
 	 */
 	public function getSections( string $menu, array $items ): array {
+		return self::split( $this->getEntries( $menu, $items ), $this->headingNames );
+	}
+
+	/**
+	 * @param array[] $entries Level (2 or 3), text, and a link of any kind or null
+	 * @param string[] $headingNames In lower case
+	 * @return array[] As in getSections()
+	 */
+	public static function split( array $entries, array $headingNames ): array {
+		$isHeadingName = static fn ( $text ) => in_array( mb_strtolower( trim( $text ) ), $headingNames, true );
 		$top = [ 'name' => null, 'link' => null, 'items' => [] ];
 		$sections = [];
 		$current = null;
-		$entries = $this->getEntries( $menu, $items );
 
 		foreach ( $entries as $i => [ $level, $text, $item ] ) {
 			$next = $entries[$i + 1] ?? null;
-			$isPlace = $level === 2 && $this->isPlace( $text );
+			$isNamed = $level === 2 && $isHeadingName( $text );
 
 			if ( $level === 2 && $next && ( $next[0] === 3 ||
-				( $isPlace && $next[2] !== null && !$this->isPlace( $next[1] ) ) )
+				( $isNamed && $next[2] !== null && !$isHeadingName( $next[1] ) ) )
 			) {
-				$sections[] = [ 'name' => $text, 'link' => $item, 'items' => [], 'isPlace' => $isPlace ];
+				$sections[] = [ 'name' => $text, 'link' => $item, 'items' => [], 'isNamed' => $isNamed ];
 				$current = array_key_last( $sections );
 			} elseif ( $item === null ) {
 				// Only a word, with nothing below it. MediaWiki leaves it out too.
 				continue;
-			} elseif ( $current !== null && ( $level === 3 || $sections[$current]['isPlace'] ) ) {
+			} elseif ( $current !== null && ( $level === 3 || $sections[$current]['isNamed'] ) ) {
 				$sections[$current]['items'][] = $item;
 			} else {
 				$current = null;
@@ -138,9 +147,5 @@ class SidebarSections {
 		$message = $this->context->msg( $text );
 
 		return $text !== '' && $message->exists() ? $message->text() : $text;
-	}
-
-	private function isPlace( string $text ): bool {
-		return in_array( mb_strtolower( trim( $text ) ), $this->placeNames, true );
 	}
 }

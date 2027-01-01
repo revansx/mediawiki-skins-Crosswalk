@@ -123,6 +123,10 @@
 			"value": "",
 			"description": "Your own guide to the Page Menu, linked from the note at its top: a page of this wiki, a page of another wiki with its interwiki prefix, or a web address. Empty leaves the link out."
 		},
+		"CrosswalkExtraMenuSections": {
+			"value": [],
+			"description": "Names of options that are section headings in every menu, for the options after them, as the names of corporations, regions and offices are. Upper and lower case count as the same."
+		},
 		"CrosswalkMenuIcons": {
 			"value": {},
 			"description": "Icons of the headings in the Page Menu, the Browse By drop-downs and the menus of MediaWiki:Sidebar, as heading => name of an icon in src/Components/Icon.php."

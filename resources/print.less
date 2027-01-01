@@ -125,8 +125,21 @@
 	}
 
 	/* MediaWiki takes the padding off printed links. */
-	.skin-crosswalk .crosswalk-pane-menu details ul {
+	.skin-crosswalk .crosswalk-pane-menu details ul,
+	.skin-crosswalk .crosswalk-pane-menu .crosswalk-section {
 		padding-left: 44px;
+	}
+
+	.skin-crosswalk .crosswalk-pane-menu .crosswalk-section {
+		break-after: avoid;
+
+		> div {
+			padding: 0;
+		}
+
+		&::after {
+			margin-left: 0;
+		}
 	}
 
 	/* A name stays with what the person wrote, and a group with its first link. */

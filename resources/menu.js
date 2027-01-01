@@ -51,6 +51,7 @@ const sites = Array.from( document.querySelectorAll( '.crosswalk-topbar [data-si
 		url: link.href,
 		isExternal: link.target === '_blank',
 		text: ( link.firstChild.textContent + ' ' +
+			( link.closest( '[role="group"]' )?.getAttribute( 'aria-label' ) || '' ) + ' ' +
 			link.closest( 'details' ).querySelector( 'summary' ).textContent ).toLowerCase()
 	} ) ).filter( ( link, index, whole ) => !processUrls.has( link.url ) &&
 		whole.findIndex( ( other ) => other.url === link.url && other.label === link.label ) === index );

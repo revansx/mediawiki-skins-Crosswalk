@@ -485,8 +485,18 @@
 }
 
 .skin-crosswalk .crosswalk-pane-menu {
+	/* Each group is a box like the search field above them, and as wide. */
 	details {
-		margin: 0 0 2px;
+		margin: 0 4px 8px;
+		padding: 4px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 14px;
+		background: var( --crosswalk-field );
+
+		> summary,
+		a {
+			border-radius: 10px;
+		}
 	}
 
 	summary {
@@ -567,6 +577,43 @@
 		}
 	}
 
+	/* A heading and its links, with a thin line between them */
+	.crosswalk-section {
+		margin-top: 6px;
+
+		&::after {
+			display: block;
+			height: 1px;
+			margin: 1px 12px 3px 44px;
+			background: var( --crosswalk-box-line );
+			content: '';
+		}
+
+		> div,
+		a {
+			color: var( --crosswalk-text );
+			font-weight: 600;
+			font-size: 14px;
+			line-height: 20px;
+		}
+
+		> div {
+			padding: 7px 12px 7px 44px;
+		}
+
+		.crosswalk-icon {
+			width: 18px;
+			height: 18px;
+			margin-right: 10px;
+			color: var( --crosswalk-accent );
+			vertical-align: -4px;
+		}
+
+		[ aria-current ] .crosswalk-icon {
+			color: inherit;
+		}
+	}
+
 	details a {
 		padding: 7px 12px 7px 44px;
 
@@ -579,17 +626,7 @@
 
 	/* The topics of a talk page */
 	.crosswalk-topics {
-		/* A box like the search field above it, and as wide */
-		margin: 0 4px 14px;
-		padding: 4px;
-		border: 1px solid var( --crosswalk-edge );
-		border-radius: 14px;
-		background: var( --crosswalk-field );
-
-		> summary,
-		a {
-			border-radius: 10px;
-		}
+		margin-bottom: 14px;
 
 		/* A ring keeps the green apart from the highlight of the current topic. */
 		[ aria-current ] > .crosswalk-topic-check {

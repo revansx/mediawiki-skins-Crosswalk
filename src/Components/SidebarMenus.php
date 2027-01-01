@@ -32,10 +32,11 @@ class SidebarMenus extends NavMenu {
 			return parent::buildMenuItemsForDropdownMenu( $menuDescription, $indent );
 		}
 
+		$navigation = $this->getSkin()->getNavigation();
 		$this->sections ??= new SidebarSections(
 			$this->getSkin()->getContext(),
 			MediaWikiServices::getInstance()->getMessageCache(),
-			$this->getSkin()->getNavigation()->getPlaceNames()
+			array_merge( $navigation->getPlaceNames(), $navigation->getExtraHeadings() )
 		);
 		$sections = $this->sections->getSections( $this->menu, $menuDescription['content'] );
 
