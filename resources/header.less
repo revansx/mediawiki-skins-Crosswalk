@@ -25,7 +25,7 @@
 
 			&:hover,
 			&.show {
-				background: var( --crosswalk-raised );
+				background: var( --crosswalk-bar-hover );
 				color: var( --crosswalk-text );
 			}
 		}
@@ -52,9 +52,9 @@
 			width: 40px;
 			height: 40px;
 			padding: 0;
-			border: 1px solid var( --crosswalk-edge );
+			border: 1px solid var( --crosswalk-bar-edge );
 			border-radius: 12px;
-			background: var( --crosswalk-search );
+			background: var( --crosswalk-bar-box );
 			color: var( --crosswalk-muted );
 
 			&::before {
@@ -68,7 +68,8 @@
 
 			&:hover,
 			&.show {
-				border-color: var( --crosswalk-accent );
+				border-color: var( --crosswalk-bar-hover );
+				background: var( --crosswalk-bar-hover );
 				color: var( --crosswalk-text );
 			}
 		}
@@ -82,9 +83,9 @@
 			box-sizing: border-box;
 			min-height: 40px;
 			padding: 3px;
-			border: 1px solid var( --crosswalk-edge );
+			border: 1px solid var( --crosswalk-bar-edge );
 			border-radius: 12px;
-			background: var( --crosswalk-search );
+			background: var( --crosswalk-bar-box );
 		}
 
 		.crosswalk-places {
@@ -203,7 +204,7 @@
 
 			&:hover,
 			&.show {
-				background: var( --crosswalk-raised );
+				background: var( --crosswalk-bar-hover );
 				color: var( --crosswalk-text );
 			}
 		}
@@ -237,7 +238,7 @@
 			padding: 3px;
 			border: 1px solid var( --crosswalk-edge );
 			border-radius: 12px;
-			background: var( --crosswalk-search );
+			background: var( --crosswalk-switch );
 
 			a {
 				display: grid;
