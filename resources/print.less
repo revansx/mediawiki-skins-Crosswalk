@@ -82,6 +82,18 @@
 		display: none;
 	}
 
+	/* Bootstrap has a few fixed widths, chosen by the size of the paper, and centers them. That looks like
+	   an indent. */
+	.skin-crosswalk > .flex-fill.container {
+		max-width: none;
+	}
+
+	/* Chameleon's, for wide windows */
+	.skin-crosswalk .mw-body {
+		padding-right: 0;
+		padding-left: 0;
+	}
+
 	/* A third of a Letter or A4 sheet. In panes.js, fitPrint() counts on the portrait width. */
 	:root {
 		--crosswalk-print-width: 230px;
