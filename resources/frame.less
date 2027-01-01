@@ -147,6 +147,100 @@ html {
 	stroke-linejoin: round;
 }
 
+/* Icons that the wiki or the person has turned off */
+[ data-crosswalk-hide~='report' ] .crosswalk-report-menu,
+[ data-crosswalk-hide~='help' ] .crosswalk-help-menu,
+[ data-crosswalk-hide~='watch' ] #mw-navigation .crosswalk-watch.crosswalk-shortcut,
+[ data-crosswalk-hide~='history' ] #mw-navigation .crosswalk-history.crosswalk-shortcut,
+[ data-crosswalk-hide~='purge' ] #mw-navigation .crosswalk-purge.crosswalk-shortcut {
+	display: none;
+}
+
+/* Their checkboxes in Special:Preferences */
+.crosswalk-icon-choices label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: max-content;
+	max-width: 100%;
+	padding: 4px 0;
+}
+
+/* The menus beside the user menu */
+.crosswalk-extra {
+	> button {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		color: var( --crosswalk-muted );
+
+		&:hover,
+		&.show {
+			background: var( --crosswalk-raised );
+			color: var( --crosswalk-text );
+		}
+
+		> .crosswalk-icon {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	/* The two icons are a pair. */
+	& + & {
+		margin-left: -8px;
+	}
+
+	.dropdown-menu {
+		overflow-y: auto;
+		width: max-content;
+		min-width: 220px;
+		max-width: ~'min( 380px, 92vw )';
+		max-height: ~'calc( 100vh - var( --crosswalk-marking-height, 0px ) - 80px )';
+		scrollbar-color: var( --crosswalk-scrollbar ) transparent;
+	}
+
+	[ role='group' ] + [ role='group' ] {
+		margin-top: 8px;
+	}
+
+	.dropdown-header {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 12px 4px;
+		padding: 8px 0;
+		border-bottom: 1px solid var( --crosswalk-box-line );
+		color: var( --crosswalk-text );
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 20px;
+
+		> .crosswalk-icon {
+			width: 18px;
+			height: 18px;
+			color: var( --crosswalk-accent );
+		}
+	}
+
+	.dropdown-item,
+	.dropdown-item-text {
+		padding: 7px 12px;
+		color: var( --crosswalk-text );
+		font-size: 14px;
+		white-space: normal;
+	}
+
+	.crosswalk-below .dropdown-item {
+		padding-left: 28px;
+	}
+}
+
 /* Still read by screen readers */
 .crosswalk-hidden {
 	position: absolute;

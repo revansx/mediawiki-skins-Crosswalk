@@ -39,7 +39,11 @@ class TopBar extends Component {
 			$this->getSites( $navigation ) .
 			$this->getProcesses( $navigation ) .
 			$this->getSelection( $navigation ) .
-			Html::rawElement( 'div', [ 'class' => 'crosswalk-topbar-end' ], $this->getPerson( $tools ) )
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-topbar-end' ],
+				$this->getExtraMenu( $navigation, 'report', 'bullhorn', 'crosswalk-sidebar-reporting' ) .
+				$this->getExtraMenu( $navigation, 'help', 'help', 'crosswalk-sidebar-help' ) .
+				$this->getPerson( $tools )
+			)
 		);
 	}
 
@@ -225,6 +229,75 @@ class TopBar extends Component {
 			( $process ?
 				Html::element( 'a', [ 'href' => $process->page->getLocalURL() ], $process->label ) :
 				Html::element( 'span', [], $this->getSkin()->msg( 'crosswalk-no-process-focus' )->text() ) )
+		);
+	}
+
+	/**
+	 * An icon with a menu that a page in the MediaWiki namespace defines. Without links there is none.
+	 * The style sheet hides it from people who do not want it.
+	 *
+	 * @param Navigation $navigation
+	 * @param string $name One of the keys of Settings::ICONS
+	 * @param string $icon
+	 * @param string $page
+	 */
+	private function getExtraMenu( Navigation $navigation, string $name, string $icon, string $page ): string {
+		$groups = $navigation->getExtraMenu( $page );
+		if ( $groups === [] ) {
+			return '';
+		}
+
+		$icons = (array)$this->getSkin()->getConfig()->get( 'CrosswalkMenuIcons' );
+		$items = '';
+		foreach ( $groups as $group ) {
+			$links = '';
+			foreach ( $group['sections'] as $section ) {
+				if ( $section['name'] !== null ) {
+					$links .= $section['link'] ? $this->makeMenuLink( $section['link'] ) :
+						Html::element( 'div', [ 'class' => 'dropdown-item-text' ], $section['name'] );
+				}
+				$sectionLinks = implode( '', array_map( [ $this, 'makeMenuLink' ], $section['items'] ) );
+				$links .= $section['name'] === null ? $sectionLinks : Html::rawElement( 'div',
+					[ 'class' => 'crosswalk-below', 'role' => 'group', 'aria-label' => $section['name'] ], $sectionLinks );
+			}
+
+			$groupIcon = $icons[$group['name']] ?? $icons[$group['key']] ?? null;
+			$items .= Html::rawElement( 'div', [ 'role' => 'group', 'aria-label' => $group['name'] ],
+				Html::rawElement( 'div', [ 'class' => 'dropdown-header', 'aria-hidden' => 'true' ],
+					( $groupIcon === null ? '' : Icon::getHtml( (string)$groupIcon ) ) .
+					htmlspecialchars( $group['name'] ) ) .
+				$links
+			);
+		}
+
+		// Messages: crosswalk-report-menu, crosswalk-help-menu
+		$label = $this->getSkin()->msg( "crosswalk-$name-menu" )->text();
+
+		return Html::rawElement( 'div', [ 'class' => "crosswalk-extra crosswalk-$name-menu dropdown" ],
+			Html::rawElement(
+				'button',
+				[
+					'type' => 'button',
+					'data-bs-toggle' => 'dropdown',
+					'aria-expanded' => 'false',
+					'aria-label' => $label,
+					'title' => $label
+				],
+				Icon::getHtml( $icon )
+			) .
+			Html::rawElement( 'div', [ 'class' => 'dropdown-menu dropdown-menu-end' ], $items )
+		);
+	}
+
+	private function makeMenuLink( array $link ): string {
+		return Html::rawElement(
+			'a',
+			[ 'class' => 'dropdown-item', 'href' => $link['url'] ] +
+				( $link['external'] ? [ 'target' => '_blank', 'rel' => 'noopener' ] : [] ),
+			htmlspecialchars( $link['label'] ) . ( $link['external'] ?
+				Html::element( 'span', [ 'aria-hidden' => 'true' ], " \u{2197}" ) .
+				Html::element( 'span', [ 'class' => 'crosswalk-hidden' ],
+					' ' . $this->getSkin()->msg( 'crosswalk-new-tab' )->text() ) : '' )
 		);
 	}
 

@@ -41,10 +41,15 @@
 
 		/* The switch, the menu of page tools and the search box are one row of boxes. */
 		.navbar-tools.navbar-nav {
+			flex-direction: row;
+			flex: none;
+			align-items: center;
+			gap: 6px;
 			margin: 0;
 			padding: 0;
 		}
 
+		.crosswalk-shortcut,
 		.navbar-more-tools {
 			display: grid;
 			place-items: center;
@@ -57,21 +62,31 @@
 			background: var( --crosswalk-bar-box );
 			color: var( --crosswalk-muted );
 
-			&::before {
-				content: '';
-				width: 20px;
-				height: 20px;
-				margin: 0;
-				background: currentcolor;
-				mask: url( images/menu.svg ) center / contain no-repeat;
-			}
-
 			&:hover,
 			&.show {
 				border-color: var( --crosswalk-bar-hover );
 				background: var( --crosswalk-bar-hover );
 				color: var( --crosswalk-text );
 			}
+		}
+
+		.navbar-more-tools::before {
+			content: '';
+			width: 20px;
+			height: 20px;
+			margin: 0;
+			background: currentcolor;
+			mask: url( images/menu.svg ) center / contain no-repeat;
+		}
+
+		/* A page on the watchlist has a full star. MediaWiki's script changes the address. */
+		.crosswalk-shortcut[ href*='action=unwatch' ] .crosswalk-icon {
+			fill: currentcolor;
+			color: var( --crosswalk-accent );
+		}
+
+		.crosswalk-shortcut.loading {
+			opacity: 0.5;
 		}
 
 		/* Corporation, region and office, and the wiki's own menus: boxes like the switch between them */
@@ -435,7 +450,8 @@
 		margin: 12px auto 6px;
 	}
 
-	.skin-crosswalk #mw-navigation .navbar-more-tools {
+	.skin-crosswalk #mw-navigation .navbar-tools.navbar-nav {
+		justify-content: center;
 		margin: 12px auto 6px;
 	}
 
@@ -466,6 +482,19 @@
 		top: var( --crosswalk-marking-height );
 		z-index: 1020;
 	}
+}
+
+/* The room that each icon before the page tools takes, with its gap, for the least width below */
+html:not( [ data-crosswalk-hide~='watch' ] ) #mw-navigation .navbar-nav.right:has( .crosswalk-watch ) {
+	--crosswalk-watch: 46px;
+}
+
+html:not( [ data-crosswalk-hide~='history' ] ) #mw-navigation .navbar-nav.right:has( .crosswalk-history ) {
+	--crosswalk-history: 46px;
+}
+
+html:not( [ data-crosswalk-hide~='purge' ] ) #mw-navigation .navbar-nav.right:has( .crosswalk-purge ) {
+	--crosswalk-purge: 46px;
 }
 
 /* The search box is as wide as Page Comments when open, also while someone resizes the pane.
@@ -516,7 +545,7 @@
 
 		.navbar-nav.right {
 			flex: 0 1000000 auto;
-			min-width: 168px;
+			min-width: ~'calc( 168px + var( --crosswalk-watch, 0px ) + var( --crosswalk-history, 0px ) + var( --crosswalk-purge, 0px ) )';
 			margin-left: 8px !important; /* stylelint-disable-line declaration-no-important */
 		}
 
@@ -542,7 +571,7 @@
 		}
 
 		.navbar-nav.right {
-			min-width: 140px;
+			min-width: ~'calc( 140px + var( --crosswalk-watch, 0px ) + var( --crosswalk-history, 0px ) + var( --crosswalk-purge, 0px ) )';
 		}
 
 		.p-search {

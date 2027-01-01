@@ -21,6 +21,13 @@ class Icon {
 		'talk' => 'M3 4h12v8.5H8.5l-3 3v-3H3zM18 8.5h3V17h-2.5v3l-3-3H10v-1.5',
 		// A speech bubble with a plus
 		'new-topic' => 'M4 4.5h16v12H11l-5 4v-4H4zM12 7.5v6M9 10.5h6',
+		'bullhorn' => 'M4 10v4h3.5l9.5 4.5v-13L7.5 10zM7.5 10v4M8 14.3l1.2 5.2h2.6l-1-3.9M20 10.2v3.6',
+		'help' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.4 9.6a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.2 1-1.2 1.9M12 16.6v.3',
+		'star' => 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9-4.3-4.1 5.9-.8z',
+		// A clock with an arrow that goes back
+		'history' => 'M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.5l3 1.8',
+		// Two arrows, so that it does not look like the history
+		'refresh' => 'M20 11a8 8 0 0 0-14.5-3.5L4 9.5M4 4.5v5h5M4 13a8 8 0 0 0 14.5 3.5l1.5-2M20 19.5v-5h-5',
 		'info' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.4v.3',
 		'sliders' => 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
 		'sun' => 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8' .

@@ -35,6 +35,15 @@ class Settings {
 	/** A note shows whole or as one line */
 	public const NOTE_STATES = [ 'open', 'closed' ];
 
+	/** The icons beside the user menu and the page tools, each with the setting for its default */
+	public const ICONS = [
+		'report' => 'CrosswalkReportMenu',
+		'help' => 'CrosswalkHelpMenu',
+		'watch' => 'CrosswalkWatchButton',
+		'history' => 'CrosswalkHistoryButton',
+		'purge' => 'CrosswalkPurgeButton'
+	];
+
 	public const PANES = [ 'menu', 'comments' ];
 	public const WIDTH = 480;
 	public const MIN_WIDTH = 280;
@@ -46,7 +55,8 @@ class Settings {
 	/**
 	 * @param Config $config
 	 * @param WebRequest $request
-	 * @param bool $isSignedIn Signed-out readers cannot choose a mode or text size and always get the default
+	 * @param bool $isSignedIn Signed-out readers cannot choose a mode, text size or icons and
+	 *  always get the default
 	 */
 	public function __construct(
 		private readonly Config $config,
@@ -101,6 +111,33 @@ class Settings {
 		$chosen = $this->values['by'] ?? '';
 
 		return in_array( $chosen, self::CHOICES, true ) ? $chosen : 'site';
+	}
+
+	/**
+	 * @param string $name One of the keys of self::ICONS
+	 */
+	public function isIconShown( string $name ): bool {
+		$chosen = $this->isSignedIn ? $this->values[$name] ?? '' : '';
+
+		return match ( $chosen ) {
+			'show' => true,
+			'hide' => false,
+			default => (bool)$this->config->get( self::ICONS[$name] )
+		};
+	}
+
+	/**
+	 * @return string[]
+	 */
+	public function getHiddenIcons(): array {
+		return array_values( array_filter( array_keys( self::ICONS ), fn ( $name ) => !$this->isIconShown( $name ) ) );
+	}
+
+	/**
+	 * @return string[] For people who have not chosen
+	 */
+	public function getDefaultHiddenIcons(): array {
+		return array_keys( array_filter( self::ICONS, fn ( $setting ) => !$this->config->get( $setting ) ) );
 	}
 
 	/**

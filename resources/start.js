@@ -1,4 +1,4 @@
-function ( defaultMode, isSignedIn ) {
+function ( defaultMode, isSignedIn, defaultHidden ) {
 	var root = document.documentElement;
 
 	function apply( isFirst ) {
@@ -27,6 +27,10 @@ function ( defaultMode, isSignedIn ) {
 		if ( location.search.indexOf( 'crosswalk-by=' ) < 0 ) {
 			root.dataset.crosswalkBy = pick( 'by', /^(site|process)$/, 'site' );
 		}
+		root.dataset.crosswalkHide = [ 'report', 'help', 'watch', 'history', 'purge' ].filter( function ( name ) {
+			var standard = defaultHidden.indexOf( name ) < 0 ? 'show' : 'hide';
+			return ( isSignedIn ? pick( name, /^(show|hide)$/, standard ) : standard ) === 'hide';
+		} ).join( ' ' );
 		[ 'note', 'menunote' ].forEach( function ( name ) {
 			root.setAttribute( 'data-crosswalk-' + name, pick( name, /^(open|closed)$/, 'open' ) );
 		} );

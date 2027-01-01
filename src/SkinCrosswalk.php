@@ -143,6 +143,8 @@ class SkinCrosswalk extends Chameleon {
 			$attributes["data-crosswalk-$note"] = $settings->getNoteState( $pane );
 		}
 
+		$attributes['data-crosswalk-hide'] = implode( ' ', $settings->getHiddenIcons() );
+
 		return parent::getHtmlElementAttributes() + [ 'style' => $style ] + $attributes;
 	}
 
@@ -155,7 +157,8 @@ class SkinCrosswalk extends Chameleon {
 		$script = file_get_contents( dirname( __DIR__ ) . '/resources/start.js' );
 		$out->addHeadItem( 'crosswalk-start', Html::inlineScript(
 			'(' . rtrim( trim( $script ), ';' ) . ')(' . json_encode( $this->getSettings()->getDefaultMode() ) . ',' .
-			json_encode( $this->getUser()->isRegistered() ) . ')'
+			json_encode( $this->getUser()->isRegistered() ) . ',' .
+			json_encode( $this->getSettings()->getDefaultHiddenIcons() ) . ')'
 		) );
 		$out->addHeadItem( 'crosswalk-rescue', Html::inlineScript(
 			'(' . trim( file_get_contents( dirname( __DIR__ ) . '/resources/rescue.js' ) ) . ')()'

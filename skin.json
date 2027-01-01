@@ -71,6 +71,26 @@
 			"value": false,
 			"description": "Whether a page with the tabs of Extension:HeaderTabs prints all of them, one below the other, or only the selected one."
 		},
+		"CrosswalkReportMenu": {
+			"value": true,
+			"description": "Whether to show the menu of MediaWiki:Crosswalk-sidebar-reporting, a bullhorn beside the user menu. People can choose otherwise in their preferences."
+		},
+		"CrosswalkHelpMenu": {
+			"value": true,
+			"description": "Whether to show the menu of MediaWiki:Crosswalk-sidebar-help, a question mark beside the user menu. People can choose otherwise in their preferences."
+		},
+		"CrosswalkWatchButton": {
+			"value": true,
+			"description": "Whether to show a star that watches the page, before the menu of page tools. The menu has it in any case. People can choose otherwise in their preferences."
+		},
+		"CrosswalkHistoryButton": {
+			"value": true,
+			"description": "Whether to show an icon for the history of the page, before the menu of page tools. The menu has it in any case. People can choose otherwise in their preferences."
+		},
+		"CrosswalkPurgeButton": {
+			"value": true,
+			"description": "Whether to show an icon that refreshes the page, before the menu of page tools. Needs Semantic MediaWiki, which puts the tool in the menu. People can choose otherwise in their preferences."
+		},
 		"CrosswalkFooterLinks": {
 			"value": {},
 			"description": "Extra footer links, as label => web address."
@@ -239,7 +259,8 @@
 				"topics.js",
 				"tabs.js",
 				"initials.js",
-				"active.js"
+				"active.js",
+				"icons.js"
 			],
 			"dependencies": [
 				"mediawiki.util",
@@ -280,6 +301,7 @@
 		"GetCacheVaryCookies": "main",
 		"GetDoubleUnderscoreIDs": "main",
 		"OutputPageParserOutput": "main",
+		"GetPreferences": "preferences",
 		"BeforeInitialize": "notice",
 		"UserLogoutComplete": "notice",
 		"MediaWikiServices": "Skins\\Crosswalk\\Hooks\\Services::onMediaWikiServices"
@@ -287,6 +309,9 @@
 	"HookHandlers": {
 		"main": {
 			"class": "Skins\\Crosswalk\\Hooks\\Main"
+		},
+		"preferences": {
+			"class": "Skins\\Crosswalk\\Hooks\\Preferences"
 		},
 		"notice": {
 			"class": "Skins\\Crosswalk\\Hooks\\Notice"

@@ -11,6 +11,8 @@ A MediaWiki skin for a family of wikis. It extends the
   the Page Menu
 - Tabs of Extension:HeaderTabs, and icons for the menu items of AdminLinks and FlexDiagrams, in the look of the
   skin
+- a **bullhorn** and a **question mark** beside the user menu, with menus for reporting something and for help,
+  and icons for watching, history and refreshing beside the page tools
 - an optional information marking, and dark, light and mixed mode
 - an optional System Use Notification that people acknowledge once for all wikis
 
@@ -51,6 +53,11 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkExtraMenuSections` | none | Names of links that are section headings in every menu, for the links after them: `[ 'Reports', 'Dashboards' ]`. One wiki can add its own with `$wgCrosswalkExtraMenuSections[] = 'Calibration';`. |
 | `$wgCrosswalkPageTalk` | `true` | Show the switch between a page and its talk page in the wiki header |
 | `$wgCrosswalkPageComments` | `true` | Show Page Comments |
+| `$wgCrosswalkReportMenu` | `true` | Show the bullhorn beside the user menu. See [below](#the-report-and-help-menus). |
+| `$wgCrosswalkHelpMenu` | `true` | Show the question mark beside the user menu |
+| `$wgCrosswalkWatchButton` | `true` | Show a star before the page tools, which watches the page or stops watching it |
+| `$wgCrosswalkHistoryButton` | `true` | Show an icon for the page history before the page tools |
+| `$wgCrosswalkPurgeButton` | `true` | Show an icon that refreshes the page before the page tools. Needs Semantic MediaWiki. |
 | `$wgCrosswalkMenuHelpPage` | none | Your own guide to the Page Menu, linked from the note at its top: a page of the wiki, a page of another wiki with its interwiki prefix, or a web address |
 | `$wgCrosswalkCommentsNamespaces` | content namespaces | Namespaces with Page Comments when `$wgCommentStreamsAllowedNamespaces` is `-1`. `[]` leaves them to pages with `<comment-streams/>` |
 | `$wgCrosswalkCommentsNote` | a standard text | Note at the top of Page Comments. Each person can collapse it to one line, "Learn about Page Comments..." |
@@ -131,6 +138,27 @@ A page or template can put something at the top of the Page Menu, such as the re
 
 Once the page has loaded, the skin moves it there and shows it. In other skins it stays on the page; the `style` hides it
 there. It prints only when the Page Menu does.
+
+## The report and help menus
+
+The bullhorn and the question mark beside the user menu open the menus on `MediaWiki:Crosswalk-sidebar-reporting`
+and `MediaWiki:Crosswalk-sidebar-help`. They are written like the pages above:
+
+```
+* Report
+** Project:Report a problem|Report a problem with this wiki
+** {{fullurl:Project:Report a problem|from={{FULLPAGENAMEE}}}}|Report a problem with this page
+```
+
+A wiki without these pages gets the menus that come with the skin. The one for reporting leads to
+`Project:Report a problem`, which you have to create. `-` as the whole text of a page removes the icon.
+
+## Icons that people can turn off
+
+The settings `$wgCrosswalkReportMenu`, `$wgCrosswalkHelpMenu`, `$wgCrosswalkWatchButton`, `$wgCrosswalkHistoryButton`
+and `$wgCrosswalkPurgeButton` are defaults. People who are signed in can choose otherwise in `Special:Preferences`, under
+Appearance. Like the other choices of the skin, it is kept in a cookie, so it applies to all wikis on the server, in that
+browser. The menu of page tools always has every tool, whether its icon shows or not.
 
 ## System Use Notification
 

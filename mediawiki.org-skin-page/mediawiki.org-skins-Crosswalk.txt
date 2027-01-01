@@ -38,6 +38,11 @@
 * $wgCrosswalkNonProcessHeadings
 * $wgCrosswalkExtraMenuSections
 * $wgCrosswalkMenuIcons
+* $wgCrosswalkReportMenu
+* $wgCrosswalkHelpMenu
+* $wgCrosswalkWatchButton
+* $wgCrosswalkHistoryButton
+* $wgCrosswalkPurgeButton
 * $wgCrosswalkMenuHelpPage
 * $wgCrosswalkPageTalk
 * $wgCrosswalkPageComments
@@ -56,6 +61,7 @@
 |hook3         = MediaWikiServices
 |hook4         = BeforeInitialize
 |hook5         = UserLogoutComplete
+|hook6         = GetPreferences
 }}
 
 '''Crosswalk''' is a skin for a family of wikis: several wikis, one for each site or team, that keep the same kinds of pages under the same names. It gives readers two ways across the family. From any page they can go to another process on the same wiki, or to the same process on another wiki.
@@ -67,6 +73,8 @@ It extends the [[Skin:Chameleon|Chameleon]] skin and adds:
 * '''Page Comments''' that fly out from the right edge, using [[Extension:CommentStreams]]
 * dark, light and mixed mode
 * a stripe at the top of every page for an information marking, which can be turned off
+* a bullhorn and a question mark with menus for reporting something and for help
+* icons for watching, history and refreshing beside the page tools
 * an optional System Use Notification that people acknowledge once for all wikis
 
 It also works on a single wiki, where the top bar and the Page Menu lead to the wiki's own processes.
@@ -119,6 +127,8 @@ The small slider in the wiki header, left of the wiki's own menus, switches betw
 
 The page tools button (three lines, beside the search bar) has everything else that can be done with a page: edit, history, move, watch and so on.
 
+The icons before it are shortcuts to three of these tools: a star for watching the page, which is full when you are watching it, a clock for the history, and two arrows that refresh the page (only with [[Extension:Semantic MediaWiki|Semantic MediaWiki]]). The menu has these tools too.
+
 Talk pages with [[Extension:Flow|Flow]] (StructuredDiscussions) look like Page Comments, with larger text and more room: initials, name and date above each comment, and replies indented below it. Each topic with its replies is a sheet of paper of its own, except on small screens. The description of the board is in a pane at the right, ''About This Board'', which works like Page Comments and shares its width and buttons.
 
 On every talk page the Page Menu is called ''Talk Page Menu''. In place of its note it has a link to the page that the talk page is for, and one to start a new topic.
@@ -151,6 +161,12 @@ File:Crosswalk skin phone with Page Menu.png|The Page Menu on a phone
 Press <kbd>/</kbd> on any page and type part of a name. Naming a site as well finds a process there: <kbd>anvils sch</kbd> finds Schedules on the Anvils wiki.
 
 [[File:Crosswalk skin Find in menu.png|thumb|none|600px|Finding a process at another site]]
+
+=== Report and help ===
+The bullhorn beside the user menu has links for reporting something, and the question mark has links to help and information. Each wiki decides what is in them.
+
+=== Choosing the icons ===
+People who are signed in can hide or show the bullhorn, the question mark, the star, the clock and the refresh icon in [[Special:Preferences#mw-prefsection-rendering|their preferences]], under ''Appearance''. A change counts at once, without saving, and on all wikis of the server. It is kept in the browser.
 
 === Menu text size ===
 '''Menu Text Size''' in the user menu makes the text of the menus in the wiki header smaller or larger, from 40 to 200%. The − and + buttons change it, and the percentage between them goes back to 100%. The keys <kbd>-</kbd>, <kbd>+</kbd> and <kbd>0</kbd> do the same while the user menu is open.
@@ -446,6 +462,17 @@ A page can put something at the top of the Page Menu, right below its name. This
 
 Once the page has loaded, the skin moves it from the page to the Page Menu and shows it, whether readers browse by site or by process. If there are several, all of them move. In other skins it stays on the page; the <code>style</code> hides it there. The Page Menu is narrow, so keep it short. It prints only when the Page Menu does.
 
+=== The report and help menus ===
+The bullhorn and the question mark beside the user menu open the menus on <code>MediaWiki:Crosswalk-sidebar-reporting</code> and <code>MediaWiki:Crosswalk-sidebar-help</code>. They are written like <code>MediaWiki:Sidebar</code>, and can have sections too:
+
+<syntaxhighlight lang="text">
+* Report
+** Project:Report a problem|Report a problem with this wiki
+** {{fullurl:Project:Report a problem|from={{FULLPAGENAMEE}}}}|Report a problem with this page
+</syntaxhighlight>
+
+A wiki without these pages gets the menus that come with the skin. The one for reporting leads to <code>Project:Report a problem</code>, which you have to create. <code>-</code> as the whole text of a page removes the icon.
+
 === Settings for the menus ===
 Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
 
@@ -635,6 +662,16 @@ All settings are optional.
 | <code>$wgCrosswalkDefaultMode</code> || <code>'mixed'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
 |-
 | <code>$wgCrosswalkPrintAllTabs</code> || <code>false</code> || <code>true</code> prints all tabs of [[Extension:Header Tabs|HeaderTabs]], one below the other. <code>false</code> prints only the selected one.
+|-
+| <code>$wgCrosswalkReportMenu</code> || <code>true</code> || Show the bullhorn beside the user menu. See [[#The report and help menus|The report and help menus]]. People can choose otherwise in their preferences.
+|-
+| <code>$wgCrosswalkHelpMenu</code> || <code>true</code> || Show the question mark beside the user menu. People can choose otherwise in their preferences.
+|-
+| <code>$wgCrosswalkWatchButton</code> || <code>true</code> || Show a star before the page tools, which watches the page or stops watching it. People can choose otherwise in their preferences.
+|-
+| <code>$wgCrosswalkHistoryButton</code> || <code>true</code> || Show an icon for the page history before the page tools. People can choose otherwise in their preferences.
+|-
+| <code>$wgCrosswalkPurgeButton</code> || <code>true</code> || Show an icon that refreshes the page before the page tools. Needs [[Extension:Semantic MediaWiki|Semantic MediaWiki]]. People can choose otherwise in their preferences.
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-

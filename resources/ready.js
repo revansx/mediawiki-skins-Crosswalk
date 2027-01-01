@@ -13,7 +13,8 @@ $( () => [
 	() => require( './menucontent.js' ),
 	() => require( './topics.js' ),
 	() => require( './tabs.js' ),
-	() => require( './active.js' )
+	() => require( './active.js' ),
+	() => require( './icons.js' )
 ].forEach( ( start ) => {
 	try {
 		start();

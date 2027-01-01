@@ -36,7 +36,7 @@ with this program. If not, see <http://www.gnu.org/licenses/>.
 				<component type="Skins\Crosswalk\Components\SidebarMenus" flatten="navigation"/>
 				<component type="NavbarHorizontal\Menu" message="secondary-menu"/>
 			</component>
-			<component type="PageTools" buttons="" class="flex-row" position="right" hideSelectedNameSpace="yes" hideDiscussionLink="yes"/>
+			<component type="Skins\Crosswalk\Components\PageTools" class="flex-row" position="right" hideSelectedNameSpace="yes" hideDiscussionLink="yes"/>
 			<component type="SearchBar" class="order-first order-cmln-0" position="right" buttons="go"/>
 		</component>
 	</component>

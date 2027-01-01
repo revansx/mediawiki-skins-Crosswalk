@@ -264,6 +264,21 @@ class Navigation {
 		return array_values( array_filter( $menu, static fn ( $group ) => $group['sections'] !== [] ) );
 	}
 
+	/**
+	 * The groups of a menu beside the user menu, as in getMenu().
+	 *
+	 * @param string $name Message with the menu, which a page in the MediaWiki namespace can replace
+	 * @return array[]
+	 */
+	public function getExtraMenu( string $name ): array {
+		$groups = array_map(
+			fn ( $group ) => $this->makeGroup( $group, 'site', true ),
+			MenuReader::read( $this->menuPages->getMenu( $name, $this->context ) ?? '' )
+		);
+
+		return array_values( array_filter( $groups, static fn ( $group ) => $group['sections'] !== [] ) );
+	}
+
 	private function makeGroup( array $group, string $mode, bool $own ): array {
 		$entries = [];
 		$chosen = 0;
