@@ -116,6 +116,17 @@ If the comments still do not come, the pane says so, names what is missing and o
 
 The menus of `MediaWiki:Sidebar` itself can have the same sections, side by side in columns, also named like a corporation, region or office.
 
+## Content from a page in the Page Menu
+
+A page or template can put something at the top of the Page Menu, such as the results of a query:
+
+```html
+<div id="CrosswalkInPageMenuContent" style="display:none">...</div>
+```
+
+Once the page has loaded, the skin moves it there and shows it. In other skins it stays on the page; the `style` hides it
+there. It prints only when the Page Menu does.
+
 ## System Use Notification
 
 ```php

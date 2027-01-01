@@ -10,6 +10,7 @@ $( () => [
 	() => require( './talk.js' ),
 	() => require( './init.js' ),
 	() => require( './menu.js' ),
+	() => require( './menucontent.js' ),
 	() => require( './topics.js' ),
 	() => require( './active.js' )
 ].forEach( ( start ) => {

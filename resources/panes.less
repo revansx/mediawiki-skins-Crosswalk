@@ -389,6 +389,22 @@
 	text-decoration: underline;
 }
 
+/* The same for what the page puts in the Page Menu. A template can set other colors with "style". */
+.skin-crosswalk .crosswalk-menu-content a,
+.skin-crosswalk .crosswalk-menu-content a:visited,
+.skin-crosswalk .crosswalk-menu-content a.external {
+	color: var( --crosswalk-link );
+
+	&:hover {
+		color: var( --crosswalk-link-hover );
+	}
+}
+
+.skin-crosswalk .crosswalk-menu-content a.new,
+.skin-crosswalk .crosswalk-menu-content a.new:visited {
+	color: var( --crosswalk-link-new );
+}
+
 /* On talk pages: the page that they are for, and the link to a new topic */
 .skin-crosswalk .crosswalk-talk-note {
 	> div:has( > .crosswalk-icon ) {
@@ -428,6 +444,25 @@
 		a.new {
 			color: var( --crosswalk-link-new );
 		}
+	}
+}
+
+/* What the page puts in the Page Menu. Until menucontent.js moves it there, it does not show. */
+@crosswalk-menu-content: ~'.client-js .skin-crosswalk #content #CrosswalkInPageMenuContent:not( .ve-ce-surface * )';
+
+@{crosswalk-menu-content} {
+	display: none;
+}
+
+.crosswalk-menu-content {
+	overflow-x: auto;
+	/* In line with the name of the pane */
+	margin: 0 4px 12px 10px;
+	font-size: 14px;
+
+	img {
+		max-width: 100%;
+		height: auto;
 	}
 }
 

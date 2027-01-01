@@ -432,6 +432,17 @@ $wgCrosswalkExtraMenuSections[] = 'Calibration';
 
 Upper and lower case do not matter.
 
+=== Content from a page ===
+A page can put something at the top of the Page Menu, right below its name. This is meant for templates, for example to show the results of a [[Extension:Semantic MediaWiki|Semantic MediaWiki]] query that belong to the page:
+
+<syntaxhighlight lang="wikitext">
+<div id="CrosswalkInPageMenuContent" style="display:none">
+{{#ask: [[Part of::{{PAGENAME}}]] |format=table |limit=5 }}
+</div>
+</syntaxhighlight>
+
+Once the page has loaded, the skin moves it from the page to the Page Menu and shows it, whether readers browse by site or by process. If there are several, all of them move. In other skins it stays on the page; the <code>style</code> hides it there. The Page Menu is narrow, so keep it short. It prints only when the Page Menu does.
+
 === Settings for the menus ===
 Put the same list of sites on every wiki of the family, and tell each wiki which one it is:
 

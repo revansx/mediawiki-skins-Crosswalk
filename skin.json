@@ -221,6 +221,7 @@
 				"settings.js",
 				"panes.js",
 				"menu.js",
+				"menucontent.js",
 				"comments.js",
 				"talk.js",
 				"topics.js",
