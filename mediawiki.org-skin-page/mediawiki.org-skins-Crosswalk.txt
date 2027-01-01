@@ -23,6 +23,7 @@
 * $wgCrosswalkPolicies
 * $wgCrosswalkMarking
 * $wgCrosswalkDefaultMode
+* $wgCrosswalkPrintAllTabs
 * $wgCrosswalkFooterLinks
 * $wgCrosswalkNameProperty
 * $wgCrosswalkOrgProperty
@@ -632,6 +633,8 @@ All settings are optional.
 | <code>$wgCrosswalkMarking</code> || <code>"YOUR SITE'S CONTENT USE POLICY"</code> || Text in the stripe of a wiki without a policy. <code><nowiki>''</nowiki></code> shows no stripe.
 |-
 | <code>$wgCrosswalkDefaultMode</code> || <code>'mixed'</code> || Mode for readers who are not signed in, and for people who have not chosen one: <code>'dark'</code>, <code>'light'</code>, <code>'mixed'</code>, or <code>'auto'</code> for "Inherit"
+|-
+| <code>$wgCrosswalkPrintAllTabs</code> || <code>false</code> || <code>true</code> prints all tabs of [[Extension:Header Tabs|HeaderTabs]], one below the other. <code>false</code> prints only the selected one.
 |-
 | <code>$wgCrosswalkFooterLinks</code> || none || Extra footer links: <code>[ 'Example' => '<nowiki>https://example.org/</nowiki>' ]</code>
 |-

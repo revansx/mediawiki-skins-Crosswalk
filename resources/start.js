@@ -53,6 +53,9 @@ function ( defaultMode, isSignedIn ) {
 		}
 	}() );
 
+	// Extensions can replace it. See tabs.js.
+	root.crosswalkPrint = window.print;
+
 	apply( true );
 	// A choice made on another page or wiki shows on return to this one, also with the Back button.
 	document.addEventListener( 'visibilitychange', function () {

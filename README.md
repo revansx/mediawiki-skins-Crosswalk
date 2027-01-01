@@ -9,6 +9,8 @@ A MediaWiki skin for a family of wikis. It extends the
 - **Page Comments** on the right, using Extension:CommentStreams
 - Talk pages with Extension:Flow (StructuredDiscussions) in the style of Page Comments, with their topics in
   the Page Menu
+- Tabs of Extension:HeaderTabs, and icons for the menu items of AdminLinks and FlexDiagrams, in the look of the
+  skin
 - an optional information marking, and dark, light and mixed mode
 - an optional System Use Notification that people acknowledge once for all wikis
 
@@ -32,6 +34,7 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkPolicies` | none | Content use policies for the stripe at the top of every page: `[ 'internal' => [ 'INTERNAL USE ONLY', '#ffffff', '#7a1f1f', 'Project:Content use' ] ]`, that is text, text color, background color, and the web address or page that explains the policy, which the text links to. An empty text shows no stripe. Without colors it is white on gray. A site names its policy in `$wgCrosswalkSites`. A label, not an access control. |
 | `$wgCrosswalkMarking` | `"YOUR SITE'S CONTENT USE POLICY"` | Text in the stripe if the wiki has no policy in `$wgCrosswalkSites`, or one that is not in `$wgCrosswalkPolicies`. `''` shows no stripe. |
 | `$wgCrosswalkDefaultMode` | `'mixed'` | Mode for signed-out readers and for people who have not chosen one: `'dark'`, `'light'`, `'mixed'` (dark bars and side panes around a light page), or `'auto'` to follow the browser. People who are signed in choose with "UI Mode" in the user menu. |
+| `$wgCrosswalkPrintAllTabs` | `false` | `true` prints all tabs of Extension:HeaderTabs, one below the other. `false` prints only the selected one. |
 | `$wgCrosswalkFooterLinks` | none | Extra footer links: `[ 'Example' => 'https://example.org/' ]` |
 | `$wgCrosswalkNameProperty` | none | Semantic MediaWiki property on user pages with the person's name. Without it, the real name of the account shows. |
 | `$wgCrosswalkOrgProperty` | none | Semantic MediaWiki property on user pages with the person's organization code. The user menu links to the page `Employer/Code`. |

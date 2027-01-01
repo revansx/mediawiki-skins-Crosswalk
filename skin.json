@@ -67,6 +67,10 @@
 			"value": "mixed",
 			"description": "Mode for signed-out readers and for people who have not chosen one: dark, light, mixed (dark bars and side panes around a light page), or auto to follow the browser."
 		},
+		"CrosswalkPrintAllTabs": {
+			"value": false,
+			"description": "Whether a page with the tabs of Extension:HeaderTabs prints all of them, one below the other, or only the selected one."
+		},
 		"CrosswalkFooterLinks": {
 			"value": {},
 			"description": "Extra footer links, as label => web address."
@@ -233,6 +237,7 @@
 				"comments.js",
 				"talk.js",
 				"topics.js",
+				"tabs.js",
 				"initials.js",
 				"active.js"
 			],

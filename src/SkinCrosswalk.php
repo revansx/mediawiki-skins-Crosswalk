@@ -122,6 +122,9 @@ class SkinCrosswalk extends Chameleon {
 			'data-crosswalk-mode' => $settings->getMode(),
 			'data-crosswalk-by' => $settings->getChoice()
 		];
+		if ( $this->getConfig()->get( 'CrosswalkPrintAllTabs' ) ) {
+			$attributes['data-crosswalk-print-tabs'] = 'all';
+		}
 
 		$style .= ';--crosswalk-menu-scale:' . ( 1 + $settings->getMenuBoost() / 100 );
 

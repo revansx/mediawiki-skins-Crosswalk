@@ -392,3 +392,156 @@
 		background-color: var( --crosswalk-check );
 	}
 }
+
+/* Extension:HeaderTabs: one box, with the tabs in a row at its top. The selected one looks like the
+   chosen side of the switch in the top bar. OOUI draws the tabs, with a frame around each part. */
+.skin-crosswalk #headertabs {
+	margin: 16px 0;
+
+	> .mw-header-tabs-wrapper {
+		overflow: hidden;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 14px;
+		background: none;
+	}
+
+	.mw-tabs > .oo-ui-menuLayout-menu,
+	.mw-tabs > .oo-ui-menuLayout-menu > .oo-ui-panelLayout {
+		position: static;
+		overflow: visible;
+		height: auto;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.mw-tabs > .oo-ui-menuLayout-content > .oo-ui-stackLayout > .oo-ui-tabPanelLayout {
+		padding: 16px 20px 20px;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	/* Around each tab's text, with a heading that is always empty */
+	.oo-ui-tabPanelLayout > .oo-ui-fieldsetLayout {
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		> .oo-ui-fieldsetLayout-header {
+			display: none;
+		}
+
+		> .oo-ui-fieldsetLayout-group > .oo-ui-widget {
+			font-size: inherit;
+
+			/* No gap above what comes first, or below what comes last */
+			> :first-child {
+				margin-top: 0;
+			}
+
+			> :last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	.mw-tabs > .oo-ui-menuLayout-menu .oo-ui-tabSelectWidget {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding: 5px;
+		border: 0;
+		border-bottom: 1px solid var( --crosswalk-box-line );
+		background: var( --crosswalk-field );
+		box-shadow: none;
+		white-space: normal;
+	}
+
+	.mw-tabs > .oo-ui-menuLayout-menu .oo-ui-tabOptionWidget {
+		margin: 0;
+		padding: 7px 16px;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		box-shadow: none;
+		color: var( --crosswalk-soft );
+		font-weight: 600;
+		font-size: 15px;
+		line-height: 20px;
+		cursor: pointer;
+
+		&::after {
+			content: none;
+		}
+
+		> .oo-ui-labelElement-label {
+			display: block;
+			padding: 0;
+			border: 0;
+			box-shadow: none;
+			color: inherit;
+			line-height: inherit;
+			white-space: normal;
+
+			&::after {
+				content: none;
+			}
+		}
+
+		&:hover {
+			background: var( --crosswalk-raised );
+			color: var( --crosswalk-text );
+		}
+
+		&.oo-ui-optionWidget-selected {
+			background: var( --crosswalk-accent );
+			color: var( --crosswalk-on-accent );
+		}
+	}
+
+	/* OOUI moves through the tabs with the arrow keys and keeps the focus on the whole row. */
+	.oo-ui-tabSelectWidget:focus {
+		outline: 0;
+	}
+
+	.oo-ui-tabSelectWidget:focus-visible .oo-ui-optionWidget-selected {
+		outline: 2px solid var( --crosswalk-text );
+		outline-offset: 1px;
+	}
+
+	.ht-editsection {
+		margin-left: 12px;
+		color: var( --crosswalk-muted );
+		font-size: 13px;
+	}
+}
+
+/* Menu items of extensions that Chameleon has no icon for. The font is Chameleon's Font Awesome. */
+.skin-crosswalk a.pt-adminlinks::before,
+.skin-crosswalk a.ca-editdiagram::before {
+	display: inline-block;
+	width: 1.25em;
+	margin-right: 0.5rem;
+	font-weight: 900;
+	font-family: 'Font Awesome 6 Free';
+	line-height: 1;
+	text-align: center;
+	text-decoration: none;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Extension:AdminLinks: a screwdriver and a wrench */
+.skin-crosswalk a.pt-adminlinks::before {
+	content: '\f7d9';
+}
+
+/* Extension:FlexDiagrams: boxes with lines between them */
+.skin-crosswalk a.ca-editdiagram::before {
+	content: '\f542';
+}
+
+/* Like the icons around it in the page tools */
+.skin-crosswalk #mw-navigation .dropdown-menu a.ca-editdiagram::before {
+	margin-right: 1rem;
+}
