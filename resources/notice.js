@@ -8,6 +8,11 @@
 
 	// The button works once the end of the text has been in view.
 	function update() {
+		if ( !text ) {
+			// Only the heading
+			return;
+		}
+
 		var rest = text.scrollHeight - text.clientHeight,
 			scrolls = rest > 2 && getComputedStyle( text ).overflowY !== 'visible';
 
@@ -20,7 +25,9 @@
 		hint.style.visibility = button.disabled ? '' : 'hidden';
 	}
 
-	text.addEventListener( 'scroll', update );
+	if ( text ) {
+		text.addEventListener( 'scroll', update );
+	}
 	window.addEventListener( 'resize', update );
 	window.addEventListener( 'load', update );
 	if ( document.fonts ) {

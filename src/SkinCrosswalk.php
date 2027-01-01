@@ -163,9 +163,7 @@ class SkinCrosswalk extends Chameleon {
 			$out->addHeadItem( 'crosswalk-name', Html::inlineStyle( $nameStyle ) );
 		}
 
-		if ( $this->getUser()->isRegistered() &&
-			trim( (string)$this->getConfig()->get( 'CrosswalkSystemNotice' ) ) !== ''
-		) {
+		if ( $this->getUser()->isRegistered() && $this->getConfig()->get( 'CrosswalkSunEnabled' ) ) {
 			$out->addJsConfigVars( 'wgCrosswalkKeepActive', true );
 		}
 

@@ -43,6 +43,8 @@
 * $wgCrosswalkCommentsNamespaces
 * $wgCrosswalkCommentsNote
 * $wgCrosswalkDefaultStreamNamespaces
+* $wgCrosswalkSunEnabled
+* $wgCrosswalkSystemNoticeFile
 * $wgCrosswalkSystemNotice
 * $wgCrosswalkSystemNoticeHeading
 * $wgCrosswalkSystemNoticeHours
@@ -665,7 +667,11 @@ All settings are optional.
 |-
 | <code>$wgCrosswalkDefaultStreamNamespaces</code> || none || Namespaces where the normal stream of CommentStreams also appears
 |-
-| <code>$wgCrosswalkSystemNotice</code> || none || Text of a System Use Notification, which people must acknowledge once per login before they can read a page. See [[#System Use Notification|System Use Notification]].
+| <code>$wgCrosswalkSunEnabled</code> || <code>false</code> || Show a System Use Notification, which people must acknowledge once per login before they can read a page. See [[#System Use Notification|System Use Notification]].
+|-
+| <code>$wgCrosswalkSystemNoticeFile</code> || none || Path of a text file with its text
+|-
+| <code>$wgCrosswalkSystemNotice</code> || none || Its text, if there is no file. Without either it is only the heading and the button.
 |-
 | <code>$wgCrosswalkSystemNoticeHeading</code> || "System Use Notification" || Its heading
 |-
@@ -682,18 +688,23 @@ All settings are optional.
 | <code>$wgCrosswalkEmployerProperty</code> || none || The same for the person's employer. The user menu links it to the page with that name.
 |}
 === System Use Notification ===
-Some organizations must tell people the rules for using a system, and have them agree, before they use it. Put the text in <code>$wgCrosswalkSystemNotice</code>, in a settings file that all wikis read:
+Some organizations must tell people the rules for using a system, and have them agree, before they use it. Turn it on in a settings file that all wikis read, and put the text in a text file:
 
 <syntaxhighlight lang="php">
-$wgCrosswalkSystemNotice = <<<'NOTICE'
+$wgCrosswalkSunEnabled = true;
+$wgCrosswalkSystemNoticeFile = __DIR__ . '/crosswalk-system-use-notice.txt';
+</syntaxhighlight>
+
+<syntaxhighlight lang="text">
 This system is for authorized use only. By using it you agree that:
 
 # your use may be monitored
 # misuse may have consequences
-NOTICE;
 </syntaxhighlight>
 
 People who are signed in see it in place of the first page they open, in every skin. '''Acknowledge''' takes them on to that page. If the text is longer than the window, the button works once they have scrolled to its end, which needs JavaScript. Wikis with the same web address and the same session store (<code>$wgSessionCacheType</code>) share one acknowledgement.
+
+Instead of a file, the text can be in <code>$wgCrosswalkSystemNotice</code>. Without a text, people see the heading "System Use Notification" and the button, so a missing file does not turn the notice off.
 
 The text is plain text. Empty lines separate paragraphs. As in wikitext, lines that start with <code>*</code> or <code>#</code> are a list, and lines that start with a space are shown as they are.
 

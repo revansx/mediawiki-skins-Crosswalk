@@ -3,6 +3,7 @@
 namespace Skins\Crosswalk\SystemNotice;
 
 use MediaWiki\Config\Config;
+use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Request\WebRequest;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
@@ -33,6 +34,8 @@ class SystemNotice {
 	/** How many logins one record remembers */
 	private const MAX_LOGINS = 50;
 
+	private ?string $text = null;
+
 	public function __construct(
 		private readonly Config $config,
 		private readonly BagOStuff $store
@@ -40,12 +43,39 @@ class SystemNotice {
 	}
 
 	public function isEnabled(): bool {
-		return $this->getText() !== '';
+		return (bool)$this->config->get( 'CrosswalkSunEnabled' );
 	}
 
+	/**
+	 * @return string Empty if there is only the heading
+	 */
 	public function getText(): string {
-		// Spaces at the start of the first line say that it is shown as it is.
-		return preg_replace( '/^(\s*\R)+/', '', rtrim( (string)$this->config->get( 'CrosswalkSystemNotice' ) ) );
+		if ( $this->text === null ) {
+			$text = rtrim( $this->readFile() );
+			$text = $text === '' ? rtrim( (string)$this->config->get( 'CrosswalkSystemNotice' ) ) : $text;
+			// Spaces at the start of the first line say that it is shown as it is.
+			$this->text = preg_replace( '/^(\s*\R)+/', '', str_replace( "\r\n", "\n", $text ) );
+		}
+
+		return $this->text;
+	}
+
+	private function readFile(): string {
+		$file = (string)$this->config->get( 'CrosswalkSystemNoticeFile' );
+		if ( $file === '' ) {
+			return '';
+		}
+
+		$text = is_file( $file ) && is_readable( $file ) ? file_get_contents( $file ) : false;
+		if ( $text === false ) {
+			LoggerFactory::getInstance( 'Crosswalk' )->warning( 'Cannot read $wgCrosswalkSystemNoticeFile: {file}',
+				[ 'file' => $file ] );
+			return '';
+		}
+
+		// From editors on Windows
+		$text = preg_replace( '/^\xEF\xBB\xBF/', '', $text );
+		return mb_check_encoding( $text, 'UTF-8' ) ? $text : mb_convert_encoding( $text, 'UTF-8', 'Windows-1252' );
 	}
 
 	public function getHeading(): string {

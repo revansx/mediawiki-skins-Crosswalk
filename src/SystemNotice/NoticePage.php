@@ -53,7 +53,8 @@ class NoticePage {
 				( $logo === '' ? '' : Html::element( 'img', [ 'src' => $logo, 'alt' => '' ] ) ) .
 				Html::element( 'span', [], $name ) ) .
 			Html::element( 'h1', [ 'id' => 'crosswalk-notice' ], $heading ) .
-			Html::rawElement( 'div', [ 'class' => 'crosswalk-notice-text', 'tabindex' => '0' ], $this->getText() ) .
+			( $this->notice->getText() === '' ? '' :
+				Html::rawElement( 'div', [ 'class' => 'crosswalk-notice-text', 'tabindex' => '0' ], $this->getText() ) ) .
 			Html::rawElement(
 				'form',
 				// Back to the page that the person wanted, on the same wiki

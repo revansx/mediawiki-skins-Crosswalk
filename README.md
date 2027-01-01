@@ -52,7 +52,9 @@ Nothing about your site is built in. All settings are optional:
 | `$wgCrosswalkCommentsNamespaces` | content namespaces | Namespaces with Page Comments when `$wgCommentStreamsAllowedNamespaces` is `-1`. `[]` leaves them to pages with `<comment-streams/>` |
 | `$wgCrosswalkCommentsNote` | a standard text | Note at the top of Page Comments. Each person can collapse it to one line, "Learn about Page Comments..." |
 | `$wgCrosswalkDefaultStreamNamespaces` | none | Namespaces where the normal stream of CommentStreams also appears |
-| `$wgCrosswalkSystemNotice` | none | Text of a System Use Notification, which people must acknowledge once per login before they can read a page. See [below](#system-use-notification). |
+| `$wgCrosswalkSunEnabled` | `false` | Show a System Use Notification, which people must acknowledge once per login before they can read a page. See [below](#system-use-notification). |
+| `$wgCrosswalkSystemNoticeFile` | none | Path of a text file with its text |
+| `$wgCrosswalkSystemNotice` | none | Its text, if there is no file. Without either it is only the heading and the button. |
 | `$wgCrosswalkSystemNoticeHeading` | "System Use Notification" | Its heading |
 | `$wgCrosswalkSystemNoticeHours` | `19` | Hours without loading a page on any of the wikis after which it shows again |
 | `$wgCrosswalkSystemNoticeExemptPages` | none | Pages that can be read without acknowledging it, such as the policy it is based on |
@@ -130,18 +132,24 @@ there. It prints only when the Page Menu does.
 ## System Use Notification
 
 ```php
-$wgCrosswalkSystemNotice = <<<'NOTICE'
+$wgCrosswalkSunEnabled = true;
+$wgCrosswalkSystemNoticeFile = __DIR__ . '/crosswalk-system-use-notice.txt';
+```
+
+```
 This system is for authorized use only. By using it you agree that:
 
 # your use may be monitored
 # misuse may have consequences
-NOTICE;
 ```
 
-People who are signed in see this text in place of the first page they open, in every skin. "Acknowledge" takes them
+People who are signed in see it in place of the first page they open, in every skin. "Acknowledge" takes them
 on to that page. If the text is longer than the window, the button works once they have scrolled to its end (this part
 needs JavaScript). Put the setting where all wikis read it: wikis with the same web address and the same session store
 (`$wgSessionCacheType`) share one acknowledgement.
+
+Instead of a file, the text can be in `$wgCrosswalkSystemNotice`. Without a text, people see the heading "System Use
+Notification" and the button, so a missing file does not turn the notice off.
 
 The text is plain text. Empty lines separate paragraphs. As in wikitext, lines that start with `*` or `#` are a list,
 and lines that start with a space are shown as they are.

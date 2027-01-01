@@ -147,9 +147,17 @@
 			"value": "",
 			"description": "Note at the top of Page Comments, as plain text. The page MediaWiki:Crosswalk-comments-note comes before it, and can also remove the note. Empty shows a standard text."
 		},
+		"CrosswalkSunEnabled": {
+			"value": false,
+			"description": "Show the System Use Notification, which people must acknowledge after they sign in, before they can read any page. Without a text it is only a heading and a button."
+		},
 		"CrosswalkSystemNotice": {
 			"value": "",
-			"description": "System Use Notification that people must acknowledge after they sign in, before they can read any page. Plain text: empty lines separate paragraphs, lines that start with * or # are a list, and lines that start with a space are shown as they are. Empty shows none."
+			"description": "Text of the System Use Notification. Plain text: empty lines separate paragraphs, lines that start with * or # are a list, and lines that start with a space are shown as they are."
+		},
+		"CrosswalkSystemNoticeFile": {
+			"value": "",
+			"description": "Path of a text file with the text of the System Use Notification, in place of $wgCrosswalkSystemNotice."
 		},
 		"CrosswalkSystemNoticeHeading": {
 			"value": "",
