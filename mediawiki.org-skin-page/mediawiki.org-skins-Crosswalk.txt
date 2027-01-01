@@ -109,7 +109,9 @@ The page tools button (three lines, beside the search bar) has everything else t
 
 Talk pages with [[Extension:Flow|Flow]] (StructuredDiscussions) look like Page Comments, with larger text and more room: initials, name and date above each comment, and replies indented below it. Each topic with its replies is a sheet of paper of its own, except on small screens. The description of the board is in a pane at the right, ''About This Board'', which works like Page Comments and shares its width and buttons.
 
-The Page Menu of such a talk page starts with its ''Topics'', in the order that the page has them. They replace Flow's ''Browse topics''. Choose one to go there; the topic that you are reading is highlighted. A green check mark means that a topic is resolved. The menu shows ten topics at first, and ''More topics'' shows the rest. Find in menu finds the topics that the menu has so far.
+On every talk page the Page Menu is called ''Talk Page Menu''. In place of its note it has a link to the page that the talk page is for, and one to start a new topic.
+
+On talk pages with Flow it goes on with the ''Topics'', in a box of their own and in the order that the page has them. They replace Flow's ''Browse topics''. Choose one to go there; the topic that you are reading is highlighted. A green check mark, there and beside the star of the topic, means that a topic is resolved. The menu shows ten topics at first, and ''More topics'' shows the rest. Find in menu finds the topics that the menu has so far.
 
 [[File:Crosswalk skin talk page.png|thumb|none|600px|A talk page with Flow: each topic is a sheet of paper]]
 

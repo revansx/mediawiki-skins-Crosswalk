@@ -586,6 +586,64 @@
 	}
 }
 
+/* A resolved topic, in the Page Menu and beside its title: a green disc with a check mark in the
+   color of what is behind it */
+.crosswalk-resolved( @size, @behind ) {
+	place-items: center;
+	width: @size;
+	height: @size;
+	border-radius: 50%;
+	background: var( --crosswalk-good );
+	print-color-adjust: exact;
+
+	&::before {
+		display: block;
+		width: 4px;
+		min-width: 0;
+		height: 8px;
+		min-height: 0;
+		margin: -2px 0 0;
+		border: solid @behind;
+		border-width: 0 2px 2px 0;
+		background: none;
+		mask: none;
+		filter: none;
+		transform: rotate( 45deg );
+		content: '';
+	}
+}
+
+.crosswalk-topics .crosswalk-topic-check {
+	.crosswalk-resolved( 18px, var( --crosswalk-field ) );
+	display: grid;
+	margin-top: 1px;
+}
+
+/* Outranks Flow, which draws a plain check mark */
+.skin-crosswalk .flow-component .flow-topic-title .mw-ui-icon.mw-ui-icon-before.mw-ui-icon-check {
+	.crosswalk-resolved( 20px, var( --crosswalk-paper ) );
+	/* With the star and the menu at the right: in front of the title it looks like the initials. */
+	position: absolute;
+	top: 4px;
+	right: 82px;
+	display: grid;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	opacity: 1;
+}
+
+.skin-crosswalk .flow-component .flow-topic-titlebar {
+	/* Nobody is signed in, so there is no star. */
+	&:not( :has( > .flow-topic-watchlist ) ) .flow-topic-title .mw-ui-icon.mw-ui-icon-before.mw-ui-icon-check {
+		right: 42px;
+	}
+
+	.flow-topic-titlebar-container:has( .mw-ui-icon-check ) {
+		padding-right: 114px;
+	}
+}
+
 /* Each topic with its replies is a sheet of paper on a desk, like the pages in paper.less. */
 @crosswalk-desk-page: ~'.skin-crosswalk:has( .flow-board .flow-topics, .flow-topic-page .flow-topic )';
 

@@ -9,6 +9,7 @@ use MediaWiki\Title\Title;
 use Skins\Crosswalk\Navigation\Navigation;
 use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
+use Skins\Crosswalk\TalkBoard;
 
 /**
  * The left pane: a note about the menu, a search field, the topics of a talk page, the person's own menus, the menu of the site or
@@ -22,6 +23,7 @@ class PageMenu extends Pane {
 	/** @inheritDoc */
 	public function getHtml(): string {
 		$tools = $this->getSkinTemplate()->getPersonalTools();
+		$talk = $this->getTalkPage();
 		$unread = 0;
 		foreach ( self::$notifications as $key ) {
 			$unread += (int)( $tools[$key]['links'][0]['data']['counter-num'] ?? 0 );
@@ -34,9 +36,50 @@ class PageMenu extends Pane {
 
 		return $this->makePane(
 			'nav', 'menu', $this->getSkin()->msg( 'crosswalk-unread' )->text(), $unread,
-			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $this->makeNote( 'menu', $this->getNote() ) .
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ],
+				( $talk ? $this->getTalkNote( $talk ) : $this->makeNote( 'menu', $this->getNote() ) ) .
 				$this->getFinder() . $this->getTopics() . $menus ) .
-			$this->getUserStrip( $tools )
+			$this->getUserStrip( $tools ),
+			$talk ? $this->getSkin()->msg( 'crosswalk-talk-page-menu' )->text() : null
+		);
+	}
+
+	/**
+	 * The talk page that the reader is on, also if only one topic of it is open. Null on other pages.
+	 */
+	private function getTalkPage(): ?Title {
+		$title = $this->getSkin()->getTitle();
+		$title = $title ? TalkBoard::getBoardOfTopic( $title ) ?? $title : null;
+
+		return $title && $title->isTalkPage() ? $title : null;
+	}
+
+	/**
+	 * In place of the note about the menu: which page this talk page is for, and the way to a new topic.
+	 *
+	 * @return string HTML
+	 */
+	private function getTalkNote( Title $talk ): string {
+		$skin = $this->getSkin();
+		$new = '';
+
+		if ( $skin->getAuthority()->probablyCan( 'edit', $talk ) ) {
+			// On the talk page itself topics.js scrolls up to the field for a new topic.
+			$new = Html::element( 'a',
+				[
+					'class' => 'crosswalk-new-topic',
+					'href' => $talk->getLocalURL( $talk->getContentModel() === 'flow-board' ?
+						[] : [ 'action' => 'edit', 'section' => 'new' ] )
+				],
+				$skin->msg( 'crosswalk-new-topic' )->text()
+			);
+		}
+
+		return Html::rawElement( 'div', [ 'class' => 'crosswalk-note crosswalk-talk-note' ],
+			Html::element( 'div', [], $skin->msg( 'crosswalk-talk-page-for' )->text() ) .
+			Html::rawElement( 'div', [ 'class' => 'crosswalk-talk-page' ],
+				Icon::getHtml( 'document' ) . MediaWikiServices::getInstance()->getLinkRenderer()->makeLink( $talk->getSubjectPage() ) ) .
+			( $new === '' ? '' : Html::rawElement( 'div', [], Icon::getHtml( 'new-topic' ) . $new ) )
 		);
 	}
 

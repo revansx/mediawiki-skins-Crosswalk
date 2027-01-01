@@ -253,6 +253,18 @@ function showTopics( system, flowBoard ) {
 	document.documentElement.classList.add( 'crosswalk-has-topics' );
 }
 
+const newTopic = document.querySelector( '.crosswalk-new-topic' );
+
+if ( newTopic && document.querySelector( '.flow-newtopic-form, .flow-ui-newTopicWidget' ) ) {
+	newTopic.addEventListener( 'click', ( event ) => {
+		if ( !event.ctrlKey && !event.metaKey && !event.shiftKey ) {
+			event.preventDefault();
+			window.scrollTo( 0, 0 );
+			closeMenuOnSmallScreen();
+		}
+	} );
+}
+
 if ( group && document.querySelector( '.flow-board-navigation' ) ) {
 	// Flow starts when its script has loaded and the page is ready; this waits behind it.
 	mw.loader.using( 'ext.flow' ).then( () => $( () => {

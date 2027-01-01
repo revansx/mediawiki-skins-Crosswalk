@@ -389,6 +389,48 @@
 	text-decoration: underline;
 }
 
+/* On talk pages: the page that they are for, and the link to a new topic */
+.skin-crosswalk .crosswalk-talk-note {
+	> div:has( > .crosswalk-icon ) {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.crosswalk-icon {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		margin-top: 1px;
+		color: var( --crosswalk-accent );
+	}
+
+	/* The icons show that these are links. */
+	&.crosswalk-note a {
+		text-decoration: none;
+
+		&:hover {
+			color: var( --crosswalk-link-hover );
+		}
+	}
+
+	/* The page looks like the name of the pane, and has all of its width. */
+	.crosswalk-talk-page {
+		margin: 3px -10px 5px 0;
+		font-size: 16px;
+		line-height: 1.35;
+		overflow-wrap: break-word;
+
+		a:not( .new, :hover ) {
+			color: var( --crosswalk-text );
+		}
+
+		a.new {
+			color: var( --crosswalk-link-new );
+		}
+	}
+}
+
 .crosswalk-find {
 	position: sticky;
 	z-index: 1;
@@ -537,28 +579,16 @@
 
 	/* The topics of a talk page */
 	.crosswalk-topics {
-		margin-bottom: 10px;
+		/* A box like the search field above it, and as wide */
+		margin: 0 4px 14px;
+		padding: 4px;
+		border: 1px solid var( --crosswalk-edge );
+		border-radius: 14px;
+		background: var( --crosswalk-field );
 
-		/* A resolved topic: a green disc with a check mark in the color behind it */
-		.crosswalk-topic-check {
-			display: grid;
-			place-items: center;
-			width: 18px;
-			height: 18px;
-			margin-top: 1px;
-			border-radius: 50%;
-			background: var( --crosswalk-good );
-			print-color-adjust: exact;
-
-			&::after {
-				width: 4px;
-				height: 8px;
-				margin-top: -2px;
-				border: solid var( --crosswalk-panel );
-				border-width: 0 2px 2px 0;
-				transform: rotate( 45deg );
-				content: '';
-			}
+		> summary,
+		a {
+			border-radius: 10px;
 		}
 
 		/* A ring keeps the green apart from the highlight of the current topic. */
