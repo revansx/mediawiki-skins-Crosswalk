@@ -264,6 +264,13 @@ window.addEventListener( 'afterprint', () => {
 	root.style.removeProperty( '--crosswalk-print-zoom' );
 } );
 
+/** After a choice in the Page Menu that leads to a place on the same page */
+module.exports.closeMenuOnSmallScreen = () => {
+	if ( narrow.matches ) {
+		panes.menu.setOpen( false );
+	}
+};
+
 const updateAll = () => all.forEach( ( pane ) => pane.update() );
 narrow.addEventListener( 'change', updateAll );
 root.addEventListener( 'crosswalk-settings', updateAll );

@@ -412,6 +412,22 @@
 		background: var( --crosswalk-page );
 	}
 
+	/* The Page Menu has the topics. Only the order of the topics stays here, and scrolls away. */
+	.crosswalk-has-topics & {
+		.flow-ui-tocWidget {
+			display: none;
+		}
+
+		.flow-ui-navigationWidget-affixed {
+			position: relative;
+			top: auto;
+		}
+	}
+
+	.flow-topic {
+		scroll-margin-top: 16px;
+	}
+
 	.flow-bottom-spacer {
 		height: 40px;
 	}

@@ -535,6 +535,67 @@
 		}
 	}
 
+	/* The topics of a talk page */
+	.crosswalk-topics {
+		margin-bottom: 10px;
+
+		/* A resolved topic: a green disc with a check mark in the color behind it */
+		.crosswalk-topic-check {
+			display: grid;
+			place-items: center;
+			width: 18px;
+			height: 18px;
+			margin-top: 1px;
+			border-radius: 50%;
+			background: var( --crosswalk-good );
+			print-color-adjust: exact;
+
+			&::after {
+				width: 4px;
+				height: 8px;
+				margin-top: -2px;
+				border: solid var( --crosswalk-panel );
+				border-width: 0 2px 2px 0;
+				transform: rotate( 45deg );
+				content: '';
+			}
+		}
+
+		/* A ring keeps the green apart from the highlight of the current topic. */
+		[ aria-current ] > .crosswalk-topic-check {
+			box-shadow: 0 0 0 2px var( --crosswalk-on-accent );
+		}
+
+		/* Changes while scrolling, so the text must not get wider. */
+		a[ aria-current ] {
+			font-weight: inherit;
+
+			> span {
+				color: inherit;
+			}
+		}
+
+		> button {
+			margin: 2px 0 0 32px;
+			padding: 7px 12px;
+			border: 0;
+			border-radius: 8px;
+			background: none;
+			color: var( --crosswalk-link );
+			font-weight: 600;
+			font-size: 14px;
+			line-height: 20px;
+
+			&:hover {
+				background: var( --crosswalk-raised );
+			}
+
+			&:disabled {
+				opacity: 0.6;
+			}
+		}
+	}
+
 	#crosswalk-found a[ aria-selected='true' ] {
 		background: var( --crosswalk-accent );
 		color: var( --crosswalk-on-accent );

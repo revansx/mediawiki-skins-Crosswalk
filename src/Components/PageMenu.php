@@ -11,7 +11,7 @@ use Skins\Crosswalk\Person;
 use Skins\Crosswalk\Settings;
 
 /**
- * The left pane: a note about the menu, a search field, the person's own menus, the menu of the site or
+ * The left pane: a note about the menu, a search field, the topics of a talk page, the person's own menus, the menu of the site or
  * the process, and the person's notifications.
  *
  * @license GPL-3.0-or-later
@@ -35,7 +35,7 @@ class PageMenu extends Pane {
 		return $this->makePane(
 			'nav', 'menu', $this->getSkin()->msg( 'crosswalk-unread' )->text(), $unread,
 			Html::rawElement( 'div', [ 'class' => 'crosswalk-pane-scroll' ], $this->makeNote( 'menu', $this->getNote() ) .
-				$this->getFinder() . $menus ) .
+				$this->getFinder() . $this->getTopics() . $menus ) .
 			$this->getUserStrip( $tools )
 		);
 	}
@@ -92,6 +92,26 @@ class PageMenu extends Pane {
 				'aria-label' => $skin->msg( 'crosswalk-find' )->text(),
 				'hidden' => true
 			] )
+		);
+	}
+
+	/**
+	 * Room for the topics of a talk page with Extension:Flow, which topics.js fills.
+	 */
+	private function getTopics(): string {
+		$skin = $this->getSkin();
+		$title = $skin->getTitle();
+		if ( !$title || $title->getContentModel() !== 'flow-board' ) {
+			return '';
+		}
+
+		return Html::rawElement( 'details', [ 'class' => 'crosswalk-topics', 'open' => true, 'hidden' => true ],
+			Html::rawElement( 'summary', [],
+				Icon::getHtml( 'talk' ) . Html::element( 'span', [], $skin->msg( 'crosswalk-topics' )->text() )
+			) .
+			Html::element( 'ul' ) .
+			Html::element( 'button', [ 'type' => 'button', 'hidden' => true ],
+				$skin->msg( 'crosswalk-topics-more' )->text() )
 		);
 	}
 

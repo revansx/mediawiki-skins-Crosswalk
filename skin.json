@@ -190,6 +190,7 @@
 				"menu.js",
 				"comments.js",
 				"talk.js",
+				"topics.js",
 				"initials.js"
 			],
 			"dependencies": [
@@ -200,6 +201,8 @@
 				"crosswalk-find-all",
 				"crosswalk-find-at",
 				"crosswalk-find-none",
+				"crosswalk-topic-resolved",
+				"crosswalk-topics",
 				"crosswalk-thread-title",
 				"crosswalk-comment-text",
 				"crosswalk-default-title",

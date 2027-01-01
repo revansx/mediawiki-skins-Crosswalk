@@ -9,7 +9,8 @@ $( () => [
 	() => require( './comments.js' ),
 	() => require( './talk.js' ),
 	() => require( './init.js' ),
-	() => require( './menu.js' )
+	() => require( './menu.js' ),
+	() => require( './topics.js' )
 ].forEach( ( start ) => {
 	try {
 		start();

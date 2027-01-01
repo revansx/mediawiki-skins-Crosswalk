@@ -100,16 +100,32 @@ function find( text ) {
 
 	const here = getProcessesAt( sites.find( ( site ) => site.isCurrent ), words ),
 		there = findAtSite( words ),
-		others = match( links, words ).map( ( link ) => ( {
+		topics = match( getTopics(), words ).map( ( topic ) => ( {
+			label: topic.label,
+			note: mw.msg( 'crosswalk-topics' ),
+			url: topic.url,
+			link: topic.link
+		} ) ),
+		others = topics.concat( match( links, words ).map( ( link ) => ( {
 			label: link.label,
 			note: link.isExternal ? '↗' : '',
 			url: link.url,
 			isExternal: link.isExternal
-		} ) );
+		} ) ) );
 
 	// A site's short name is meant as the site. Other words more likely belong to a process or page.
 	return ( there.isNamed ? there.results.concat( here, others ) : here.concat( others, there.results ) )
 		.slice( 0, LIMIT );
+}
+
+/** The topics of a talk page come and go, so topics.js has them in the menu. */
+function getTopics() {
+	return Array.from( pane.querySelectorAll( '.crosswalk-topics li a' ), ( link ) => ( {
+		label: link.firstChild.textContent,
+		url: link.href,
+		text: link.firstChild.textContent.toLowerCase(),
+		link
+	} ) );
 }
 
 function choose( index ) {
@@ -139,6 +155,16 @@ function show() {
 		if ( result.isExternal ) {
 			link.target = '_blank';
 			link.rel = 'noopener';
+		}
+		if ( result.link ) {
+			link.addEventListener( 'click', ( event ) => {
+				if ( !event.ctrlKey && !event.metaKey && !event.shiftKey ) {
+					event.preventDefault();
+					input.value = '';
+					show();
+					result.link.click();
+				}
+			} );
 		}
 		label.textContent = result.label;
 		note.textContent = result.note;
