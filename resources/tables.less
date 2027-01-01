@@ -168,3 +168,20 @@ table.smwtable-clean > * > tr > td {
 		clip-path: polygon( 50% 85%, 100% 20%, 0 20% );
 	}
 }
+
+/* Special:Version. MediaWiki's widths are too small for this font: most licenses took three lines,
+   and long names broke inside a word. The headings have small letters, so 1em is about 12.6px. */
+.mw-installed-software.wikitable {
+	th:nth-child( 1 ) {
+		width: 17em;
+	}
+
+	th:nth-child( 3 ) {
+		width: 13em;
+	}
+
+	/* Small windows scroll sideways. Without this, descriptions had no room at all. */
+	@media screen {
+		min-width: 900px;
+	}
+}
